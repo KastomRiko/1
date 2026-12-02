@@ -1,0 +1,1611 @@
+<!DOCTYPE html>
+<html lang="ru-RU">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name='robots' content='index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' />
+
+	<!-- This site is optimized with the Yoast SEO plugin v28.9 - https://yoast.com/product/yoast-seo-wordpress/ -->
+	<meta name="description" content="Автоматизация сверки банковских выписок на Python: импорт Excel и CSV, сопоставление платежей со счетами, поиск дублей, частичные оплаты и отчёты." />
+	<link rel="canonical" href="https://ipkorotkov.online/sverka-bankovskih-vypisok-python/" />
+	<meta property="og:locale" content="ru_RU" />
+	<meta property="og:type" content="article" />
+	<meta property="og:title" content="Сверка банковских выписок на Python: автоматизация | Коротков" />
+	<meta property="og:description" content="Автоматизация сверки банковских выписок на Python: импорт Excel и CSV, сопоставление платежей со счетами, поиск дублей, частичные оплаты и отчёты." />
+	<meta property="og:url" content="https://ipkorotkov.online/sverka-bankovskih-vypisok-python/" />
+	<meta property="og:site_name" content="Услуги программиста" />
+	<meta property="article:published_time" content="2026-11-26T19:15:02+00:00" />
+	<meta property="article:modified_time" content="2026-11-27T14:44:25+00:00" />
+	<meta property="og:image" content="https://ipkorotkov.online/wp-content/uploads/2026/11/Автоматизация-Excel-на-Python.jpg" />
+	<meta property="og:image:width" content="1376" />
+	<meta property="og:image:height" content="768" />
+	<meta property="og:image:type" content="image/jpeg" />
+	<meta name="author" content="admin" />
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:label1" content="Написано автором" />
+	<meta name="twitter:data1" content="admin" />
+	<meta name="twitter:label2" content="Примерное время для чтения" />
+	<meta name="twitter:data2" content="1 минута" />
+	<script type="application/ld+json" class="yoast-schema-graph">{"@context":"https:\/\/schema.org","@graph":[{"@type":"Article","@id":"https:\/\/ipkorotkov.online\/sverka-bankovskih-vypisok-python\/#article","isPartOf":{"@id":"https:\/\/ipkorotkov.online\/sverka-bankovskih-vypisok-python\/"},"author":{"name":"admin","@id":"https:\/\/ipkorotkov.online\/#\/schema\/person\/7a68f3285a7a140ff2f615a3a275892e"},"headline":"Сверка банковских выписок на Python: поиск платежей и расхождений","datePublished":"2026-11-26T19:15:02+00:00","dateModified":"2026-11-27T14:44:25+00:00","mainEntityOfPage":{"@id":"https:\/\/ipkorotkov.online\/sverka-bankovskih-vypisok-python\/"},"wordCount":1452,"publisher":{"@id":"https:\/\/ipkorotkov.online\/#organization"},"image":{"@id":"https:\/\/ipkorotkov.online\/sverka-bankovskih-vypisok-python\/#primaryimage"},"thumbnailUrl":"https:\/\/ipkorotkov.online\/wp-content\/uploads\/2026\/11\/Автоматизация-финансового-учёта.jpg","articleSection":["ИТ"],"inLanguage":"ru-RU"},{"@type":"WebPage","@id":"https:\/\/ipkorotkov.online\/sverka-bankovskih-vypisok-python\/","url":"https:\/\/ipkorotkov.online\/sverka-bankovskih-vypisok-python\/","name":"Сверка банковских выписок на Python: автоматизация | Коротков","isPartOf":{"@id":"https:\/\/ipkorotkov.online\/#website"},"primaryImageOfPage":{"@id":"https:\/\/ipkorotkov.online\/sverka-bankovskih-vypisok-python\/#primaryimage"},"image":{"@id":"https:\/\/ipkorotkov.online\/sverka-bankovskih-vypisok-python\/#primaryimage"},"thumbnailUrl":"https:\/\/ipkorotkov.online\/wp-content\/uploads\/2026\/11\/Автоматизация-финансового-учёта.jpg","datePublished":"2026-11-26T19:15:02+00:00","dateModified":"2026-11-27T14:44:25+00:00","description":"Автоматизация сверки банковских выписок на Python: импорт Excel и CSV, сопоставление платежей со счетами, поиск дублей, частичные оплаты и отчёты.","breadcrumb":{"@id":"https:\/\/ipkorotkov.online\/sverka-bankovskih-vypisok-python\/#breadcrumb"},"inLanguage":"ru-RU","potentialAction":[{"@type":"ReadAction","target":["https:\/\/ipkorotkov.online\/sverka-bankovskih-vypisok-python\/"]}]},{"@type":"ImageObject","inLanguage":"ru-RU","@id":"https:\/\/ipkorotkov.online\/sverka-bankovskih-vypisok-python\/#primaryimage","url":"https:\/\/ipkorotkov.online\/wp-content\/uploads\/2026\/11\/Автоматизация-финансового-учёта.jpg","contentUrl":"https:\/\/ipkorotkov.online\/wp-content\/uploads\/2026\/11\/Автоматизация-финансового-учёта.jpg","width":1376,"height":768,"caption":"Финансовые таблицы, банковские операции и сверка платежей"},{"@type":"BreadcrumbList","@id":"https:\/\/ipkorotkov.online\/sverka-bankovskih-vypisok-python\/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная страница","item":"https:\/\/ipkorotkov.online\/"},{"@type":"ListItem","position":2,"name":"Обновления","item":"https:\/\/ipkorotkov.online\/blog\/"},{"@type":"ListItem","position":3,"name":"Сверка банковских выписок на Python: поиск платежей и расхождений"}]},{"@type":"WebSite","@id":"https:\/\/ipkorotkov.online\/#website","url":"https:\/\/ipkorotkov.online\/","name":"Услуги программиста","description":"","publisher":{"@id":"https:\/\/ipkorotkov.online\/#organization"},"potentialAction":[{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https:\/\/ipkorotkov.online\/?s={search_term_string}"},"query-input":{"@type":"PropertyValueSpecification","valueRequired":true,"valueName":"search_term_string"}}],"inLanguage":"ru-RU"},{"@type":"Organization","@id":"https:\/\/ipkorotkov.online\/#organization","name":"Программист","url":"https:\/\/ipkorotkov.online\/","logo":{"@type":"ImageObject","inLanguage":"ru-RU","@id":"https:\/\/ipkorotkov.online\/#\/schema\/logo\/image\/","url":"https:\/\/ipkorotkov.online\/wp-content\/uploads\/2026\/11\/browser_1217683.png","contentUrl":"https:\/\/ipkorotkov.online\/wp-content\/uploads\/2026\/11\/browser_1217683.png","width":512,"height":512,"caption":"Программист"},"image":{"@id":"https:\/\/ipkorotkov.online\/#\/schema\/logo\/image\/"}},{"@type":"Person","@id":"https:\/\/ipkorotkov.online\/#\/schema\/person\/7a68f3285a7a140ff2f615a3a275892e","name":"admin","image":{"@type":"ImageObject","inLanguage":"ru-RU","@id":"https:\/\/secure.gravatar.com\/avatar\/634521e6b14bd70f8a821bc8c1eef82ab3fd9a5a811ccc3bfb4da8eeb1691636?s=96&d=mm&r=g","url":"https:\/\/secure.gravatar.com\/avatar\/634521e6b14bd70f8a821bc8c1eef82ab3fd9a5a811ccc3bfb4da8eeb1691636?s=96&d=mm&r=g","contentUrl":"https:\/\/secure.gravatar.com\/avatar\/634521e6b14bd70f8a821bc8c1eef82ab3fd9a5a811ccc3bfb4da8eeb1691636?s=96&d=mm&r=g","caption":"admin"},"sameAs":["https:\/\/ipkorotkov.online"],"url":"https:\/\/ipkorotkov.online\/author\/admin\/"}]}</script>
+	<!-- / Yoast SEO plugin. -->
+
+
+<title>Сверка банковских выписок на Python: автоматизация | Коротков</title>
+<link rel='dns-prefetch' href='//www.googletagmanager.com' />
+<link rel="alternate" type="application/rss+xml" title="Услуги программиста &raquo; Лента" href="https://ipkorotkov.online/feed/" />
+<link rel="alternate" type="application/rss+xml" title="Услуги программиста &raquo; Лента комментариев" href="https://ipkorotkov.online/comments/feed/" />
+<link rel="alternate" title="oEmbed (JSON)" type="application/json+oembed" href="https://ipkorotkov.online/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fipkorotkov.online%2Fsverka-bankovskih-vypisok-python%2F" />
+<link rel="alternate" title="oEmbed (XML)" type="text/xml+oembed" href="https://ipkorotkov.online/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fipkorotkov.online%2Fsverka-bankovskih-vypisok-python%2F&#038;format=xml" />
+<style id="wp-img-auto-sizes-contain-inline-css">
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+<style id="wp-block-site-title-inline-css">
+.wp-block-site-title{box-sizing:border-box}.wp-block-site-title :where(a){color:inherit;font-family:inherit;font-size:inherit;font-style:inherit;font-weight:inherit;letter-spacing:inherit;line-height:inherit;text-decoration:inherit}
+/*# sourceURL=https://ipkorotkov.online/wp-includes/blocks/site-title/style.min.css */
+</style>
+<style id="wp-block-navigation-link-inline-css">
+.wp-block-navigation .wp-block-navigation-item__label{overflow-wrap:break-word}.wp-block-navigation .wp-block-navigation-item__description{display:none}.link-ui-tools{outline:1px solid #f0f0f0;padding:8px}.link-ui-block-inserter{padding-top:8px}.link-ui-block-inserter__back{margin-left:8px;text-transform:uppercase}
+/*# sourceURL=https://ipkorotkov.online/wp-includes/blocks/navigation-link/style.min.css */
+</style>
+<style id="wp-block-navigation-inline-css">
+.wp-block-navigation{position:relative}.wp-block-navigation ul{margin-bottom:0;margin-left:0;margin-top:0;padding-left:0}.wp-block-navigation ul,.wp-block-navigation ul li{list-style:none}.wp-block-navigation .wp-block-navigation-item{align-items:center;background-color:inherit;display:flex;position:relative}.wp-block-navigation .wp-block-navigation-item .wp-block-navigation__submenu-container:empty{display:none}.wp-block-navigation .wp-block-navigation-item__content{display:block;z-index:1}.wp-block-navigation .wp-block-navigation-item__content.wp-block-navigation-item__content{color:inherit}.wp-block-navigation.has-text-decoration-underline .wp-block-navigation-item__content,.wp-block-navigation.has-text-decoration-underline .wp-block-navigation-item__content:active,.wp-block-navigation.has-text-decoration-underline .wp-block-navigation-item__content:focus{text-decoration:underline}.wp-block-navigation.has-text-decoration-line-through .wp-block-navigation-item__content,.wp-block-navigation.has-text-decoration-line-through .wp-block-navigation-item__content:active,.wp-block-navigation.has-text-decoration-line-through .wp-block-navigation-item__content:focus{text-decoration:line-through}.wp-block-navigation :where(a),.wp-block-navigation :where(a:active),.wp-block-navigation :where(a:focus){text-decoration:none}.wp-block-navigation .wp-block-navigation__submenu-icon{align-self:center;background-color:inherit;border:none;color:currentColor;display:inline-block;font-size:inherit;height:.6em;line-height:0;margin-left:.25em;padding:0;width:.6em}.wp-block-navigation .wp-block-navigation__submenu-icon svg{stroke:currentColor;display:inline-block;height:inherit;margin-top:.075em;width:inherit}.wp-block-navigation{--navigation-layout-justification-setting:flex-start;--navigation-layout-direction:row;--navigation-layout-wrap:wrap;--navigation-layout-justify:flex-start;--navigation-layout-align:center}.wp-block-navigation.is-vertical{--navigation-layout-direction:column;--navigation-layout-justify:initial;--navigation-layout-align:flex-start}.wp-block-navigation.no-wrap{--navigation-layout-wrap:nowrap}.wp-block-navigation.items-justified-center{--navigation-layout-justification-setting:center;--navigation-layout-justify:center}.wp-block-navigation.items-justified-center.is-vertical{--navigation-layout-align:center}.wp-block-navigation.items-justified-right{--navigation-layout-justification-setting:flex-end;--navigation-layout-justify:flex-end}.wp-block-navigation.items-justified-right.is-vertical{--navigation-layout-align:flex-end}.wp-block-navigation.items-justified-space-between{--navigation-layout-justification-setting:space-between;--navigation-layout-justify:space-between}:where(.wp-block-navigation) ul li{padding:0}.wp-block-navigation .has-child .wp-block-navigation__submenu-container{align-items:normal;background-color:inherit;color:inherit;display:flex;flex-direction:column;opacity:0;position:absolute;z-index:2}@media not (prefers-reduced-motion){.wp-block-navigation .has-child .wp-block-navigation__submenu-container{transition:opacity .1s linear}}.wp-block-navigation .has-child .wp-block-navigation__submenu-container{height:0;overflow:hidden;visibility:hidden;width:0}.wp-block-navigation .has-child .wp-block-navigation__submenu-container>.wp-block-navigation-item>.wp-block-navigation-item__content{display:flex;flex-grow:1;padding:.5em 1em}.wp-block-navigation .has-child .wp-block-navigation__submenu-container>.wp-block-navigation-item>.wp-block-navigation-item__content .wp-block-navigation__submenu-icon{margin-left:auto;margin-right:0}.wp-block-navigation .has-child .wp-block-navigation__submenu-container .wp-block-navigation-item__content{margin:0}.wp-block-navigation .has-child .wp-block-navigation__submenu-container{left:-1px;top:100%}@media (min-width:782px){.wp-block-navigation .has-child .wp-block-navigation__submenu-container .wp-block-navigation__submenu-container{left:100%;top:-1px}.wp-block-navigation .has-child .wp-block-navigation__submenu-container .wp-block-navigation__submenu-container:before{background:transparent;content:"";display:block;height:100%;position:absolute;right:100%;width:.5em}.wp-block-navigation .has-child .wp-block-navigation__submenu-container .wp-block-navigation__submenu-icon{margin-right:.25em}.wp-block-navigation .has-child .wp-block-navigation__submenu-container .wp-block-navigation__submenu-icon svg{transform:rotate(-90deg)}}@media (hover:hover){.wp-block-navigation .has-child:not(.open-on-click):hover>.wp-block-navigation__submenu-container{height:auto;min-width:200px;opacity:1;overflow:visible;visibility:visible;width:auto}}.wp-block-navigation .has-child .wp-block-navigation-submenu__toggle[aria-expanded=true]~.wp-block-navigation__submenu-container,.wp-block-navigation .has-child:not(.open-on-click):not(.open-on-hover-click):focus-within>.wp-block-navigation__submenu-container{height:auto;min-width:200px;opacity:1;overflow:visible;visibility:visible;width:auto}.wp-block-navigation .has-child.open-always{align-items:var(--navigation-layout-align,initial);flex-direction:var(--navigation-layout-direction,initial);flex-wrap:var(--navigation-layout-wrap,wrap);gap:var(--wp--style--block-gap,2em)}.wp-block-navigation .has-child.open-always,.wp-block-navigation .has-child.open-always .wp-block-navigation-item{justify-content:var(--navigation-layout-justify,initial)}.wp-block-navigation .has-child.open-always .wp-block-navigation__submenu-container,.wp-block-navigation .has-child.open-always.wp-block-navigation-submenu{gap:var(--wp--style--block-gap,2em)}.wp-block-navigation .has-child.open-always .wp-block-navigation-item,.wp-block-navigation .has-child.open-always .wp-block-navigation__submenu-container,.wp-block-navigation .has-child.open-always.wp-block-navigation-submenu{padding-bottom:0;padding-top:0}.wp-block-navigation .has-child.open-always .wp-block-navigation__submenu-container{padding-left:var(--wp--style--block-gap,2em);padding-right:var(--wp--style--block-gap,2em)}.wp-block-navigation .has-child.open-always .wp-block-navigation__submenu-container .wp-block-navigation-item__content{padding:0}.wp-block-navigation .has-child.open-always .wp-block-navigation__submenu-container>.wp-block-navigation-item>.wp-block-navigation-item__content,.wp-block-navigation .has-child.open-always>.wp-block-navigation-item__content{flex-grow:0}.wp-block-navigation .has-child.open-always>.wp-block-navigation__submenu-container{background-color:transparent;border:none;color:inherit;flex-basis:100%;height:auto;opacity:1;overflow:visible;position:static;visibility:visible;width:auto}.wp-block-navigation.has-background .has-child .wp-block-navigation__submenu-container{left:0;top:100%}@media (min-width:782px){.wp-block-navigation.has-background .has-child .wp-block-navigation__submenu-container .wp-block-navigation__submenu-container{left:100%;top:0}}.wp-block-navigation-submenu{display:flex;position:relative}.wp-block-navigation-submenu .wp-block-navigation__submenu-icon svg{stroke:currentColor}button.wp-block-navigation-item__content{background-color:transparent;border:none;color:currentColor;font-family:inherit;font-size:inherit;font-style:inherit;font-weight:inherit;letter-spacing:inherit;line-height:inherit;text-align:left;text-transform:inherit}.wp-block-navigation-submenu__toggle{cursor:pointer}.wp-block-navigation-submenu__toggle[aria-expanded=true]+.wp-block-navigation__submenu-icon>svg,.wp-block-navigation-submenu__toggle[aria-expanded=true]>svg{transform:rotate(180deg)}.wp-block-navigation-item.open-on-click .wp-block-navigation-submenu__toggle{padding-left:0;padding-right:.85em}.wp-block-navigation-item.open-on-click .wp-block-navigation-submenu__toggle+.wp-block-navigation__submenu-icon{margin-left:-.6em;pointer-events:none}.wp-block-navigation-item.open-on-click button.wp-block-navigation-item__content:not(.wp-block-navigation-submenu__toggle){padding:0}.wp-block-navigation .wp-block-page-list,.wp-block-navigation__container,.wp-block-navigation__responsive-close,.wp-block-navigation__responsive-container,.wp-block-navigation__responsive-container-content,.wp-block-navigation__responsive-dialog{gap:inherit}:where(.wp-block-navigation.has-background .wp-block-navigation-item a:not(.wp-element-button)),:where(.wp-block-navigation.has-background .wp-block-navigation-submenu a:not(.wp-element-button)){padding:.5em 1em}:where(.wp-block-navigation .wp-block-navigation__submenu-container .wp-block-navigation-item a:not(.wp-element-button)),:where(.wp-block-navigation .wp-block-navigation__submenu-container .wp-block-navigation-submenu a:not(.wp-element-button)),:where(.wp-block-navigation .wp-block-navigation__submenu-container .wp-block-navigation-submenu button.wp-block-navigation-item__content),:where(.wp-block-navigation .wp-block-navigation__submenu-container .wp-block-pages-list__item button.wp-block-navigation-item__content){padding:.5em 1em}.wp-block-navigation.items-justified-right .wp-block-navigation__container .has-child .wp-block-navigation__submenu-container,.wp-block-navigation.items-justified-right .wp-block-page-list>.has-child .wp-block-navigation__submenu-container,.wp-block-navigation.items-justified-space-between .wp-block-page-list>.has-child:last-child .wp-block-navigation__submenu-container,.wp-block-navigation.items-justified-space-between>.wp-block-navigation__container>.has-child:last-child .wp-block-navigation__submenu-container{left:auto;right:0}.wp-block-navigation.items-justified-right .wp-block-navigation__container .has-child .wp-block-navigation__submenu-container .wp-block-navigation__submenu-container,.wp-block-navigation.items-justified-right .wp-block-page-list>.has-child .wp-block-navigation__submenu-container .wp-block-navigation__submenu-container,.wp-block-navigation.items-justified-space-between .wp-block-page-list>.has-child:last-child .wp-block-navigation__submenu-container .wp-block-navigation__submenu-container,.wp-block-navigation.items-justified-space-between>.wp-block-navigation__container>.has-child:last-child .wp-block-navigation__submenu-container .wp-block-navigation__submenu-container{left:-1px;right:-1px}@media (min-width:782px){.wp-block-navigation.items-justified-right .wp-block-navigation__container .has-child .wp-block-navigation__submenu-container .wp-block-navigation__submenu-container,.wp-block-navigation.items-justified-right .wp-block-page-list>.has-child .wp-block-navigation__submenu-container .wp-block-navigation__submenu-container,.wp-block-navigation.items-justified-space-between .wp-block-page-list>.has-child:last-child .wp-block-navigation__submenu-container .wp-block-navigation__submenu-container,.wp-block-navigation.items-justified-space-between>.wp-block-navigation__container>.has-child:last-child .wp-block-navigation__submenu-container .wp-block-navigation__submenu-container{left:auto;right:100%}}.wp-block-navigation:not(.has-background) .wp-block-navigation__submenu-container{background-color:#fff;border:1px solid rgba(0,0,0,.15)}.wp-block-navigation.has-background .wp-block-navigation__submenu-container{background-color:inherit}.wp-block-navigation:not(.has-text-color) .wp-block-navigation__submenu-container{color:#000}.wp-block-navigation__container{align-items:var(--navigation-layout-align,initial);display:flex;flex-direction:var(--navigation-layout-direction,initial);flex-wrap:var(--navigation-layout-wrap,wrap);justify-content:var(--navigation-layout-justify,initial);list-style:none;margin:0;padding-left:0}.wp-block-navigation__container .is-responsive{display:none}.wp-block-navigation__container:only-child,.wp-block-page-list:only-child{flex-grow:1}@keyframes overlay-menu__fade-in-animation{0%{opacity:0;transform:translateY(.5em)}to{opacity:1;transform:translateY(0)}}.wp-block-navigation__responsive-container{bottom:0;display:none;left:0;position:fixed;right:0;top:0}.wp-block-navigation__responsive-container :where(.wp-block-navigation-item a){color:inherit}.wp-block-navigation__responsive-container .wp-block-navigation__responsive-container-content{align-items:var(--navigation-layout-align,initial);display:flex;flex-direction:var(--navigation-layout-direction,initial);flex-wrap:var(--navigation-layout-wrap,wrap);justify-content:var(--navigation-layout-justify,initial)}.wp-block-navigation__responsive-container:not(.is-menu-open.is-menu-open){background-color:inherit!important;color:inherit!important}.wp-block-navigation__responsive-container.is-menu-open{background-color:inherit;display:flex;flex-direction:column}@media not (prefers-reduced-motion){.wp-block-navigation__responsive-container.is-menu-open{animation:overlay-menu__fade-in-animation .1s ease-out;animation-fill-mode:forwards}}.wp-block-navigation__responsive-container.is-menu-open:not(.disable-default-overlay){padding:clamp(1rem,var(--wp--style--root--padding-top),20rem) clamp(1rem,var(--wp--style--root--padding-right),20rem) clamp(1rem,var(--wp--style--root--padding-bottom),20rem) clamp(1rem,var(--wp--style--root--padding-left),20rem)}.wp-block-navigation__responsive-container.is-menu-open{overflow:auto;z-index:100000}.wp-block-navigation__responsive-container.is-menu-open:not(.disable-default-overlay) .wp-block-navigation__responsive-container-content{padding-top:calc(2rem + 24px)}.wp-block-navigation__responsive-container.is-menu-open:where(:not(.disable-default-overlay)) .wp-block-navigation__responsive-container-content{align-items:var(--navigation-layout-justification-setting,inherit);display:flex;flex-direction:column;flex-wrap:nowrap;overflow:visible}.wp-block-navigation__responsive-container.is-menu-open:where(:not(.disable-default-overlay)) .wp-block-navigation__responsive-container-content,.wp-block-navigation__responsive-container.is-menu-open:where(:not(.disable-default-overlay)) .wp-block-navigation__responsive-container-content .wp-block-navigation__container,.wp-block-navigation__responsive-container.is-menu-open:where(:not(.disable-default-overlay)) .wp-block-navigation__responsive-container-content .wp-block-page-list{justify-content:flex-start}.wp-block-navigation__responsive-container.is-menu-open:where(:not(.disable-default-overlay)) .wp-block-navigation__responsive-container-content .wp-block-navigation__submenu-icon{display:none}.wp-block-navigation__responsive-container.is-menu-open:where(:not(.disable-default-overlay)) .wp-block-navigation__responsive-container-content .has-child .wp-block-navigation__submenu-container{border:none;height:auto;min-width:200px;opacity:1;overflow:initial;padding-left:2rem;padding-right:2rem;position:static;visibility:visible;width:auto}.wp-block-navigation__responsive-container.is-menu-open:where(:not(.disable-default-overlay)) .wp-block-navigation__responsive-container-content .wp-block-navigation__container,.wp-block-navigation__responsive-container.is-menu-open:where(:not(.disable-default-overlay)) .wp-block-navigation__responsive-container-content .wp-block-navigation__submenu-container{gap:inherit}.wp-block-navigation__responsive-container.is-menu-open:where(:not(.disable-default-overlay)) .wp-block-navigation__responsive-container-content .wp-block-navigation__submenu-container{padding-top:var(--wp--style--block-gap,2em)}.wp-block-navigation__responsive-container.is-menu-open:where(:not(.disable-default-overlay)) .wp-block-navigation__responsive-container-content .wp-block-navigation-item__content{padding:0}.wp-block-navigation__responsive-container.is-menu-open:where(:not(.disable-default-overlay)) .wp-block-navigation__responsive-container-content .wp-block-navigation-item,.wp-block-navigation__responsive-container.is-menu-open:where(:not(.disable-default-overlay)) .wp-block-navigation__responsive-container-content .wp-block-navigation__container,.wp-block-navigation__responsive-container.is-menu-open:where(:not(.disable-default-overlay)) .wp-block-navigation__responsive-container-content .wp-block-page-list{align-items:var(--navigation-layout-justification-setting,initial);display:flex;flex-direction:column}.wp-block-navigation__responsive-container.is-menu-open:where(:not(.disable-default-overlay)) .wp-block-navigation-item,.wp-block-navigation__responsive-container.is-menu-open:where(:not(.disable-default-overlay)) .wp-block-navigation-item .wp-block-navigation__submenu-container,.wp-block-navigation__responsive-container.is-menu-open:where(:not(.disable-default-overlay)) .wp-block-navigation__container,.wp-block-navigation__responsive-container.is-menu-open:where(:not(.disable-default-overlay)) .wp-block-page-list{background:transparent!important;color:inherit!important}.wp-block-navigation__responsive-container.is-menu-open:where(:not(.disable-default-overlay)) .wp-block-navigation__submenu-container.wp-block-navigation__submenu-container.wp-block-navigation__submenu-container.wp-block-navigation__submenu-container{left:auto;right:auto}.wp-block-navigation__responsive-container.disable-default-overlay .wp-block-navigation__overlay-container{display:none;width:100%}.wp-block-navigation__responsive-container.disable-default-overlay .wp-block-navigation__responsive-close{max-width:none}.wp-block-navigation__responsive-container.disable-default-overlay.is-menu-open .wp-block-navigation__responsive-container-content>:not(.wp-block-navigation__overlay-container){display:none}.wp-block-navigation__responsive-container.disable-default-overlay.is-menu-open .wp-block-navigation__responsive-container-content .wp-block-navigation__overlay-container{display:block}.wp-block-navigation__responsive-container.disable-default-overlay.is-menu-open .wp-block-navigation__responsive-container-content .wp-block-navigation__overlay-container .wp-block-navigation__submenu-container{left:0;right:auto}@media (min-width:600px){.wp-block-navigation__responsive-container:not(.hidden-by-default):not(.is-menu-open){background-color:inherit;display:block;position:relative;width:100%;z-index:auto}.wp-block-navigation__responsive-container:not(.hidden-by-default):not(.is-menu-open) .wp-block-navigation__responsive-container-close{display:none}.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__submenu-container.wp-block-navigation__submenu-container.wp-block-navigation__submenu-container.wp-block-navigation__submenu-container{left:0}}.wp-block-navigation:not(.has-background) .wp-block-navigation__responsive-container.is-menu-open:not(.disable-default-overlay){background-color:#fff}.wp-block-navigation:not(.has-text-color) .wp-block-navigation__responsive-container.is-menu-open:not(.disable-default-overlay){color:#000}.wp-block-navigation__toggle_button_label{font-size:1rem;font-weight:700}.wp-block-navigation__responsive-container-close,.wp-block-navigation__responsive-container-open{background:transparent;border:none;color:currentColor;cursor:pointer;margin:0;padding:0;text-transform:inherit;vertical-align:middle}.wp-block-navigation__responsive-container-close svg,.wp-block-navigation__responsive-container-open svg{fill:currentColor;display:block;height:24px;pointer-events:none;width:24px}.wp-block-navigation__responsive-container-open{display:flex}.wp-block-navigation__responsive-container-open.wp-block-navigation__responsive-container-open.wp-block-navigation__responsive-container-open{font-family:inherit;font-size:inherit;font-weight:inherit}@media (min-width:600px){.wp-block-navigation__responsive-container-open:not(.always-shown){display:none}}.wp-block-navigation__responsive-container-close{position:absolute;right:0;top:0;z-index:2}.wp-block-navigation__responsive-container-close.wp-block-navigation__responsive-container-close.wp-block-navigation__responsive-container-close{font-family:inherit;font-size:inherit;font-weight:inherit}.disable-default-overlay .wp-block-navigation__responsive-container-close{right:clamp(1rem,var(--wp--style--root--padding-left),20rem);top:clamp(1rem,var(--wp--style--root--padding-left),20rem)}.wp-block-navigation__responsive-close{width:100%}.has-modal-open .wp-block-navigation__responsive-close{margin-left:auto;margin-right:auto;max-width:var(--wp--style--global--wide-size,100%)}.wp-block-navigation__responsive-close:focus{outline:none}.is-menu-open .wp-block-navigation__responsive-close,.is-menu-open .wp-block-navigation__responsive-container-content,.is-menu-open .wp-block-navigation__responsive-dialog{box-sizing:border-box}.wp-block-navigation__responsive-dialog{position:relative}.has-modal-open .admin-bar .is-menu-open:where(:not(.disable-default-overlay)) .wp-block-navigation__responsive-dialog{margin-top:46px}@media (min-width:782px){.has-modal-open .admin-bar .is-menu-open:where(:not(.disable-default-overlay)) .wp-block-navigation__responsive-dialog{margin-top:32px}}html.has-modal-open{overflow:hidden}
+/*# sourceURL=https://ipkorotkov.online/wp-includes/blocks/navigation/style.min.css */
+</style>
+<style id="wp-block-group-inline-css">
+.wp-block-group{box-sizing:border-box}:where(.wp-block-group.wp-block-group-is-layout-constrained){position:relative}
+/*# sourceURL=https://ipkorotkov.online/wp-includes/blocks/group/style.min.css */
+</style>
+<style id="wp-block-post-title-inline-css">
+.wp-block-post-title{box-sizing:border-box;word-break:break-word}.wp-block-post-title :where(a){display:inline-block;font-family:inherit;font-size:inherit;font-style:inherit;font-weight:inherit;letter-spacing:inherit;line-height:inherit;text-decoration:inherit}
+/*# sourceURL=https://ipkorotkov.online/wp-includes/blocks/post-title/style.min.css */
+</style>
+<style id="wp-block-post-featured-image-inline-css">
+.wp-block-post-featured-image{margin-left:0;margin-right:0}.wp-block-post-featured-image a{display:block;height:100%}.wp-block-post-featured-image :where(img){box-sizing:border-box;height:auto;max-width:100%;vertical-align:bottom;width:100%}.wp-block-post-featured-image.alignfull img,.wp-block-post-featured-image.alignwide img{width:100%}.wp-block-post-featured-image .wp-block-post-featured-image__overlay.has-background-dim{background-color:#000;inset:0;position:absolute}.wp-block-post-featured-image{position:relative}.wp-block-post-featured-image .wp-block-post-featured-image__overlay.has-background-gradient{background-color:transparent}.wp-block-post-featured-image .wp-block-post-featured-image__overlay.has-background-dim-0{opacity:0}.wp-block-post-featured-image .wp-block-post-featured-image__overlay.has-background-dim-10{opacity:.1}.wp-block-post-featured-image .wp-block-post-featured-image__overlay.has-background-dim-20{opacity:.2}.wp-block-post-featured-image .wp-block-post-featured-image__overlay.has-background-dim-30{opacity:.3}.wp-block-post-featured-image .wp-block-post-featured-image__overlay.has-background-dim-40{opacity:.4}.wp-block-post-featured-image .wp-block-post-featured-image__overlay.has-background-dim-50{opacity:.5}.wp-block-post-featured-image .wp-block-post-featured-image__overlay.has-background-dim-60{opacity:.6}.wp-block-post-featured-image .wp-block-post-featured-image__overlay.has-background-dim-70{opacity:.7}.wp-block-post-featured-image .wp-block-post-featured-image__overlay.has-background-dim-80{opacity:.8}.wp-block-post-featured-image .wp-block-post-featured-image__overlay.has-background-dim-90{opacity:.9}.wp-block-post-featured-image .wp-block-post-featured-image__overlay.has-background-dim-100{opacity:1}.wp-block-post-featured-image:where(.alignleft,.alignright){width:100%}
+/*# sourceURL=https://ipkorotkov.online/wp-includes/blocks/post-featured-image/style.min.css */
+</style>
+<style id="wp-block-paragraph-inline-css">
+.is-small-text{font-size:.875em}.is-regular-text{font-size:1em}.is-large-text{font-size:2.25em}.is-larger-text{font-size:3em}.has-drop-cap:not(:focus):first-letter{float:left;font-size:8.4em;font-style:normal;font-weight:100;line-height:.68;margin:.05em .1em 0 0;text-transform:uppercase}body.rtl .has-drop-cap:not(:focus):first-letter{float:none;margin-left:.1em}p.has-drop-cap.has-background{overflow:hidden}:root :where(p.has-background){padding:1.25em 2.375em}:where(p.has-text-color:not(.has-link-color)) a{color:inherit}p.has-text-align-left[style*="writing-mode:vertical-lr"],p.has-text-align-right[style*="writing-mode:vertical-rl"]{rotate:180deg}
+/*# sourceURL=https://ipkorotkov.online/wp-includes/blocks/paragraph/style.min.css */
+</style>
+<style id="wp-block-post-author-name-inline-css">
+.wp-block-post-author-name{box-sizing:border-box}
+/*# sourceURL=https://ipkorotkov.online/wp-includes/blocks/post-author-name/style.min.css */
+</style>
+<style id="wp-block-post-terms-inline-css">
+.wp-block-post-terms{box-sizing:border-box}.wp-block-post-terms .wp-block-post-terms__separator{white-space:pre-wrap}
+/*# sourceURL=https://ipkorotkov.online/wp-includes/blocks/post-terms/style.min.css */
+</style>
+<style id="wp-block-post-content-inline-css">
+.wp-block-post-content{display:flow-root}
+/*# sourceURL=https://ipkorotkov.online/wp-includes/blocks/post-content/style.min.css */
+</style>
+<style id="wp-block-post-navigation-link-inline-css">
+.wp-block-post-navigation-link .wp-block-post-navigation-link__arrow-previous{display:inline-block;margin-right:1ch}.wp-block-post-navigation-link .wp-block-post-navigation-link__arrow-previous:not(.is-arrow-chevron){transform:scaleX(1)}.wp-block-post-navigation-link .wp-block-post-navigation-link__arrow-next{display:inline-block;margin-left:1ch}.wp-block-post-navigation-link .wp-block-post-navigation-link__arrow-next:not(.is-arrow-chevron){transform:scaleX(1)}.wp-block-post-navigation-link.has-text-align-left[style*="writing-mode: vertical-lr"],.wp-block-post-navigation-link.has-text-align-right[style*="writing-mode: vertical-rl"]{rotate:180deg}
+/*# sourceURL=https://ipkorotkov.online/wp-includes/blocks/post-navigation-link/style.min.css */
+</style>
+<style id="wp-block-heading-inline-css">
+h1:where(.wp-block-heading).has-background,h2:where(.wp-block-heading).has-background,h3:where(.wp-block-heading).has-background,h4:where(.wp-block-heading).has-background,h5:where(.wp-block-heading).has-background,h6:where(.wp-block-heading).has-background{padding:1.25em 2.375em}h1.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]),h1.has-text-align-right[style*=writing-mode]:where([style*=vertical-rl]),h2.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]),h2.has-text-align-right[style*=writing-mode]:where([style*=vertical-rl]),h3.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]),h3.has-text-align-right[style*=writing-mode]:where([style*=vertical-rl]),h4.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]),h4.has-text-align-right[style*=writing-mode]:where([style*=vertical-rl]),h5.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]),h5.has-text-align-right[style*=writing-mode]:where([style*=vertical-rl]),h6.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]),h6.has-text-align-right[style*=writing-mode]:where([style*=vertical-rl]){rotate:180deg}
+/*# sourceURL=https://ipkorotkov.online/wp-includes/blocks/heading/style.min.css */
+</style>
+<style id="wp-block-post-date-inline-css">
+.wp-block-post-date{box-sizing:border-box}
+/*# sourceURL=https://ipkorotkov.online/wp-includes/blocks/post-date/style.min.css */
+</style>
+<style id="wp-block-post-template-inline-css">
+.wp-block-post-template{box-sizing:border-box;list-style:none;margin-bottom:0;margin-top:0;max-width:100%;padding:0}.wp-block-post-template.is-flex-container{display:flex;flex-direction:row;flex-wrap:wrap;gap:1.25em}.wp-block-post-template.is-flex-container>li{margin:0;width:100%}@media (min-width:600px){.wp-block-post-template.is-flex-container.is-flex-container.columns-2>li{width:calc(50% - .625em)}.wp-block-post-template.is-flex-container.is-flex-container.columns-3>li{width:calc(33.33333% - .83333em)}.wp-block-post-template.is-flex-container.is-flex-container.columns-4>li{width:calc(25% - .9375em)}.wp-block-post-template.is-flex-container.is-flex-container.columns-5>li{width:calc(20% - 1em)}.wp-block-post-template.is-flex-container.is-flex-container.columns-6>li{width:calc(16.66667% - 1.04167em)}}@media (max-width:600px){.wp-block-post-template-is-layout-grid[class*=columns-]:not(.has-native-responsive-grid){grid-template-columns:1fr}}.wp-block-post-template-is-layout-constrained>li>.alignright,.wp-block-post-template-is-layout-flow>li>.alignright{float:right;margin-inline-end:0;margin-inline-start:2em}.wp-block-post-template-is-layout-constrained>li>.alignleft,.wp-block-post-template-is-layout-flow>li>.alignleft{float:left;margin-inline-end:2em;margin-inline-start:0}.wp-block-post-template-is-layout-constrained>li>.aligncenter,.wp-block-post-template-is-layout-flow>li>.aligncenter{margin-inline-end:auto;margin-inline-start:auto}
+/*# sourceURL=https://ipkorotkov.online/wp-includes/blocks/post-template/style.min.css */
+</style>
+<style id="wp-block-columns-inline-css">
+.wp-block-columns{box-sizing:border-box;display:flex;flex-wrap:wrap!important}@media (min-width:782px){.wp-block-columns{flex-wrap:nowrap!important}}.wp-block-columns{align-items:normal!important}.wp-block-columns.are-vertically-aligned-top{align-items:flex-start}.wp-block-columns.are-vertically-aligned-center{align-items:center}.wp-block-columns.are-vertically-aligned-bottom{align-items:flex-end}@media (max-width:781px){.wp-block-columns:not(.is-not-stacked-on-mobile)>.wp-block-column{flex-basis:100%!important}}@media (min-width:782px){.wp-block-columns:not(.is-not-stacked-on-mobile)>.wp-block-column{flex-basis:0;flex-grow:1}.wp-block-columns:not(.is-not-stacked-on-mobile)>.wp-block-column[style*=flex-basis]{flex-grow:0}}.wp-block-columns.is-not-stacked-on-mobile{flex-wrap:nowrap!important}.wp-block-columns.is-not-stacked-on-mobile>.wp-block-column{flex-basis:0;flex-grow:1}.wp-block-columns.is-not-stacked-on-mobile>.wp-block-column[style*=flex-basis]{flex-grow:0}:where(.wp-block-columns){margin-bottom:1.75em}:where(.wp-block-columns.has-background){padding:1.25em 2.375em}.wp-block-column{flex-grow:1;min-width:0;overflow-wrap:break-word;word-break:break-word}.wp-block-column.is-vertically-aligned-top{align-self:flex-start}.wp-block-column.is-vertically-aligned-center{align-self:center}.wp-block-column.is-vertically-aligned-bottom{align-self:flex-end}.wp-block-column.is-vertically-aligned-stretch{align-self:stretch}.wp-block-column.is-vertically-aligned-bottom,.wp-block-column.is-vertically-aligned-center,.wp-block-column.is-vertically-aligned-top{width:100%}
+/*# sourceURL=https://ipkorotkov.online/wp-includes/blocks/columns/style.min.css */
+</style>
+<style id="wp-block-separator-inline-css">
+@charset "UTF-8";.wp-block-separator{border:none;border-top:2px solid}:root :where(.wp-block-separator.is-style-dots){height:auto;line-height:1;text-align:center}:root :where(.wp-block-separator.is-style-dots):before{color:currentColor;content:"···";font-family:serif;font-size:1.5em;letter-spacing:2em;padding-left:2em}.wp-block-separator.is-style-dots{background:none!important;border:none!important}
+/*# sourceURL=https://ipkorotkov.online/wp-includes/blocks/separator/style.min.css */
+</style>
+<style id="wp-block-library-inline-css">
+:root{--wp-block-synced-color:#7a00df;--wp-block-synced-color--rgb:122,0,223;--wp-bound-block-color:var(--wp-block-synced-color);--wp-editor-canvas-background:#ddd;--wp-admin-theme-color:#007cba;--wp-admin-theme-color--rgb:0,124,186;--wp-admin-theme-color-darker-10:#006ba1;--wp-admin-theme-color-darker-10--rgb:0,107,160.5;--wp-admin-theme-color-darker-20:#005a87;--wp-admin-theme-color-darker-20--rgb:0,90,135;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){:root{--wp-admin-border-width-focus:1.5px}}.wp-element-button{cursor:pointer}:root .has-very-light-gray-background-color{background-color:#eee}:root .has-very-dark-gray-background-color{background-color:#313131}:root .has-very-light-gray-color{color:#eee}:root .has-very-dark-gray-color{color:#313131}:root .has-vivid-green-cyan-to-vivid-cyan-blue-gradient-background{background:linear-gradient(135deg,#00d084,#0693e3)}:root .has-purple-crush-gradient-background{background:linear-gradient(135deg,#34e2e4,#4721fb 50%,#ab1dfe)}:root .has-hazy-dawn-gradient-background{background:linear-gradient(135deg,#faaca8,#dad0ec)}:root .has-subdued-olive-gradient-background{background:linear-gradient(135deg,#fafae1,#67a671)}:root .has-atomic-cream-gradient-background{background:linear-gradient(135deg,#fdd79a,#004a59)}:root .has-nightshade-gradient-background{background:linear-gradient(135deg,#330968,#31cdcf)}:root .has-midnight-gradient-background{background:linear-gradient(135deg,#020381,#2874fc)}:root{--wp--preset--font-size--normal:16px;--wp--preset--font-size--huge:42px}.has-regular-font-size{font-size:1em}.has-larger-font-size{font-size:2.625em}.has-normal-font-size{font-size:var(--wp--preset--font-size--normal)}.has-huge-font-size{font-size:var(--wp--preset--font-size--huge)}:root .has-text-align-center{text-align:center}:root .has-text-align-left{text-align:left}:root .has-text-align-right{text-align:right}.has-fit-text{white-space:nowrap!important}#end-resizable-editor-section{display:none}.aligncenter{clear:both}.items-justified-left{justify-content:flex-start}.items-justified-center{justify-content:center}.items-justified-right{justify-content:flex-end}.items-justified-space-between{justify-content:space-between}.screen-reader-text{word-wrap:normal!important;border:0;clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;padding:0;position:absolute;width:1px;word-break:normal!important}.screen-reader-text:focus{background-color:#ddd;clip-path:none;color:#444;display:block;font-size:1em;height:auto;left:5px;line-height:normal;padding:15px 23px 14px;text-decoration:none;top:5px;width:auto;z-index:100000}html :where(.has-border-color){border-style:solid}html :where([style^=border-color],[style*=";border-color"],[style*="; border-color"]){border-style:solid}html :where([style^=border-top-color],[style*=";border-top-color"],[style*="; border-top-color"]){border-top-style:solid}html :where([style^=border-right-color],[style*=";border-right-color"],[style*="; border-right-color"]){border-right-style:solid}html :where([style^=border-bottom-color],[style*=";border-bottom-color"],[style*="; border-bottom-color"]){border-bottom-style:solid}html :where([style^=border-left-color],[style*=";border-left-color"],[style*="; border-left-color"]){border-left-style:solid}html :where([style^=border-width],[style*=";border-width"],[style*="; border-width"]){border-style:solid}html :where([style^=border-top-width],[style*=";border-top-width"],[style*="; border-top-width"]){border-top-style:solid}html :where([style^=border-right-width],[style*=";border-right-width"],[style*="; border-right-width"]){border-right-style:solid}html :where([style^=border-bottom-width],[style*=";border-bottom-width"],[style*="; border-bottom-width"]){border-bottom-style:solid}html :where([style^=border-left-width],[style*=";border-left-width"],[style*="; border-left-width"]){border-left-style:solid}html :where(img[class*=wp-image-]){height:auto;max-width:100%}:where(figure){margin:0 0 1em}html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:var(--wp-admin--admin-bar--height,0px)}@media screen and (max-width:600px){html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:0px}}
+/*# sourceURL=/wp-includes/css/dist/block-library/common.min.css */
+</style>
+<style id="global-styles-inline-css">
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--color--base: #FFFFFF;--wp--preset--color--contrast: #111111;--wp--preset--color--accent-1: #FFEE58;--wp--preset--color--accent-2: #F6CFF4;--wp--preset--color--accent-3: #503AA8;--wp--preset--color--accent-4: #686868;--wp--preset--color--accent-5: #FBFAF3;--wp--preset--color--accent-6: color-mix(in srgb, currentColor 20%, transparent);--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgb(6,147,227) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgb(252,185,0) 0%,rgb(255,105,0) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgb(255,105,0) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 0.875rem;--wp--preset--font-size--medium: clamp(1rem, 1rem + ((1vw - 0.2rem) * 0.196), 1.125rem);--wp--preset--font-size--large: clamp(1.125rem, 1.125rem + ((1vw - 0.2rem) * 0.392), 1.375rem);--wp--preset--font-size--x-large: clamp(1.75rem, 1.75rem + ((1vw - 0.2rem) * 0.392), 2rem);--wp--preset--font-size--xx-large: clamp(2.15rem, 2.15rem + ((1vw - 0.2rem) * 1.333), 3rem);--wp--preset--font-family--manrope: Manrope, sans-serif;--wp--preset--font-family--fira-code: "Fira Code", monospace;--wp--preset--spacing--20: 10px;--wp--preset--spacing--30: 20px;--wp--preset--spacing--40: 30px;--wp--preset--spacing--50: clamp(30px, 5vw, 50px);--wp--preset--spacing--60: clamp(30px, 7vw, 70px);--wp--preset--spacing--70: clamp(50px, 7vw, 90px);--wp--preset--spacing--80: clamp(70px, 10vw, 140px);--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);--wp--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);}.wp-block-button{--wp--preset--dimension--25: 25%;--wp--preset--dimension--50: 50%;--wp--preset--dimension--75: 75%;--wp--preset--dimension--100: 100%;}:root { --wp--style--global--content-size: 645px;--wp--style--global--wide-size: 1340px; }:where(body) { margin: 0; }.wp-site-blocks { padding-top: var(--wp--style--root--padding-top); padding-bottom: var(--wp--style--root--padding-bottom); }.has-global-padding { padding-right: var(--wp--style--root--padding-right); padding-left: var(--wp--style--root--padding-left); }.has-global-padding > .alignfull { margin-right: calc(var(--wp--style--root--padding-right) * -1); margin-left: calc(var(--wp--style--root--padding-left) * -1); }.has-global-padding :where(:not(.alignfull.is-layout-flow) > .has-global-padding:not(.wp-block-block, .alignfull)) { padding-right: 0; padding-left: 0; }.has-global-padding :where(:not(.alignfull.is-layout-flow) > .has-global-padding:not(.wp-block-block, .alignfull)) > .alignfull { margin-left: 0; margin-right: 0; }.wp-site-blocks > .alignleft { float: left; margin-right: 2em; }.wp-site-blocks > .alignright { float: right; margin-left: 2em; }.wp-site-blocks > .aligncenter { justify-content: center; margin-left: auto; margin-right: auto; }:where(.wp-site-blocks) > * { margin-block-start: 1.2rem; margin-block-end: 0; }:where(.wp-site-blocks) > :first-child { margin-block-start: 0; }:where(.wp-site-blocks) > :last-child { margin-block-end: 0; }:root { --wp--style--block-gap: 1.2rem; }:root :where(.is-layout-flow) > :first-child{margin-block-start: 0;}:root :where(.is-layout-flow) > :last-child{margin-block-end: 0;}:root :where(.is-layout-flow) > *{margin-block-start: 1.2rem;margin-block-end: 0;}:root :where(.is-layout-constrained) > :first-child{margin-block-start: 0;}:root :where(.is-layout-constrained) > :last-child{margin-block-end: 0;}:root :where(.is-layout-constrained) > *{margin-block-start: 1.2rem;margin-block-end: 0;}:root :where(.is-layout-flex){gap: 1.2rem;}:root :where(.is-layout-grid){gap: 1.2rem;}.is-layout-flow > .alignleft{float: left;margin-inline-start: 0;margin-inline-end: 2em;}.is-layout-flow > .alignright{float: right;margin-inline-start: 2em;margin-inline-end: 0;}.is-layout-flow > .aligncenter{margin-left: auto !important;margin-right: auto !important;}.is-layout-constrained > .alignleft{float: left;margin-inline-start: 0;margin-inline-end: 2em;}.is-layout-constrained > .alignright{float: right;margin-inline-start: 2em;margin-inline-end: 0;}.is-layout-constrained > .aligncenter{margin-left: auto !important;margin-right: auto !important;}.is-layout-constrained > :where(:not(.alignleft):not(.alignright):not(.alignfull)){max-width: var(--wp--style--global--content-size);margin-left: auto !important;margin-right: auto !important;}.is-layout-constrained > .alignwide{max-width: var(--wp--style--global--wide-size);}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}body{background-color: var(--wp--preset--color--base);color: var(--wp--preset--color--contrast);font-family: var(--wp--preset--font-family--manrope);font-size: var(--wp--preset--font-size--large);font-weight: 300;letter-spacing: -0.1px;line-height: 1.4;--wp--style--root--padding-top: 0px;--wp--style--root--padding-right: var(--wp--preset--spacing--50);--wp--style--root--padding-bottom: 0px;--wp--style--root--padding-left: var(--wp--preset--spacing--50);}a:where(:not(.wp-element-button)){color: currentColor;}:root :where(a:where(:not(.wp-element-button)):hover){text-decoration: none;}h1, h2, h3, h4, h5, h6{font-weight: 400;letter-spacing: -0.1px;line-height: 1.125;}h1{font-size: var(--wp--preset--font-size--xx-large);}h2{font-size: var(--wp--preset--font-size--x-large);}h3{font-size: var(--wp--preset--font-size--large);}h4{font-size: var(--wp--preset--font-size--medium);}h5{font-size: var(--wp--preset--font-size--small);letter-spacing: 0.5px;}h6{font-size: var(--wp--preset--font-size--small);font-weight: 700;letter-spacing: 1.4px;text-transform: uppercase;}:root :where(.wp-element-button, .wp-block-button__link){background-color: var(--wp--preset--color--contrast);border-width: 0;color: var(--wp--preset--color--base);font-family: inherit;font-size: var(--wp--preset--font-size--medium);font-style: inherit;font-weight: inherit;letter-spacing: inherit;line-height: inherit;padding-top: 1rem;padding-right: 2.25rem;padding-bottom: 1rem;padding-left: 2.25rem;text-decoration: none;text-transform: inherit;}:root :where(.wp-element-button:hover, .wp-block-button__link:hover){background-color: color-mix(in srgb, var(--wp--preset--color--contrast) 85%, transparent);border-color: transparent;color: var(--wp--preset--color--base);}:root :where(.wp-element-button:focus, .wp-block-button__link:focus){outline-color: var(--wp--preset--color--accent-4);outline-offset: 2px;}:root :where(.wp-element-caption, .wp-block-audio figcaption, .wp-block-embed figcaption, .wp-block-gallery figcaption, .wp-block-image figcaption, .wp-block-table figcaption, .wp-block-video figcaption){font-size: var(--wp--preset--font-size--small);line-height: 1.4;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-base-color{color: var(--wp--preset--color--base) !important;}.has-contrast-color{color: var(--wp--preset--color--contrast) !important;}.has-accent-1-color{color: var(--wp--preset--color--accent-1) !important;}.has-accent-2-color{color: var(--wp--preset--color--accent-2) !important;}.has-accent-3-color{color: var(--wp--preset--color--accent-3) !important;}.has-accent-4-color{color: var(--wp--preset--color--accent-4) !important;}.has-accent-5-color{color: var(--wp--preset--color--accent-5) !important;}.has-accent-6-color{color: var(--wp--preset--color--accent-6) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-base-background-color{background-color: var(--wp--preset--color--base) !important;}.has-contrast-background-color{background-color: var(--wp--preset--color--contrast) !important;}.has-accent-1-background-color{background-color: var(--wp--preset--color--accent-1) !important;}.has-accent-2-background-color{background-color: var(--wp--preset--color--accent-2) !important;}.has-accent-3-background-color{background-color: var(--wp--preset--color--accent-3) !important;}.has-accent-4-background-color{background-color: var(--wp--preset--color--accent-4) !important;}.has-accent-5-background-color{background-color: var(--wp--preset--color--accent-5) !important;}.has-accent-6-background-color{background-color: var(--wp--preset--color--accent-6) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-base-border-color{border-color: var(--wp--preset--color--base) !important;}.has-contrast-border-color{border-color: var(--wp--preset--color--contrast) !important;}.has-accent-1-border-color{border-color: var(--wp--preset--color--accent-1) !important;}.has-accent-2-border-color{border-color: var(--wp--preset--color--accent-2) !important;}.has-accent-3-border-color{border-color: var(--wp--preset--color--accent-3) !important;}.has-accent-4-border-color{border-color: var(--wp--preset--color--accent-4) !important;}.has-accent-5-border-color{border-color: var(--wp--preset--color--accent-5) !important;}.has-accent-6-border-color{border-color: var(--wp--preset--color--accent-6) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}.has-xx-large-font-size{font-size: var(--wp--preset--font-size--xx-large) !important;}.has-manrope-font-family{font-family: var(--wp--preset--font-family--manrope) !important;}.has-fira-code-font-family{font-family: var(--wp--preset--font-family--fira-code) !important;}@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* IPKOROTKOV — unified minimal design system */
+
+/* 1. Base */
+:root{color-scheme:light;--ipk-text:#111;--ipk-body:#333;--ipk-muted:#666;--ipk-line:#e8e8e8;--ipk-soft:#f7f7f7;--ipk-accent:#2563eb;--ipk-content:1120px}
+*,*::before,*::after{box-sizing:border-box}
+html,body,.wp-site-blocks{min-width:0;background:#fff;color:var(--ipk-text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+.wp-site-blocks{min-height:100vh}
+img,video,iframe,svg{max-width:100%}
+.wp-block-post-content,.entry-content{width:min(var(--ipk-content),calc(100% - 48px));max-width:var(--ipk-content);margin-inline:auto;color:var(--ipk-body);font-size:16px;line-height:1.75}
+.wp-block-post-content p,.entry-content p{max-width:76ch;color:var(--ipk-body);line-height:1.75}
+h1,h2,h3,h4,.wp-block-post-title{color:var(--ipk-text);font-weight:600;letter-spacing:-.025em;line-height:1.2}
+.wp-block-post-title{font-size:clamp(2rem,4vw,3.2rem);margin:0 0 1.4rem}
+.wp-block-post-content h2,.entry-content h2{font-size:clamp(1.55rem,2.4vw,2rem);margin:2.2em 0 .7em}
+.wp-block-post-content h3,.entry-content h3{font-size:1.2rem;margin:1.6em 0 .55em}
+a,.wp-block-post-content a,.entry-content a{color:var(--ipk-text);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover,.wp-block-post-content a:hover,.entry-content a:hover{color:var(--ipk-accent)}
+.wp-block-button__link,.entry-content a.btn,.wp-block-jetpack-contact-form button[type=submit]{display:inline-flex;align-items:center;justify-content:center;padding:12px 20px;border:1px solid var(--ipk-text);border-radius:8px;background:var(--ipk-text);color:#fff;font-weight:600;text-decoration:none;box-shadow:none}
+.wp-block-button__link:hover,.entry-content a.btn:hover,.wp-block-jetpack-contact-form button[type=submit]:hover{border-color:var(--ipk-accent);background:var(--ipk-accent);color:#fff}
+.is-style-outline>.wp-block-button__link{background:#fff;color:var(--ipk-text)}
+.wp-block-post-content pre{max-width:100%;overflow:auto;padding:18px;border:1px solid var(--ipk-line);border-radius:8px;background:var(--ipk-soft);color:var(--ipk-text)}
+.wp-block-post-content blockquote,.wp-block-quote{padding:16px 22px;border:0;border-left:3px solid var(--ipk-text);background:var(--ipk-soft);color:var(--ipk-body)}
+.wp-block-post-content blockquote p,.wp-block-quote p{color:var(--ipk-body)}
+
+/* 2. Header and footer */
+header.wp-block-template-part,.wp-site-blocks>header{border-bottom:1px solid var(--ipk-line);background:#fff;box-shadow:none}
+.wp-block-site-title,.wp-block-site-title a{color:var(--ipk-text);font-weight:650;letter-spacing:-.035em;text-decoration:none}
+.wp-block-navigation a{color:var(--ipk-text);text-decoration:none}
+.wp-block-navigation a:hover{color:var(--ipk-accent)}
+.site-footer{margin-top:36px;padding:42px 24px 24px;border-top:1px solid var(--ipk-line);background:#fff;color:#444}
+.site-footer h2,.site-footer h3,.site-footer .wp-block-site-title,.site-footer .wp-block-site-title a{color:var(--ipk-text)}
+.site-footer a{color:var(--ipk-text)}
+.footer-separator{border-color:var(--ipk-line)}
+.footer-copy{color:var(--ipk-muted)}
+
+/* 3. Homepage */
+.home-page{width:min(1320px,calc(100% - 48px));max-width:1320px;margin-inline:auto;padding:44px 24px 72px}
+.home-hero{padding:clamp(42px,5.5vw,78px);border:1px solid var(--ipk-line);border-radius:16px;background:#fff;box-shadow:none}
+.home-eyebrow,.card-index{color:var(--ipk-muted);font-size:.82rem;letter-spacing:.06em}
+.home-title{max-width:900px;margin-top:12px;color:var(--ipk-text);font-size:clamp(2.2rem,4.5vw,4rem);line-height:1.1;letter-spacing:-.04em}
+.home-lead{max-width:780px;color:#444;font-size:clamp(1.05rem,1.5vw,1.22rem);line-height:1.7}
+.home-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.home-directions,.home-process,.home-server{width:min(1120px,100%);max-width:1120px;margin:68px auto 0}
+.home-directions>.service-cards,.home-process>.wp-block-columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch;margin-top:28px}
+.home-directions>.service-cards>.wp-block-column,.home-process>.wp-block-columns>.wp-block-column{min-width:0;width:auto;max-width:none;flex-basis:auto;margin:0}
+.service-card{display:flex;flex-direction:column;gap:10px;height:100%;min-height:0;padding:26px;border:1px solid var(--ipk-line);border-radius:12px;background:#fff;box-shadow:none}
+.service-card h3,.home-python h3,.home-process h3,.home-server h3{color:var(--ipk-text);font-size:1.2rem;line-height:1.3}
+.service-card p,.home-python p,.home-process p,.home-server p{color:#444;line-height:1.6}
+.service-card figure{margin:4px 0 8px}
+.service-card figure img{width:100%;height:170px;object-fit:cover}
+.service-card p:last-child{margin-top:auto;padding-top:10px}
+.service-card a,.home-python a,.home-server a{color:var(--ipk-text);font-weight:600}
+.home-python,.home-server{padding:28px;border:1px solid var(--ipk-line);border-radius:12px;background:#fff;box-shadow:none}
+.home-python{margin-top:20px}
+.home-process>.wp-block-columns>.wp-block-column{padding:22px 24px;border:1px solid var(--ipk-line);border-radius:12px;background:#fff}
+.home-cta{margin-top:72px;padding:clamp(28px,5vw,52px);border:1px solid var(--ipk-line);border-radius:14px;background:var(--ipk-soft)}
+.home-cta p{max-width:760px;color:#444;line-height:1.7}
+
+/* 4. Service catalog and service pages */
+.service-category-intro{max-width:76ch;color:#333}
+.service-category-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px}
+.service-category-card{min-height:0;padding:20px;border:1px solid var(--ipk-line);border-radius:10px;background:#fff;box-shadow:none;transform:none}
+.service-category-card:hover{border-color:#b8c8ed}
+.service-category-card strong{color:var(--ipk-text);font-weight:650}
+.service-category-card span{color:#444}
+.service-category-card em{color:var(--ipk-accent)}
+.service-page h1,.service-page h2,.service-page h3,.service-page strong{color:var(--ipk-text)}
+.service-page p,.service-page li{color:#292929}
+.service-page li::marker,.service-page li:before{color:var(--ipk-accent)}
+.wp-block-post-content .wp-block-columns{gap:22px}
+.wp-block-post-content .wp-block-columns>.wp-block-column{min-width:0}
+.wp-block-post-content .wp-block-column p{max-width:68ch}
+
+/* 5. Blog */
+.wp-block-query .wp-block-post-template>li{margin:0 0 18px;padding:22px 0;border:0;border-bottom:1px solid var(--ipk-line);border-radius:0;background:#fff;box-shadow:none}
+.wp-block-query .wp-block-post-title a,.wp-block-post-title a{color:var(--ipk-text);text-decoration:none}
+.wp-block-query .wp-block-post-title a:hover{color:var(--ipk-accent)}
+.wp-block-post-excerpt{color:#444}
+.wp-block-post-excerpt__more-link{display:inline-block;margin-top:8px;color:var(--ipk-text);font-weight:600;text-decoration:underline}
+.wp-block-post-date{color:var(--ipk-muted);font-size:.88rem}
+.wp-block-post-featured-image img{border-radius:10px;object-fit:cover}
+
+/* 6. About and contact pages */
+.kd-about,.kd-contact{color:var(--ipk-text);background:#fff}
+.kd-about h1,.kd-about h2,.kd-about h3,.kd-contact h1,.kd-contact h2,.kd-contact h3{color:var(--ipk-text)}
+.kd-about p,.kd-about .ka-lead,.kd-about .ka-sub,.kd-about .ka-card p,.kd-about .ka-step,.kd-contact p,.kd-contact .kc-lead,.kd-contact .kc-note{color:#333}
+.kd-about .ka-card,.kd-about .ka-step,.kd-contact .kc-card,.kd-contact .kc-hero,.kd-contact .kc-bottom{border:1px solid var(--ipk-line);border-radius:12px;background:#fff;box-shadow:none}
+.kd-about .ka-tag{border:1px solid var(--ipk-line);background:#fff;color:#333}
+.kd-about .ka-note{border-left:3px solid var(--ipk-text);background:var(--ipk-soft);color:#333}
+.kd-about .ka-kicker,.kd-about .ka-num,.kd-contact .kc-kicker,.kd-contact .kc-label{color:var(--ipk-muted)}
+.kd-about .ka-button,.kd-contact .kc-cta{border:1px solid var(--ipk-text);border-radius:8px;background:var(--ipk-text);color:#fff}
+.kd-contact .kc-item{border-top:1px solid var(--ipk-line)}
+.kd-contact a{color:var(--ipk-text);text-decoration:underline}
+
+/* 7. Legacy standalone HTML blocks — content remains untouched */
+body .entry-content .svweb{width:100%;max-width:1120px;margin:0 auto;padding:clamp(18px,3vw,36px);background:#fff;color:var(--ipk-text);border:0;border-radius:0;box-shadow:none}
+body .entry-content .svweb h1,body .entry-content .svweb h2,body .entry-content .svweb h3,body .entry-content .svweb h4{color:var(--ipk-text)}
+body .entry-content .svweb p,body .entry-content .svweb li,body .entry-content .svweb .lead,body .entry-content .svweb .muted,body .entry-content .svweb .card p,body .entry-content .svweb details p{color:#333}
+body .entry-content .svweb .grad{color:var(--ipk-accent);background:none;-webkit-text-fill-color:var(--ipk-accent)}
+body .entry-content .svweb .hero,body .entry-content .svweb .section{border-color:var(--ipk-line)}
+body .entry-content .svweb .card,body .entry-content .svweb .step,body .entry-content .svweb details,body .entry-content .svweb .contact{border:1px solid var(--ipk-line);border-radius:10px;background:#fff;box-shadow:none}
+body .entry-content .svweb .icon{border-radius:8px;background:var(--ipk-soft);color:var(--ipk-text)}
+body .entry-content .svweb .tag{border:1px solid var(--ipk-line);background:#fff;color:#333}
+body .entry-content .svweb .btn{border:1px solid #ddd;background:#fff;color:var(--ipk-text);box-shadow:none}
+body .entry-content .svweb .btn.primary{border-color:var(--ipk-text);background:var(--ipk-text);color:#fff}
+body .entry-content .svweb .mock{border:1px solid var(--ipk-line);background:#f8f8f8;box-shadow:none}
+body .entry-content .svweb .mockbar{border-color:var(--ipk-line);background:#eee;color:#444}
+body .entry-content .svweb .mockbody{background:#fff}
+body .entry-content .svweb .mocknav,body .entry-content .svweb .mockhero strong{color:var(--ipk-text)}
+body .entry-content .svweb .mockhero p{color:#444}
+body .entry-content .svweb .mockvisual,body .entry-content .svweb .mocktiles span{border-color:var(--ipk-line);background:#f1f1f1;color:var(--ipk-text)}
+/* Demo previews embedded in service cards: neutralize hard-coded dark inline panels */
+body .wp-block-post-content .svweb .card [style*="background"]{
+  background:#f7f7f7!important;background-image:none!important;color:#222!important;
+  border-color:#e7e7e7!important;box-shadow:none!important
+}
+body .wp-block-post-content .svweb .card [style*="color:"]{color:#333!important}
+body .wp-block-post-content .svweb .card [style*="background"] strong,
+body .wp-block-post-content .svweb .card [style*="background"] b{color:#111!important}
+body .entry-content .kw-fix{border:0;background:#fff;color:var(--ipk-text);box-shadow:none}
+body .entry-content .kw-fix h1,body .entry-content .kw-fix h2,body .entry-content .kw-fix h3,body .entry-content .kw-fix h4,body .entry-content .kw-fix summary{color:var(--ipk-text)}
+body .entry-content .kw-fix p,body .entry-content .kw-fix li,body .entry-content .kw-fix .lead,body .entry-content .kw-fix .small,body .entry-content .kw-fix details p{color:#333}
+body .entry-content .kw-fix .card,body .entry-content .kw-fix .panel,body .entry-content .kw-fix .step,body .entry-content .kw-fix details,body .entry-content .kw-fix .example,body .entry-content .kw-fix .price,body .entry-content .kw-fix .contact{border:1px solid var(--ipk-line);background:#fff;color:var(--ipk-text);box-shadow:none}
+body .entry-content .kw-fix a{color:var(--ipk-text)}
+body .entry-content .kw-fix .btn{border:1px solid var(--ipk-text);background:var(--ipk-text);color:#fff}
+body .entry-content .kw-fix .btn.secondary{border:1px solid var(--ipk-line);background:#fff;color:var(--ipk-text)}
+body .entry-content .kw-fix .price{grid-template-columns:1fr;gap:12px}
+body .entry-content .kw-fix .price strong{font-size:clamp(22px,3vw,30px);white-space:normal;overflow-wrap:anywhere}
+body .entry-content .kw-fix .split,body .entry-content .kw-fix .grid,body .entry-content .kw-fix .steps,body .entry-content .kw-fix .examplebody{min-width:0}
+body .entry-content .kw-fix .split{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+body .entry-content .kw-fix .card,body .entry-content .kw-fix .panel,body .entry-content .kw-fix .price,body .entry-content .kw-fix .contact{min-width:0;overflow-wrap:anywhere}
+
+/* Inline legacy panels: neutralize hard-coded dark colors without editing HTML */
+body .entry-content [style*="background:#141d28"],body .entry-content [style*="background: #141d28"],body .entry-content [style*="background:#101a2d"],body .entry-content [style*="background: #101a2d"],body .entry-content [style*="background:#0d1117"],body .entry-content [style*="background: #0d1117"]{background:#fff;background-image:none;color:var(--ipk-text);border:1px solid var(--ipk-line);border-radius:10px;box-shadow:none}
+body .entry-content [style*="color:#eaf1f8"],body .entry-content [style*="color: #eaf1f8"],body .entry-content [style*="color:#e6edf3"],body .entry-content [style*="color: #e6edf3"]{color:#222}
+body .entry-content section[style*="background"] h1,body .entry-content section[style*="background"] h2,body .entry-content section[style*="background"] h3{color:var(--ipk-text)}
+
+/* 8. Responsive */
+@media(min-width:782px) and (max-width:1050px){.home-directions>.service-cards,.home-process>.wp-block-columns{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:781px){
+ .wp-block-post-content,.entry-content{width:calc(100% - 32px)}
+ .home-page{width:100%;padding:20px 16px 48px}
+ .home-hero{padding:28px 22px;border-radius:12px}
+ .home-directions,.home-process{width:100%;margin-top:48px}
+ .home-directions>.service-cards,.home-process>.wp-block-columns,.service-category-grid{grid-template-columns:1fr;gap:14px}
+ .home-directions>.service-cards>.wp-block-column,.home-process>.wp-block-columns>.wp-block-column{margin:0}
+ .home-directions .service-card{padding:20px}
+ .site-footer{padding:32px 20px 20px}
+ .site-footer .footer-columns{display:block}
+ .site-footer .footer-columns>.wp-block-column{margin-bottom:24px}
+ .wp-block-query .wp-block-post-template>li{padding:18px 0}
+}
+
+
+/* 9. Specificity bridge for page-local legacy CSS */
+body .wp-block-post-content .service-category-intro{max-width:76ch;color:#444;font-size:16px;line-height:1.7}
+body .wp-block-post-content .service-category-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:24px 0 34px}
+body .wp-block-post-content a.service-category-card{display:flex;flex-direction:column;min-width:0;min-height:0;padding:20px;border:1px solid var(--ipk-line);border-radius:10px;background:#fff;box-shadow:none;text-decoration:none;transition:border-color .18s ease}
+body .wp-block-post-content a.service-category-card:hover{transform:none;border-color:#b8c8ed;box-shadow:none}
+body .wp-block-post-content .service-category-card strong{display:block;margin:0 0 9px;color:var(--ipk-text);font-size:17px;line-height:1.4}
+body .wp-block-post-content .service-category-card span{display:block;color:#444;font-size:14px;line-height:1.6}
+body .wp-block-post-content .service-category-card em{margin-top:auto;padding-top:16px;color:var(--ipk-accent);font-size:14px;font-style:normal;font-weight:600}
+body .wp-block-post-content .svweb{display:block;width:min(1120px,calc(100% - 32px));max-width:1120px;margin:32px auto;padding:clamp(20px,3vw,38px);border:1px solid var(--ipk-line);border-radius:14px;background:#fff;color:var(--ipk-text);box-shadow:none;overflow:hidden}
+body .wp-block-post-content .svweb h1,body .wp-block-post-content .svweb h2,body .wp-block-post-content .svweb h3{color:var(--ipk-text);line-height:1.2}
+body .wp-block-post-content .svweb p,body .wp-block-post-content .svweb li,body .wp-block-post-content .svweb .lead,body .wp-block-post-content .svweb .muted,body .wp-block-post-content .svweb .card p,body .wp-block-post-content .svweb details p,body .wp-block-post-content .svweb .step p{color:#333}
+body .wp-block-post-content .svweb .eyebrow,body .wp-block-post-content .svweb .num,body .wp-block-post-content .svweb .step b{color:#356b85}
+body .wp-block-post-content .svweb .grad{color:var(--ipk-accent);background:none;-webkit-text-fill-color:var(--ipk-accent)}
+body .wp-block-post-content .svweb .hero,body .wp-block-post-content .svweb .section{border-color:var(--ipk-line)}
+body .wp-block-post-content .svweb .card,body .wp-block-post-content .svweb .step,body .wp-block-post-content .svweb details,body .wp-block-post-content .svweb .contact{border:1px solid var(--ipk-line);border-radius:10px;background:#fff;box-shadow:none}
+body .wp-block-post-content .svweb .icon{border-radius:8px;background:var(--ipk-soft);color:var(--ipk-text)}
+body .wp-block-post-content .svweb .tag{border:1px solid var(--ipk-line);background:#fff;color:#444}
+body .wp-block-post-content .svweb .btn{border:1px solid var(--ipk-line);background:#fff;color:var(--ipk-text)}
+body .wp-block-post-content .svweb .btn.primary{border-color:var(--ipk-text);background:var(--ipk-text);color:#fff}
+body .wp-block-post-content .svweb .contact{background:var(--ipk-soft);border-color:var(--ipk-line)}
+body .wp-block-post-content .svweb .contact p,body .wp-block-post-content .svweb .contactline{color:#444}
+body .wp-block-post-content .svweb .contactline a{color:var(--ipk-accent)}
+body .wp-block-post-content .svweb .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+body .wp-block-post-content .svweb .steps{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+body .wp-block-post-content .svweb .faq{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+body .wp-block-post-content .svweb .mock{border:1px solid var(--ipk-line);background:#f7f8fa;box-shadow:none}
+body .wp-block-post-content .svweb .mockbar{background:#eceff3;color:#555;border-color:var(--ipk-line)}
+body .wp-block-post-content .svweb .mockbody{background:#fff}
+body .wp-block-post-content .svweb .mocknav,body .wp-block-post-content .svweb .mockhero strong{color:var(--ipk-text)}
+body .wp-block-post-content .svweb .mockhero p{color:#444}
+body .wp-block-post-content .svweb .mockvisual,body .wp-block-post-content .svweb .mocktiles span{border-color:var(--ipk-line);background:#edf1f5;color:var(--ipk-text)}
+body .wp-block-post-content .svweb .mockcta{background:var(--ipk-text);color:#fff}
+body .wp-block-post-content .svweb .wrap{max-width:100%}
+body .wp-block-post-content .kd-offer{max-width:1120px;margin-inline:auto}
+body .wp-block-post-content .kd-offer .card,body .wp-block-post-content .kd-offer .section,body .wp-block-post-content .kd-offer .step,body .wp-block-post-content .kd-offer details,body .wp-block-post-content .kd-offer .cta{border-color:var(--ipk-line);background:#fff;color:var(--ipk-text);box-shadow:none}
+body .wp-block-post-content .kd-offer p,body .wp-block-post-content .kd-offer li{color:#333}
+body .wp-block-post-content .kd-offer h1,body .wp-block-post-content .kd-offer h2,body .wp-block-post-content .kd-offer h3{color:var(--ipk-text)}
+/* Only hard-coded dark inline panels are normalized; illustrative mini-site mockups remain intact */
+body .wp-block-post-content section[style*="background:#141d28"],body .wp-block-post-content section[style*="background: #141d28"],body .wp-block-post-content section[style*="background:#101a27"],body .wp-block-post-content section[style*="background: #101a27"],body .wp-block-post-content section[style*="background:#101e30"],body .wp-block-post-content section[style*="background: #101e30"],body .wp-block-post-content section[style*="background:#172d43"],body .wp-block-post-content section[style*="background: #172d43"]{background:#fff!important;background-image:none!important;color:var(--ipk-text)!important;border:1px solid var(--ipk-line)!important;border-radius:10px!important;box-shadow:none!important}
+body .wp-block-post-content section[style*="background:#141d28"] p,body .wp-block-post-content section[style*="background:#101a27"] p,body .wp-block-post-content section[style*="background:#101e30"] p,body .wp-block-post-content section[style*="background:#172d43"] p{color:#333!important}
+@media(max-width:781px){
+ body .wp-block-post-content .service-category-grid{grid-template-columns:1fr;gap:12px}
+ body .wp-block-post-content .service-category-card{padding:18px}
+ body .wp-block-post-content .svweb .grid,body .wp-block-post-content .svweb .faq,body .wp-block-post-content .svweb .steps{grid-template-columns:1fr}
+ body .wp-block-post-content .svweb .mockhero{grid-template-columns:1fr}
+ body .wp-block-post-content .svweb{width:100%;margin:24px auto;padding:20px}
+}
+
+
+/* 10. Category-specific legacy card normalization */
+/* Programming category: compact secondary service catalogue */
+body .wp-block-post-content .programming-ready{margin:30px 0;color:var(--ipk-text)}
+body .wp-block-post-content .programming-ready h2{color:var(--ipk-text);font-size:clamp(22px,2.4vw,28px);line-height:1.2}
+body .wp-block-post-content .programming-ready p{max-width:76ch;color:#333;line-height:1.7}
+body .wp-block-post-content .programming-ready .ready-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0 28px}
+body .wp-block-post-content .programming-ready a.ready-card{display:flex;flex-direction:column;min-width:0;min-height:0;padding:18px;border:1px solid var(--ipk-line);border-radius:10px;background:#fff;color:var(--ipk-text);text-decoration:none;box-shadow:none;transform:none;transition:border-color .18s ease}
+body .wp-block-post-content .programming-ready a.ready-card:hover{transform:none;border-color:#b8c8ed;box-shadow:none}
+body .wp-block-post-content .programming-ready .ready-card strong{display:block;margin:0 0 8px;color:var(--ipk-text);font-size:16px;line-height:1.4}
+body .wp-block-post-content .programming-ready .ready-card span{display:block;color:#444;font-size:14px;line-height:1.55}
+body .wp-block-post-content .programming-ready .ready-card em{margin-top:auto;padding-top:12px;color:var(--ipk-accent);font-size:13px;font-style:normal;font-weight:600}
+
+/* 3D modelling category: prevent narrow stretched cards */
+body .wp-block-post-content .model-service-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin:24px 0 30px}
+body .wp-block-post-content .model-service-grid a{display:flex;flex-direction:column;gap:8px;min-width:0;min-height:0;padding:18px;border:1px solid var(--ipk-line);border-radius:10px;background:#fff;color:var(--ipk-text);text-decoration:none;box-shadow:none;transform:none;transition:border-color .18s ease}
+body .wp-block-post-content .model-service-grid a:hover{transform:none;border-color:#b8c8ed;box-shadow:none}
+body .wp-block-post-content .model-service-grid b{color:var(--ipk-text);font-size:16px;line-height:1.35}
+body .wp-block-post-content .model-service-grid span{color:#444;font-size:14px;line-height:1.55}
+body .wp-block-post-content .model-service-grid em{margin-top:auto;color:var(--ipk-accent);font-size:13px;font-style:normal;font-weight:600}
+body .wp-block-post-content .model-service-visual{margin:24px 0 30px}
+body .wp-block-post-content .model-service-visual img{max-height:440px;border:1px solid var(--ipk-line);border-radius:12px;box-shadow:none;object-fit:contain;background:#fff}
+
+/* Consistent inset and centering for the small icon tiles */
+body .wp-block-post-content .svweb .icon{display:inline-grid;place-items:center;box-sizing:border-box;min-width:40px;min-height:40px;padding:10px;line-height:1;vertical-align:middle}
+body .wp-block-post-content .svweb .icon svg{display:block;width:20px;height:20px;max-width:100%;margin:0}
+
+/* Compact responsive grids */
+@media(max-width:781px){
+ body .wp-block-post-content .programming-ready .ready-grid{grid-template-columns:1fr;gap:12px}
+ body .wp-block-post-content .programming-ready .ready-card{padding:17px}
+ body .wp-block-post-content .model-service-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
+ body .wp-block-post-content .model-service-grid a{padding:15px}
+}
+@media(max-width:520px){body .wp-block-post-content .model-service-grid{grid-template-columns:1fr}}
+
+/* 11. Strong overrides for standalone About and Contact page styles */
+body .wp-block-post-content .kd-about{
+  --ka-bg:#fff;--ka-card:#fff;--ka-line:#e8e8e8;--ka-text:#111;--ka-muted:#666;--ka-cyan:#2563eb;--ka-lime:#666;
+  width:100%;max-width:none;margin:0 auto;padding:clamp(28px,5vw,60px) 0;
+  background:#fff;color:#111;
+}
+body .wp-block-post-content .kd-about .ka-wrap{width:min(1120px,calc(100% - 32px));max-width:1120px;margin-inline:auto}
+body .wp-block-post-content .kd-about h1,
+body .wp-block-post-content .kd-about h2,
+body .wp-block-post-content .kd-about h3,
+body .wp-block-post-content .kd-about .ka-card h3{color:#111}
+body .wp-block-post-content .kd-about p,
+body .wp-block-post-content .kd-about .ka-lead,
+body .wp-block-post-content .kd-about .ka-sub,
+body .wp-block-post-content .kd-about .ka-card p,
+body .wp-block-post-content .kd-about .ka-step,
+body .wp-block-post-content .kd-about .ka-note{color:#333}
+body .wp-block-post-content .kd-about .ka-hero{border-color:#e8e8e8;background:#fff}
+body .wp-block-post-content .kd-about .ka-card,
+body .wp-block-post-content .kd-about .ka-step{
+  min-height:0;padding:22px;border:1px solid #e8e8e8;border-radius:12px;
+  background:#fff;color:#222;box-shadow:none;overflow-wrap:anywhere
+}
+body .wp-block-post-content .kd-about .ka-tag{border:1px solid #e8e8e8;background:#fff;color:#333}
+body .wp-block-post-content .kd-about .ka-note{border-left:3px solid #222;background:#f7f7f7}
+body .wp-block-post-content .kd-about .ka-kicker,
+body .wp-block-post-content .kd-about .ka-num{color:#666}
+body .wp-block-post-content .kd-about .ka-button{
+  border:1px solid #111;border-radius:8px;background:#111;color:#fff;box-shadow:none
+}
+body .wp-block-post-content .kd-about a{color:#111;text-underline-offset:3px}
+body .wp-block-post-content .kd-about .ka-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+body .wp-block-post-content .kd-about .ka-section{padding-top:38px}
+
+/* Contact page: remove legacy blue gradients and oversized shadows */
+body .wp-block-post-content .kd-contact{
+  --kc:#222;--kl:#f7f7f7;--kp:#111;
+  width:min(1120px,calc(100% - 32px));max-width:1120px;margin:0 auto;padding:clamp(24px,4vw,48px) 0;
+  background:#fff;color:#222
+}
+body .wp-block-post-content .kd-contact .kc-hero,
+body .wp-block-post-content .kd-contact .kc-bottom{
+  padding:clamp(24px,4vw,40px);border:1px solid #e8e8e8;border-radius:12px;
+  background:#fff;box-shadow:none
+}
+body .wp-block-post-content .kd-contact h1,
+body .wp-block-post-content .kd-contact h2,
+body .wp-block-post-content .kd-contact h3{color:#111}
+body .wp-block-post-content .kd-contact p,
+body .wp-block-post-content .kd-contact .kc-lead,
+body .wp-block-post-content .kd-contact .kc-note,
+body .wp-block-post-content .kd-contact .kc-bottom p{color:#333}
+body .wp-block-post-content .kd-contact .kc-kicker,
+body .wp-block-post-content .kd-contact .kc-label{color:#666}
+body .wp-block-post-content .kd-contact .kc-card{
+  min-width:0;padding:clamp(20px,3vw,28px);border:1px solid #e8e8e8;border-radius:12px;
+  background:#fff;box-shadow:none;overflow-wrap:anywhere
+}
+body .wp-block-post-content .kd-contact .kc-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+body .wp-block-post-content .kd-contact .kc-item{border-color:#e8e8e8}
+body .wp-block-post-content .kd-contact a{color:#111;text-decoration:underline;overflow-wrap:anywhere}
+body .wp-block-post-content .kd-contact .kc-cta{
+  border:1px solid #111;border-radius:8px;background:#111;color:#fff
+}
+
+/* 12. Normalize remaining legacy service layouts */
+body .wp-block-post-content .pm-page{
+  --pm-bg:#fff;--pm-panel:#fff;--pm-line:#e8e8e8;--pm-text:#111;--pm-muted:#555;--pm-blue:#2563eb;--pm-cyan:#2563eb;--pm-green:#555;--pm-violet:#2563eb;
+  width:100%;max-width:1120px;margin:28px auto;padding:clamp(22px,3vw,40px);
+  border:1px solid #e8e8e8;border-radius:14px;background:#fff;
+  color:#222;box-shadow:none;line-height:1.7
+}
+body .wp-block-post-content .pm-page h1,
+body .wp-block-post-content .pm-page h2,
+body .wp-block-post-content .pm-page h3{color:#111;line-height:1.2}
+body .wp-block-post-content .pm-page p,
+body .wp-block-post-content .pm-page li,
+body .wp-block-post-content .pm-page .pm-lead,
+body .wp-block-post-content .pm-page .pm-muted,
+body .wp-block-post-content .pm-page .pm-small{color:#333}
+body .wp-block-post-content .pm-page .pm-eyebrow,
+body .wp-block-post-content .pm-page .pm-dot{color:#555;background:#555;box-shadow:none}
+body .wp-block-post-content .pm-page .pm-gradient{background:none;color:#2563eb;-webkit-text-fill-color:#2563eb}
+body .wp-block-post-content .pm-page .pm-card,
+body .wp-block-post-content .pm-page .pm-step,
+body .wp-block-post-content .pm-page .pm-faq details,
+body .wp-block-post-content .pm-page .pm-contact,
+body .wp-block-post-content .pm-page .pm-callout{
+  border:1px solid #e8e8e8;border-radius:10px;background:#fff;
+  color:#222;box-shadow:none
+}
+body .wp-block-post-content .pm-page .pm-card p,
+body .wp-block-post-content .pm-page .pm-step p,
+body .wp-block-post-content .pm-page .pm-faq details p{color:#444}
+body .wp-block-post-content .pm-page .pm-faq summary{color:#111}
+body .wp-block-post-content .pm-page .pm-list li{border-color:#e8e8e8;color:#333}
+body .wp-block-post-content .pm-page .pm-list li:before{color:#2563eb}
+body .wp-block-post-content .pm-page .pm-tag{border:1px solid #e8e8e8;background:#fff;color:#444}
+body .wp-block-post-content .pm-page .pm-icon{background:#f7f7f7;color:#222;box-shadow:none}
+body .wp-block-post-content .pm-page .pm-btn{transform:none;box-shadow:none}
+body .wp-block-post-content .pm-page .pm-btn-primary{border:1px solid #111;background:#111;color:#fff}
+body .wp-block-post-content .pm-page .pm-btn-secondary{border:1px solid #ddd;background:#fff;color:#111}
+body .wp-block-post-content .pm-page .pm-contact a{color:#111}
+body .wp-block-post-content .pm-page .pm-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+body .wp-block-post-content .pm-page .pm-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+body .wp-block-post-content .pm-page .pm-section{margin-top:42px}
+body .wp-block-post-content .pm-page *{min-width:0;overflow-wrap:anywhere}
+
+/* KD offer pages: consistent neutral cards, readable text and balanced grids */
+body .wp-block-post-content .kd-offer{
+  max-width:1120px;margin:28px auto;padding:clamp(24px,3vw,40px);
+  border:1px solid #e8e8e8;border-radius:14px;background:#fff;color:#222;box-shadow:none;line-height:1.7
+}
+body .wp-block-post-content .kd-offer h1,
+body .wp-block-post-content .kd-offer h2,
+body .wp-block-post-content .kd-offer h3,
+body .wp-block-post-content .kd-offer summary{color:#111}
+body .wp-block-post-content .kd-offer p,
+body .wp-block-post-content .kd-offer li,
+body .wp-block-post-content .kd-offer .lead,
+body .wp-block-post-content .kd-offer details p{color:#333}
+body .wp-block-post-content .kd-offer .eyebrow,
+body .wp-block-post-content .kd-offer .step b{color:#555}
+body .wp-block-post-content .kd-offer .tag{border:1px solid #e8e8e8;background:#fff;color:#444}
+body .wp-block-post-content .kd-offer .hero,
+body .wp-block-post-content .kd-offer .section{border-color:#e8e8e8;background:transparent}
+body .wp-block-post-content .kd-offer .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+body .wp-block-post-content .kd-offer .steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+body .wp-block-post-content .kd-offer .faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+body .wp-block-post-content .kd-offer .card,
+body .wp-block-post-content .kd-offer .step,
+body .wp-block-post-content .kd-offer details,
+body .wp-block-post-content .kd-offer .cta{
+  min-width:0;padding:20px;border:1px solid #e8e8e8;border-radius:10px;
+  background:#fff;color:#222;box-shadow:none
+}
+body .wp-block-post-content .kd-offer .cta a{
+  display:inline-flex;align-items:center;justify-content:center;padding:12px 20px;
+  border:1px solid #111;border-radius:8px;background:#111;color:#fff;
+  text-decoration:none;font-weight:600;box-shadow:none
+}
+body .wp-block-post-content .kd-offer a{color:#111;text-underline-offset:3px}
+body .wp-block-post-content .kd-offer .cta a:hover{background:#2563eb;border-color:#2563eb;color:#fff}
+body .wp-block-post-content .kd-offer .grid *,
+body .wp-block-post-content .kd-offer .steps *,
+body .wp-block-post-content .kd-offer .faq *{min-width:0;overflow-wrap:anywhere}
+
+/* Plain semantic service articles: comfortable reading measure */
+body .wp-block-post-content article.kd-service,
+body .wp-block-post-content article.kd-service-article{
+  max-width:900px;margin:0 auto;color:#333;font-size:16px;line-height:1.75
+}
+body .wp-block-post-content article.kd-service h1,
+body .wp-block-post-content article.kd-service h2,
+body .wp-block-post-content article.kd-service h3,
+body .wp-block-post-content article.kd-service-article h1,
+body .wp-block-post-content article.kd-service-article h2,
+body .wp-block-post-content article.kd-service-article h3{color:#111}
+body .wp-block-post-content article.kd-service p,
+body .wp-block-post-content article.kd-service li,
+body .wp-block-post-content article.kd-service-article p,
+body .wp-block-post-content article.kd-service-article li{color:#333;max-width:76ch}
+body .wp-block-post-content article.kd-service ul,
+body .wp-block-post-content article.kd-service ol,
+body .wp-block-post-content article.kd-service-article ul,
+body .wp-block-post-content article.kd-service-article ol{padding-left:1.35em}
+body .wp-block-post-content article.kd-service table,
+body .wp-block-post-content article.kd-service-article table{display:block;max-width:100%;overflow-x:auto;border-collapse:collapse}
+@media(max-width:781px){
+  body .wp-block-post-content .pm-page{width:100%;margin:22px auto;padding:20px;border-radius:10px}
+  body .wp-block-post-content .pm-page .pm-grid,
+  body .wp-block-post-content .pm-page .pm-steps,
+  body .wp-block-post-content .kd-offer .grid,
+  body .wp-block-post-content .kd-offer .steps,
+  body .wp-block-post-content .kd-offer .faq{grid-template-columns:1fr}
+  body .wp-block-post-content .kd-offer{padding:22px 18px}
+}
+
+/* Keep all custom page grids from becoming narrow or overflowing */
+body .wp-block-post-content .kd-about *,
+body .wp-block-post-content .kd-contact *,
+body .wp-block-post-content .svweb *,
+body .wp-block-post-content .kd-offer *{min-width:0}
+body .wp-block-post-content .kd-about img,
+body .wp-block-post-content .kd-contact img,
+body .wp-block-post-content .svweb img,
+body .wp-block-post-content .kd-offer img{max-width:100%;height:auto}
+@media(max-width:781px){
+  body .wp-block-post-content .kd-about .ka-grid,
+  body .wp-block-post-content .kd-contact .kc-grid{grid-template-columns:1fr;gap:12px}
+  body .wp-block-post-content .kd-about .ka-wrap{width:calc(100% - 32px)}
+  body .wp-block-post-content .kd-contact{width:calc(100% - 32px)}
+  body .wp-block-post-content .kd-about .ka-card,
+  body .wp-block-post-content .kd-about .ka-step,
+  body .wp-block-post-content .kd-contact .kc-card{padding:18px}
+}
+
+/* 13. Remaining bespoke service pages: one light visual language */
+body .wp-block-post-content .kb-wrap,
+body .wp-block-post-content .kx,
+body .wp-block-post-content .kc-price,
+body .wp-block-post-content .pp-github,
+body .wp-block-post-content .kk-shop{
+  --kb-bg:#fff;--kb-panel:#fff;--kb-line:#e7e7e7;--kb-text:#222;--kb-muted:#555;
+  --kb-blue:#2563eb;--kb-green:#555;--kb-purple:#555;
+  --kc-bg:#fff;--kc-panel:#fff;--kc-line:#e7e7e7;--kc-text:#222;--kc-muted:#555;
+  --pp-bg:#fff;--pp-panel:#fff;--pp-line:#e7e7e7;--pp-text:#222;--pp-muted:#555;
+  color:#222;background:#fff;background-image:none;box-shadow:none
+}
+body .wp-block-post-content .kb-wrap h1,
+body .wp-block-post-content .kb-wrap h2,
+body .wp-block-post-content .kb-wrap h3,
+body .wp-block-post-content .kx h1,
+body .wp-block-post-content .kx h2,
+body .wp-block-post-content .kx h3,
+body .wp-block-post-content .kc-price h1,
+body .wp-block-post-content .kc-price h2,
+body .wp-block-post-content .kc-price h3,
+body .wp-block-post-content .pp-github h1,
+body .wp-block-post-content .pp-github h2,
+body .wp-block-post-content .pp-github h3,
+body .wp-block-post-content .kk-shop h1,
+body .wp-block-post-content .kk-shop h2,
+body .wp-block-post-content .kk-shop h3{color:#111;line-height:1.2}
+body .wp-block-post-content .kb-wrap p,
+body .wp-block-post-content .kb-wrap li,
+body .wp-block-post-content .kb-wrap .kb-lead,
+body .wp-block-post-content .kb-wrap .kb-muted,
+body .wp-block-post-content .kx p,
+body .wp-block-post-content .kx li,
+body .wp-block-post-content .kx .lead,
+body .wp-block-post-content .kx .muted,
+body .wp-block-post-content .kc-price p,
+body .wp-block-post-content .kc-price li,
+body .wp-block-post-content .kc-price .kc-lead,
+body .wp-block-post-content .kc-price .kc-small,
+body .wp-block-post-content .pp-github p,
+body .wp-block-post-content .pp-github li,
+body .wp-block-post-content .pp-github .pp-intro,
+body .wp-block-post-content .pp-github .pp-lead,
+body .wp-block-post-content .kk-shop p,
+body .wp-block-post-content .kk-shop li,
+body .wp-block-post-content .kk-shop .lead,
+body .wp-block-post-content .kk-shop .muted{color:#444}
+body .wp-block-post-content .kb-wrap .kb-hero,
+body .wp-block-post-content .kb-wrap .kb-card,
+body .wp-block-post-content .kb-wrap .kb-step,
+body .wp-block-post-content .kb-wrap .kb-faq details,
+body .wp-block-post-content .kb-wrap .kb-cta,
+body .wp-block-post-content .kx .hero,
+body .wp-block-post-content .kx .card,
+body .wp-block-post-content .kx .step,
+body .wp-block-post-content .kx .faq details,
+body .wp-block-post-content .kx .cta,
+body .wp-block-post-content .kc-price .kc-hero,
+body .wp-block-post-content .kc-price .kc-card,
+body .wp-block-post-content .kc-price .kc-step,
+body .wp-block-post-content .kc-price .kc-note,
+body .wp-block-post-content .kc-price .kc-contact,
+body .wp-block-post-content .pp-github .pp-hero,
+body .wp-block-post-content .pp-github .pp-section,
+body .wp-block-post-content .pp-github .pp-card,
+body .wp-block-post-content .pp-github .pp-factor,
+body .wp-block-post-content .pp-github .pp-note,
+body .wp-block-post-content .pp-github .pp-step,
+body .wp-block-post-content .pp-github .pp-example,
+body .wp-block-post-content .pp-github .pp-final,
+body .wp-block-post-content .pp-github .pp-related,
+body .wp-block-post-content .kk-shop .window,
+body .wp-block-post-content .kk-shop .product,
+body .wp-block-post-content .kk-shop .card,
+body .wp-block-post-content .kk-shop .panel,
+body .wp-block-post-content .kk-shop .step,
+body .wp-block-post-content .kk-shop .pricebox,
+body .wp-block-post-content .kk-shop .contact{
+  border:1px solid #e7e7e7;border-radius:10px;background:#fff;background-image:none;
+  color:#222;box-shadow:none
+}
+body .wp-block-post-content .kb-wrap .kb-kicker,
+body .wp-block-post-content .kx .eyebrow,
+body .wp-block-post-content .kc-price .kc-eyebrow,
+body .wp-block-post-content .pp-github .pp-eyebrow,
+body .wp-block-post-content .kk-shop .eyebrow{color:#666}
+body .wp-block-post-content .kb-wrap .kb-tag,
+body .wp-block-post-content .kx .tag,
+body .wp-block-post-content .kc-price .kc-tag,
+body .wp-block-post-content .pp-github .pp-chip,
+body .wp-block-post-content .kk-shop .tag{
+  border:1px solid #e7e7e7;background:#fff;color:#444
+}
+body .wp-block-post-content .kb-wrap .kb-btn,
+body .wp-block-post-content .kx .btn,
+body .wp-block-post-content .kc-price .kc-btn,
+body .wp-block-post-content .pp-github .pp-btn,
+body .wp-block-post-content .kk-shop .btn{
+  border:1px solid #111;border-radius:8px;background:#111;color:#fff;text-decoration:none;
+  box-shadow:none;transform:none
+}
+body .wp-block-post-content .kb-wrap a,
+body .wp-block-post-content .kx a,
+body .wp-block-post-content .kc-price a,
+body .wp-block-post-content .pp-github a,
+body .wp-block-post-content .kk-shop a{ text-underline-offset:3px}
+body .wp-block-post-content .kb-wrap .kb-step:before,
+body .wp-block-post-content .pp-github .pp-num,
+body .wp-block-post-content .pp-github .pp-icon,
+body .wp-block-post-content .pp-github .pp-factor:before,
+body .wp-block-post-content .kk-shop .num,
+body .wp-block-post-content .kk-shop .ico{
+  background:#f4f4f4;color:#222;box-shadow:none
+}
+body .wp-block-post-content .pp-github .pp-gradient,
+body .wp-block-post-content .pp-github .pp-label,
+body .wp-block-post-content .kc-price .kc-gradient{color:#2563eb;background:none;-webkit-text-fill-color:#2563eb}
+body .wp-block-post-content .pp-github .pp-hero:before,
+body .wp-block-post-content .kk-shop .hero:before{display:none}
+body .wp-block-post-content .pp-github .pp-visual,
+body .wp-block-post-content .kk-shop .window,
+body .wp-block-post-content .kk-shop .storehead,
+body .wp-block-post-content .kk-shop .storebody{background:#f7f7f7;color:#222;border-color:#e7e7e7}
+body .wp-block-post-content .kk-shop .storehead span:last-child,
+body .wp-block-post-content .kk-shop .storetitle,
+body .wp-block-post-content .kk-shop .product b,
+body .wp-block-post-content .kk-shop .price{color:#111}
+body .wp-block-post-content .kk-shop .product small{color:#555}
+body .wp-block-post-content .kk-shop .product .pic{background:#eee;border-color:#e7e7e7}
+body .wp-block-post-content .kc-price .kc-icon{background:#f4f4f4;color:#222;box-shadow:none}
+body .wp-block-post-content .kc-price .kc-contact a{color:#111}
+body .wp-block-post-content .kb-wrap .kb-cta{display:flex;flex-wrap:wrap;gap:12px}
+body .wp-block-post-content .kx .cta{display:flex;flex-wrap:wrap;gap:12px}
+body .wp-block-post-content .pp-github .pp-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+body .wp-block-post-content .pp-github .pp-bottom-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+body .wp-block-post-content .kk-shop .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+body .wp-block-post-content .kk-shop .split{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+body .wp-block-post-content .kb-wrap *,
+body .wp-block-post-content .kx *,
+body .wp-block-post-content .kc-price *,
+body .wp-block-post-content .pp-github *,
+body .wp-block-post-content .kk-shop *{min-width:0;overflow-wrap:anywhere}
+body .wp-block-post-content .kb-wrap img,
+body .wp-block-post-content .kx img,
+body .wp-block-post-content .kc-price img,
+body .wp-block-post-content .pp-github img,
+body .wp-block-post-content .kk-shop img{max-width:100%;height:auto}
+@media(max-width:781px){
+  body .wp-block-post-content .kb-wrap .kb-grid,
+  body .wp-block-post-content .kx .grid,
+  body .wp-block-post-content .kc-price .kc-grid,
+  body .wp-block-post-content .pp-github .pp-grid,
+  body .wp-block-post-content .pp-github .pp-bottom-grid,
+  body .wp-block-post-content .pp-github .pp-price-grid,
+  body .wp-block-post-content .kk-shop .grid,
+  body .wp-block-post-content .kk-shop .split{grid-template-columns:1fr}
+  body .wp-block-post-content .kb-wrap .kb-hero,
+  body .wp-block-post-content .pp-github .pp-hero,
+  body .wp-block-post-content .kk-shop .hero{padding:22px}
+}
+
+/* Final responsive and component normalization for bespoke pages */
+body .wp-block-post-content .kk-shop .hero,
+body .wp-block-post-content .kk-shop .section,
+body .wp-block-post-content .kk-shop .feature,
+body .wp-block-post-content .kk-shop .pricebox{
+  border-color:#e7e7e7;background:#fff;background-image:none;box-shadow:none
+}
+body .wp-block-post-content .kk-shop .hero{border-radius:12px;padding:clamp(20px,3vw,34px)}
+body .wp-block-post-content .kk-shop .btn.alt{background:#fff;color:#111;border-color:#ddd}
+body .wp-block-post-content .pp-github .pp-card:hover,
+body .wp-block-post-content .pp-github .pp-btn:hover,
+body .wp-block-post-content .kx .card:hover,
+body .wp-block-post-content .kk-shop .card:hover,
+body .wp-block-post-content .kb-wrap .kb-card:hover{transform:none;box-shadow:none}
+body .wp-block-post-content .pp-github .pp-price-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+body .wp-block-post-content .pp-github .pp-price,
+body .wp-block-post-content .pp-github .pp-example article,
+body .wp-block-post-content .pp-github .pp-faq details{border:1px solid #e7e7e7;background:#fff;color:#222;box-shadow:none}
+body .wp-block-post-content .pp-github .pp-price strong,
+body .wp-block-post-content .pp-github .pp-price small,
+body .wp-block-post-content .pp-github .pp-example strong,
+body .wp-block-post-content .pp-github .pp-faq summary{color:#111}
+body .wp-block-post-content .pp-github .pp-data li,
+body .wp-block-post-content .pp-github .pp-related li{border-color:#e7e7e7;color:#444}
+body .wp-block-post-content .pp-github .pp-data li:before,
+body .wp-block-post-content .pp-github .pp-related li:before{color:#2563eb}
+body .wp-block-post-content .pp-github .pp-final .pp-btn{background:#111;color:#fff}
+body .wp-block-post-content .kc-price .kc-section{border-color:#e7e7e7;background:transparent}
+body .wp-block-post-content .kc-price .kc-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+body .wp-block-post-content .kc-price .kc-step{padding:18px;border:1px solid #e7e7e7;border-radius:10px;background:#fff}
+body .wp-block-post-content .kc-price .kc-step:before{background:#f4f4f4;color:#222}
+body .wp-block-post-content .kc-price .kc-note{background:#f7f7f7;color:#333}
+body .wp-block-post-content .kx .faq details{border:1px solid #e7e7e7;background:#fff;color:#222}
+body .wp-block-post-content .kx .faq summary{color:#111}
+body .wp-block-post-content .kb-wrap .kb-faq summary{color:#111}
+@media(max-width:781px){
+  body .wp-block-post-content .kc-price .kc-steps,
+  body .wp-block-post-content .pp-github .pp-price-grid{grid-template-columns:1fr}
+  body .wp-block-post-content .kk-shop .hero{padding:20px}
+}
+
+/* Gutenberg buttons: keep readable white labels over dark button backgrounds */
+body .wp-block-post-content .wp-block-button a.wp-block-button__link,
+body .wp-block-post-content .wp-block-button a.wp-element-button,
+body .wp-block-post-content .wp-block-button a.wp-block-button__link:visited,
+body .wp-block-post-content .wp-block-button a.wp-element-button:visited,
+body .wp-block-post-content .wp-block-button a.wp-block-button__link:hover,
+body .wp-block-post-content .wp-block-button a.wp-element-button:hover,
+body .wp-block-post-content .wp-block-button a.wp-block-button__link:focus,
+body .wp-block-post-content .wp-block-button a.wp-element-button:focus{
+  color:#fff;-webkit-text-fill-color:#fff;text-decoration:none;
+}
+body .wp-block-post-content .wp-block-button.is-style-outline a.wp-block-button__link,
+body .wp-block-post-content .wp-block-button.is-style-outline a.wp-element-button{
+  color:#111;-webkit-text-fill-color:#111;
+}
+
+/* 14. Site-wide action controls: consistent contrast, spacing and keyboard focus */
+body .wp-block-post-content .ipk-home .btn,
+body .wp-block-post-content .kd-about .ka-button,
+body .wp-block-post-content .kd-contact .kc-cta,
+body .wp-block-post-content .svweb .btn.primary,
+body .wp-block-post-content .kb-wrap .kb-btn,
+body .wp-block-post-content .kx .btn,
+body .wp-block-post-content .kc-price .kc-btn,
+body .wp-block-post-content .pp-github .pp-btn,
+body .wp-block-post-content .kk-shop .btn,
+body .wp-block-post-content .pm-page .pm-btn-primary,
+body .wp-block-post-content .kd-offer .cta a{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:44px;padding:11px 20px;border:1px solid #111;border-radius:8px;
+  background:#111;color:#fff;-webkit-text-fill-color:#fff;
+  font:600 15px/1.3 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  text-align:center;text-decoration:none;white-space:normal;
+  box-shadow:none;transform:none;transition:background-color .18s ease,border-color .18s ease;
+}
+body .wp-block-post-content .ipk-home .btn:hover,
+body .wp-block-post-content .kd-about .ka-button:hover,
+body .wp-block-post-content .kd-contact .kc-cta:hover,
+body .wp-block-post-content .svweb .btn.primary:hover,
+body .wp-block-post-content .kb-wrap .kb-btn:hover,
+body .wp-block-post-content .kx .btn:hover,
+body .wp-block-post-content .kc-price .kc-btn:hover,
+body .wp-block-post-content .pp-github .pp-btn:hover,
+body .wp-block-post-content .kk-shop .btn:hover,
+body .wp-block-post-content .pm-page .pm-btn-primary:hover,
+body .wp-block-post-content .kd-offer .cta a:hover{
+  background:#2563eb;border-color:#2563eb;color:#fff;-webkit-text-fill-color:#fff;
+  box-shadow:none;transform:none;
+}
+body .wp-block-post-content .ipk-home .btn:focus-visible,
+body .wp-block-post-content .kd-about .ka-button:focus-visible,
+body .wp-block-post-content .kd-contact .kc-cta:focus-visible,
+body .wp-block-post-content .svweb .btn:focus-visible,
+body .wp-block-post-content .kb-wrap .kb-btn:focus-visible,
+body .wp-block-post-content .kx .btn:focus-visible,
+body .wp-block-post-content .kc-price .kc-btn:focus-visible,
+body .wp-block-post-content .pp-github .pp-btn:focus-visible,
+body .wp-block-post-content .kk-shop .btn:focus-visible,
+body .wp-block-post-content .pm-page .pm-btn:focus-visible,
+body .wp-block-post-content .kd-offer .cta a:focus-visible{
+  outline:3px solid #93c5fd;outline-offset:3px;
+}
+body .wp-block-post-content .ipk-home .btns{gap:12px;align-items:center}
+body .wp-block-post-content .ipk-home .btns .link{display:inline-flex;align-items:center;min-height:44px}
+
+/* Category and service cards: compact, stable grids without stretched columns */
+body .wp-block-post-content .service-category-grid,
+body .wp-block-post-content .programming-ready .ready-grid{
+  align-items:stretch;grid-auto-rows:1fr;
+}
+body .wp-block-post-content a.service-category-card,
+body .wp-block-post-content .programming-ready a.ready-card{
+  min-height:0;padding:20px;border:1px solid #e7e7e7;border-radius:10px;
+  background:#fff;background-image:none;color:#222;box-shadow:none;
+  transform:none;transition:border-color .18s ease;text-decoration:none;
+}
+body .wp-block-post-content a.service-category-card:hover,
+body .wp-block-post-content .programming-ready a.ready-card:hover{
+  border-color:#b8c8ed;background:#fff;box-shadow:none;transform:none;
+}
+body .wp-block-post-content a.service-category-card strong,
+body .wp-block-post-content .programming-ready a.ready-card strong{
+  color:#111;font-size:17px;font-weight:650;line-height:1.4;
+}
+body .wp-block-post-content a.service-category-card span,
+body .wp-block-post-content .programming-ready a.ready-card span{
+  color:#444;font-size:14px;line-height:1.6;
+}
+body .wp-block-post-content a.service-category-card em,
+body .wp-block-post-content .programming-ready a.ready-card em{
+  color:#2563eb;font-size:13px;font-weight:600;
+}
+@media(max-width:781px){
+  body .wp-block-post-content .service-category-grid,
+  body .wp-block-post-content .programming-ready .ready-grid{grid-template-columns:1fr;gap:12px}
+  body .wp-block-post-content a.service-category-card,
+  body .wp-block-post-content .programming-ready a.ready-card{padding:18px}
+  body .wp-block-post-content .ipk-home .btns{margin-bottom:38px}
+}
+
+ /* 15. Main services directory: compact monochrome category cards */
+body.page-id-3692 .wp-block-post-content .services-directory-v2{width:100%;max-width:1120px;margin:28px auto 42px;color:#222}
+body.page-id-3692 .wp-block-post-content .services-directory-v2 .sd-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+body.page-id-3692 .wp-block-post-content .services-directory-v2 .sd-card{
+  min-width:0;min-height:0;padding:20px;border:1px solid #e7e7e7;border-radius:12px;
+  background:#fff;box-shadow:none;transform:none;transition:border-color .18s ease
+}
+body.page-id-3692 .wp-block-post-content .services-directory-v2 .sd-card:hover{
+  transform:none;border-color:#b8c8ed;box-shadow:none
+}
+body.page-id-3692 .wp-block-post-content .services-directory-v2 .sd-icon{
+  display:grid;place-items:center;align-items:center;justify-items:center;
+  width:42px;height:42px;min-width:42px;min-height:42px;flex:0 0 42px;
+  padding:10px;margin:0 0 14px;border:1px solid #e7e7e7;border-radius:10px;
+  background:#f7f7f7;color:#222;font-size:18px;line-height:1;text-align:center
+}
+body.page-id-3692 .wp-block-post-content .services-directory-v2 .sd-card strong{
+  color:#111!important;font-size:18px;font-weight:650;line-height:1.35
+}
+body.page-id-3692 .wp-block-post-content .services-directory-v2 .sd-card span:not(.sd-icon){
+  color:#444!important;font-size:14px;line-height:1.6
+}
+body.page-id-3692 .wp-block-post-content .services-directory-v2 .sd-card em{
+  padding-top:14px;color:#2563eb!important;font-size:14px;font-weight:600
+}
+@media(max-width:680px){
+  body.page-id-3692 .wp-block-post-content .services-directory-v2 .sd-grid{grid-template-columns:1fr;gap:12px}
+  body.page-id-3692 .wp-block-post-content .services-directory-v2 .sd-card{padding:18px}
+}
+
+/* 16. Pause and review pages: align legacy status panels with the site-wide light design */
+body .wp-block-post-content article.service-pause,
+body .wp-block-post-content .kx-pause{
+  max-width:1120px;margin:24px auto;padding:clamp(20px,3vw,32px);
+  border:1px solid #e7e7e7!important;border-radius:12px!important;
+  background:#fff!important;background-image:none!important;
+  color:#222!important;box-shadow:none!important;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+}
+body .wp-block-post-content article.service-pause h1,
+body .wp-block-post-content article.service-pause h2,
+body .wp-block-post-content article.service-pause h3,
+body .wp-block-post-content .kx-pause h1,
+body .wp-block-post-content .kx-pause h2,
+body .wp-block-post-content .kx-pause h3{color:#111!important}
+body .wp-block-post-content article.service-pause p,
+body .wp-block-post-content article.service-pause li,
+body .wp-block-post-content .kx-pause p,
+body .wp-block-post-content .kx-pause li{color:#444!important}
+body .wp-block-post-content article.service-pause a,
+body .wp-block-post-content .kx-pause a{color:#2563eb!important}
+body .wp-block-post-content article.service-pause strong,
+body .wp-block-post-content .kx-pause strong{color:#111!important}
+@media(max-width:781px){
+  body .wp-block-post-content article.service-pause,
+  body .wp-block-post-content .kx-pause{width:calc(100% - 32px);padding:20px;margin:20px auto}
+}
+
+
+
+/* 18. Full-width content: restore centering on alignfull pages */
+.entry-content.alignfull{margin-inline:auto!important}
+
+/* 17. 3D drawing service: enforce readable primary action label */
+body.page-id-3698 .entry-content .wp-block-buttons .wp-block-button a.wp-block-button__link,
+body.page-id-3698 .entry-content .wp-block-buttons .wp-block-button a.wp-element-button,
+body.page-id-3698 .entry-content .wp-block-buttons .wp-block-button a.wp-block-button__link strong,
+body.page-id-3698 .entry-content .wp-block-buttons .wp-block-button a.wp-element-button strong{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  min-height:46px!important;padding:12px 22px!important;border:1px solid #111!important;
+  border-radius:8px!important;background:#111!important;background-image:none!important;
+  color:#fff!important;-webkit-text-fill-color:#fff!important;
+  font-size:15px!important;font-weight:600!important;line-height:1.35!important;
+  text-decoration:none!important;opacity:1!important;visibility:visible!important;
+  box-shadow:none!important;text-shadow:none!important
+}
+body.page-id-3698 .entry-content .wp-block-buttons .wp-block-button a.wp-block-button__link:hover,
+body.page-id-3698 .entry-content .wp-block-buttons .wp-block-button a.wp-element-button:hover{
+  background:#2563eb!important;border-color:#2563eb!important;color:#fff!important;
+  -webkit-text-fill-color:#fff!important
+}
+
+
+:root :where(.wp-block-columns-is-layout-flow) > :first-child{margin-block-start: 0;}:root :where(.wp-block-columns-is-layout-flow) > :last-child{margin-block-end: 0;}:root :where(.wp-block-columns-is-layout-flow) > *{margin-block-start: var(--wp--preset--spacing--50);margin-block-end: 0;}:root :where(.wp-block-columns-is-layout-constrained) > :first-child{margin-block-start: 0;}:root :where(.wp-block-columns-is-layout-constrained) > :last-child{margin-block-end: 0;}:root :where(.wp-block-columns-is-layout-constrained) > *{margin-block-start: var(--wp--preset--spacing--50);margin-block-end: 0;}:root :where(.wp-block-columns-is-layout-flex){gap: var(--wp--preset--spacing--50);}:root :where(.wp-block-columns-is-layout-grid){gap: var(--wp--preset--spacing--50);}
+:root :where(.wp-block-post-date){color: var(--wp--preset--color--accent-4);font-size: var(--wp--preset--font-size--small);}
+:root :where(.wp-block-post-date a:where(:not(.wp-element-button))){color: var(--wp--preset--color--accent-4);text-decoration: none;}
+:root :where(.wp-block-post-date a:where(:not(.wp-element-button)):hover){text-decoration: underline;}
+:root :where(.wp-block-post-navigation-link){font-size: var(--wp--preset--font-size--medium);}
+:root :where(.wp-block-post-terms){font-size: var(--wp--preset--font-size--small);font-weight: 600;}:root :where(.wp-block-post-terms a){white-space: nowrap;}
+:root :where(.wp-block-post-title a:where(:not(.wp-element-button))){text-decoration: none;}
+:root :where(.wp-block-post-title a:where(:not(.wp-element-button)):hover){text-decoration: underline;}
+:root :where(.wp-block-separator){border-color: currentColor;border-width: 0 0 1px 0;border-style: solid;color: var(--wp--preset--color--accent-6);}
+:root :where(.wp-block-site-title){font-weight: 700;letter-spacing: -.5px;}
+:root :where(.wp-block-site-title a:where(:not(.wp-element-button))){text-decoration: none;}
+:root :where(.wp-block-site-title a:where(:not(.wp-element-button)):hover){text-decoration: underline;}
+:root :where(.wp-block-navigation){font-size: var(--wp--preset--font-size--medium);}
+:root :where(.wp-block-navigation a:where(:not(.wp-element-button))){text-decoration: none;}
+:root :where(.wp-block-navigation a:where(:not(.wp-element-button)):hover){text-decoration: underline;}
+/*# sourceURL=global-styles-inline-css */
+</style>
+<style id="block-style-variation-styles-inline-css">
+:root :where(.is-style-post-terms-1--2 a:where(:not(.wp-element-button))){border-radius: 20px;border-color: var(--wp--preset--color--accent-6);border-width: 0.8px;border-style: solid;font-weight: 400;line-height: 2.8;padding-top: 5px;padding-right: 10px;padding-bottom: 5px;padding-left: 10px;text-decoration: none;}:root :where(.is-style-post-terms-1--2 a:where(:not(.wp-element-button)):hover){text-decoration: underline;}
+/*# sourceURL=block-style-variation-styles-inline-css */
+</style>
+<style id="wp-emoji-styles-inline-css">
+
+	img.wp-smiley, img.emoji {
+		display: inline !important;
+		border: none !important;
+		box-shadow: none !important;
+		height: 1em !important;
+		width: 1em !important;
+		margin: 0 0.07em !important;
+		vertical-align: -0.1em !important;
+		background: none !important;
+		padding: 0 !important;
+	}
+/*# sourceURL=wp-emoji-styles-inline-css */
+</style>
+<style id="core-block-supports-inline-css">
+.wp-container-core-navigation-is-layout-6e943505{justify-content:flex-end;}.wp-container-core-group-is-layout-ffbb8546{justify-content:space-between;align-items:center;}.wp-container-core-group-is-layout-b2743ebf > :where(:not(.alignleft):not(.alignright):not(.alignfull)){max-width:1120px;margin-left:auto !important;margin-right:auto !important;}.wp-container-core-group-is-layout-b2743ebf > .alignwide{max-width:1120px;}.wp-container-core-group-is-layout-b2743ebf .alignfull{max-width:none;}.wp-container-core-group-is-layout-fd1a9a6d{gap:0.2em;}.wp-container-core-group-is-layout-878fe601{flex-wrap:nowrap;justify-content:space-between;}.wp-container-core-group-is-layout-cba70755{flex-wrap:nowrap;justify-content:space-between;align-items:center;}.wp-container-core-post-template-is-layout-b4d04ffe > *{margin-block-start:0;margin-block-end:0;}.wp-container-core-post-template-is-layout-b4d04ffe > * + *{margin-block-start:0;margin-block-end:0;}.wp-container-core-navigation-is-layout-831b2db5{flex-direction:column;align-items:flex-start;}.wp-container-core-columns-is-layout-794e3cfa{flex-wrap:nowrap;}
+/*# sourceURL=core-block-supports-inline-css */
+</style>
+<style id="wp-block-template-skip-link-inline-css">
+/*! This file is auto-generated */
+.skip-link.screen-reader-text{border:0;clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;padding:0;position:absolute!important;width:1px;word-wrap:normal!important;word-break:normal!important}.skip-link.screen-reader-text:focus{background-color:#eee;clip-path:none;color:#444;display:block;font-size:1em;height:auto;left:5px;line-height:normal;padding:15px 23px 14px;text-decoration:none;top:5px;width:auto;z-index:100000}
+/*# sourceURL=/wp-includes/css/wp-block-template-skip-link.min.css */
+</style>
+<link rel='stylesheet' id='contact-form-7-css' href='https://ipkorotkov.online/wp-content/plugins/contact-form-7/includes/css/styles.css?ver=6.2.6' media='all' />
+<link rel='stylesheet' id='siteleads-frontend_widgets-css' href='https://ipkorotkov.online/wp-content/plugins/siteleads/build/frontend/widgets/style-index.css?ver=1792924700' media='all' />
+<link rel='stylesheet' id='zenwidgetcss-css' href='https://ipkorotkov.online/wp-content/plugins/widget-for-yandex-zen/css/widget-for-yandex-zen.css?ver=1.2.13' media='all' />
+<style id="jetpack-stats-inline-css">
+img#wpstats{display:none}
+/*# sourceURL=jetpack-stats-inline-css */
+</style>
+<link rel='stylesheet' id='prozen-dzen-cards-css-css' href='https://ipkorotkov.online/wp-content/plugins/prozen-integration-for-dzen/assets/dzen-cards.css?ver=1.0.15' media='all' />
+<link rel='stylesheet' id='prozen-dzen-cards-styles-css' href='https://ipkorotkov.online/wp-content/plugins/prozen-integration-for-dzen/assets/dzen-cards.css?ver=1.0.15' media='all' />
+<style id="twentytwentyfive-style-inline-css">
+a{text-decoration-thickness:1px!important;text-underline-offset:.1em}:where(.wp-site-blocks :focus){outline-width:2px;outline-style:solid}.wp-block-navigation .wp-block-navigation-submenu .wp-block-navigation-item:not(:last-child){margin-bottom:3px}.wp-block-navigation .wp-block-navigation-item .wp-block-navigation-item__content{outline-offset:4px}.wp-block-navigation .wp-block-navigation-item ul.wp-block-navigation__submenu-container .wp-block-navigation-item__content{outline-offset:0}blockquote,caption,figcaption,h1,h2,h3,h4,h5,h6,p{text-wrap:pretty}.more-link{display:block}:where(pre){overflow-x:auto}
+/*# sourceURL=https://ipkorotkov.online/wp-content/themes/twentytwentyfive/style.min.css */
+</style>
+
+<!-- Сниппет тегов Google (gtag.js), добавленный Site Kit -->
+<!-- Сниппет Google Analytics добавлен с помощью Site Kit -->
+<script id="google_gtagjs-js" src="https://www.googletagmanager.com/gtag/js?id=G-XRRRHLZJXL" async></script>
+<script id="google_gtagjs-js-after">
+window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}
+gtag("set","linker",{"domains":["ipkorotkov.online"]});
+gtag("js", new Date());
+gtag("set", "developer_id.dZTNiMT", true);
+gtag("config", "G-XRRRHLZJXL", {"googlesitekit_post_type":"post"});
+ window._googlesitekit = window._googlesitekit || {}; window._googlesitekit.throttledEvents = []; window._googlesitekit.gtagEvent = (name, data) => { var key = JSON.stringify( { name, data } ); if ( !! window._googlesitekit.throttledEvents[ key ] ) { return; } window._googlesitekit.throttledEvents[ key ] = true; setTimeout( () => { delete window._googlesitekit.throttledEvents[ key ]; }, 5 ); gtag( "event", name, { ...data, event_source: "site-kit", ...( data && data.user_data ? {"developer_id.dZjRkOT":true} : {} ) } ); }; 
+//# sourceURL=google_gtagjs-js-after
+</script>
+<link rel="https://api.w.org/" href="https://ipkorotkov.online/wp-json/" /><link rel="alternate" title="JSON" type="application/json" href="https://ipkorotkov.online/wp-json/wp/v2/posts/3933" /><link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://ipkorotkov.online/xmlrpc.php?rsd" />
+<meta name="generator" content="WordPress 7.1.5" />
+<link rel='shortlink' href='https://ipkorotkov.online/?p=3933' />
+<meta name="generator" content="Site Kit by Google 1.193.0" /><meta name="mitgo-verification" content="5630a1a5-5a37-488f-ae7a-9e4f8e1a1d34" /><script id="wp-importmap" type="importmap">
+{"imports":{"@wordpress/interactivity":"https://ipkorotkov.online/wp-includes/js/dist/script-modules/interactivity/index.min.js?ver=6a43cba92ed701f32cd9"}}
+</script>
+<link rel="modulepreload" href="https://ipkorotkov.online/wp-includes/js/dist/script-modules/interactivity/index.min.js?ver=6a43cba92ed701f32cd9" id="@wordpress/interactivity-js-modulepreload" fetchpriority="low">
+
+<!-- Метатеги Google AdSense, добавленные Site Kit -->
+<meta name="google-adsense-platform-account" content="ca-host-pub-2644536267352236">
+<meta name="google-adsense-platform-domain" content="sitekit.withgoogle.com">
+<!-- Конец метатегов Google AdSense, добавленных Site Kit -->
+<style class="wp-fonts-local">
+@font-face{font-family:Manrope;font-style:normal;font-weight:200 800;font-display:fallback;src:url('https://ipkorotkov.online/wp-content/themes/twentytwentyfive/assets/fonts/manrope/Manrope-VariableFont_wght.woff2') format('woff2');}
+@font-face{font-family:"Fira Code";font-style:normal;font-weight:300 700;font-display:fallback;src:url('https://ipkorotkov.online/wp-content/themes/twentytwentyfive/assets/fonts/fira-code/FiraCode-VariableFont_wght.woff2') format('woff2');}
+</style>
+<link rel="icon" href="https://ipkorotkov.online/wp-content/uploads/2026/11/browser_1217683-150x150.png" sizes="32x32" />
+<link rel="icon" href="https://ipkorotkov.online/wp-content/uploads/2026/11/browser_1217683-300x300.png" sizes="192x192" />
+<link rel="apple-touch-icon" href="https://ipkorotkov.online/wp-content/uploads/2026/11/browser_1217683-300x300.png" />
+<meta name="msapplication-TileImage" content="https://ipkorotkov.online/wp-content/uploads/2026/11/browser_1217683-300x300.png" />
+</head>
+
+<body class="wp-singular post-template-default single single-post postid-3933 single-format-standard wp-custom-logo wp-embed-responsive wp-theme-twentytwentyfive">
+
+<a class="skip-link screen-reader-text" id="wp-skip-link" href="#wp--skip-link--target">Перейти к содержимому</a><div class="wp-site-blocks"><header class="wp-block-template-part">
+<div class="wp-block-group alignfull site-header has-global-padding is-layout-constrained wp-container-core-group-is-layout-b2743ebf wp-block-group-is-layout-constrained">
+
+<div class="wp-block-group alignwide is-content-justification-space-between is-layout-flex wp-container-core-group-is-layout-ffbb8546 wp-block-group-is-layout-flex">
+<p class="wp-block-site-title"><a href="https://ipkorotkov.online" target="_self" rel="home">Услуги программиста</a></p>
+<nav class="is-responsive items-justified-right wp-block-navigation is-content-justification-right is-layout-flex wp-container-core-navigation-is-layout-6e943505 wp-block-navigation-is-layout-flex" 
+		 data-wp-interactive="core/navigation" data-wp-context='{"overlayOpenedBy":{"click":false,"hover":false,"focus":false},"type":"overlay","roleAttribute":"","ariaLabel":"\u041c\u0435\u043d\u044e"}'><button aria-haspopup="dialog" aria-label="Открыть меню" class="wp-block-navigation__responsive-container-open" 
+				data-wp-on--click="actions.openMenuOnClick"
+				data-wp-on--keydown="actions.handleMenuKeydown"
+			><svg width="24" height="24" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7.5h16v1.5H4z"></path><path d="M4 15h16v1.5H4z"></path></svg></button>
+				<div class="wp-block-navigation__responsive-container has-text-color has-contrast-color has-background has-base-background-color"  id="modal-1" 
+				data-wp-class--has-modal-open="state.isMenuOpen"
+				data-wp-class--is-menu-open="state.isMenuOpen"
+				data-wp-watch="callbacks.initMenu"
+				data-wp-on--keydown="actions.handleMenuKeydown"
+				data-wp-on--focusout="actions.handleMenuFocusout"
+				tabindex="-1"
+			>
+					<div class="wp-block-navigation__responsive-close" tabindex="-1">
+						<div class="wp-block-navigation__responsive-dialog" 
+				data-wp-bind--aria-modal="state.ariaModal"
+				data-wp-bind--aria-label="state.ariaLabel"
+				data-wp-bind--role="state.roleAttribute"
+			>
+							<button aria-label="Закрыть меню" class="wp-block-navigation__responsive-container-close" 
+				data-wp-on--click="actions.closeMenuOnClick"
+			><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="m13.06 12 6.47-6.47-1.06-1.06L12 10.94 5.53 4.47 4.47 5.53 10.94 12l-6.47 6.47 1.06 1.06L12 13.06l6.47 6.47 1.06-1.06L13.06 12Z"></path></svg></button>
+							<div class="wp-block-navigation__responsive-container-content" 
+				data-wp-watch="callbacks.focusFirstElement"
+			 id="modal-1-content">
+								<ul class="wp-block-navigation__container is-responsive items-justified-right wp-block-navigation"><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content"  href="https://ipkorotkov.online/"><span class="wp-block-navigation-item__label">Главная</span></a></li><li data-wp-context="{ &quot;submenuOpenedBy&quot;: { &quot;click&quot;: false, &quot;hover&quot;: false, &quot;focus&quot;: false }, &quot;type&quot;: &quot;submenu&quot;, &quot;modal&quot;: null, &quot;previousFocus&quot;: null }" data-wp-interactive="core/navigation" data-wp-on--focusout="actions.handleMenuFocusout" data-wp-on--keydown="actions.handleMenuKeydown" data-wp-on--pointerenter="actions.openMenuOnHover" data-wp-on--pointerleave="actions.closeMenuOnHover" data-wp-watch="callbacks.initMenu" tabindex="-1" class="wp-block-navigation-item has-child open-on-hover-click wp-block-navigation-submenu"><a class="wp-block-navigation-item__content" href="https://ipkorotkov.online/uslugi/"><span class="wp-block-navigation-item__label">Услуги</span></a><button data-wp-bind--aria-expanded="state.isSubmenuOpen" data-wp-on--click="actions.toggleMenuOnClick" aria-label="Услуги подменю" class="wp-block-navigation__submenu-icon wp-block-navigation-submenu__toggle" ><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true" focusable="false"><path d="M1.50002 4L6.00002 8L10.5 4" stroke-width="1.5"></path></svg></button><ul data-wp-on--focus="actions.openMenuOnFocus" class="wp-block-navigation__submenu-container has-text-color has-contrast-color has-background has-base-background-color wp-block-navigation-submenu"><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content"  href="https://ipkorotkov.online/uslugi/1s-avtomatizaciya-ucheta/"><span class="wp-block-navigation-item__label">1С и автоматизация учёта</span></a></li><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content"  href="https://ipkorotkov.online/uslugi/sozdanie-sajtov/"><span class="wp-block-navigation-item__label">Создание сайтов и WordPress</span></a></li><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content"  href="https://ipkorotkov.online/uslugi/programmirovanie-avtomatizaciya/"><span class="wp-block-navigation-item__label">Программирование и автоматизация</span></a></li><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content"  href="https://ipkorotkov.online/uslugi/parsing-obrabotka-dannyh/"><span class="wp-block-navigation-item__label">Парсинг и обработка данных</span></a></li><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content"  href="https://ipkorotkov.online/uslugi/3d-modelirovanie/"><span class="wp-block-navigation-item__label">3D-моделирование</span></a></li><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content"  href="https://ipkorotkov.online/uslugi/publikaciya-prilozhenij/"><span class="wp-block-navigation-item__label">Мобильные приложения</span></a></li></ul></li><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content"  href="https://ipkorotkov.online/about/"><span class="wp-block-navigation-item__label">Навыки и направления работы</span></a></li><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content"  href="https://ipkorotkov.online/blog/"><span class="wp-block-navigation-item__label">Блог</span></a></li><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content"  href="https://ipkorotkov.online/partneram/"><span class="wp-block-navigation-item__label">Партнёрам</span></a></li><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content"  href="https://ipkorotkov.online/contacts/"><span class="wp-block-navigation-item__label">Контакты</span></a></li></ul>
+								
+							</div>
+						</div>
+					</div>
+				</div></nav>
+</div>
+
+</div>
+</header>
+
+
+<main id="wp--skip-link--target" class="wp-block-group has-global-padding is-layout-constrained wp-block-group-is-layout-constrained" style="margin-top:var(--wp--preset--spacing--60)">
+	
+	<div class="wp-block-group alignfull has-global-padding is-layout-constrained wp-block-group-is-layout-constrained" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)">
+		<h1 class="wp-block-post-title">Сверка банковских выписок на Python: поиск платежей и расхождений</h1>
+		<figure class="wp-block-post-featured-image"><img width="1376" height="768" src="https://ipkorotkov.online/wp-content/uploads/2026/11/Автоматизация-финансового-учёта.jpg" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" alt="Финансовые таблицы, банковские операции и сверка платежей" style="aspect-ratio:3/2;width:100%;object-fit:cover;" decoding="async" fetchpriority="high" srcset="https://ipkorotkov.online/wp-content/uploads/2026/11/Автоматизация-финансового-учёта.jpg 1376w, https://ipkorotkov.online/wp-content/uploads/2026/11/Автоматизация-финансового-учёта-300x167.jpg 300w, https://ipkorotkov.online/wp-content/uploads/2026/11/Автоматизация-финансового-учёта-1024x572.jpg 1024w, https://ipkorotkov.online/wp-content/uploads/2026/11/Автоматизация-финансового-учёта-768x429.jpg 768w" sizes="(max-width: 1376px) 100vw, 1376px" /></figure>
+		
+<div class="wp-block-group has-small-font-size is-layout-flex wp-container-core-group-is-layout-fd1a9a6d wp-block-group-is-layout-flex" style="margin-bottom:var(--wp--preset--spacing--60)">
+	
+	<p class="wp-block-paragraph">Написано </p>
+	
+	<div class="wp-block-post-author-name"><a href="https://ipkorotkov.online/author/admin/" target="_self" class="wp-block-post-author-name__link">admin</a></div>
+	
+	<p class="wp-block-paragraph">в</p>
+	
+	<div style="font-weight:300" class="taxonomy-category wp-block-post-terms"><a href="https://ipkorotkov.online/category/%d0%b8%d1%82/" rel="tag">ИТ</a></div>
+</div>
+
+
+		<div class="entry-content alignfull wp-block-post-content has-global-padding is-layout-constrained wp-block-post-content-is-layout-constrained"><p>Сверка банковских выписок помогает сопоставить поступления и списания с заказами, счетами, актами и внутренним учётом. Если операций много, ручная проверка в таблицах занимает время и повышает риск пропустить повторный платёж, комиссию или незакрытую задолженность. Python позволяет автоматизировать загрузку выписок, нормализацию данных, поиск совпадений и подготовку отчёта для проверки.</p>
+<p>Автоматизация не должна самостоятельно принимать спорные финансовые решения. Надёжная схема отделяет однозначные совпадения от вероятных и неоднозначных, сохраняет исходные данные и оставляет подтверждение человеку.</p>
+<h2>Когда нужна автоматическая сверка платежей</h2>
+<ul>
+<li>Выписки выгружаются из банка в XLSX, CSV или другом табличном формате.</li>
+<li>Поступления нужно сопоставлять со счетами, заказами или реестром оплат.</li>
+<li>В учёте встречаются разные форматы дат, назначений платежа и номеров документов.</li>
+<li>Необходимо находить частичные оплаты, повторные списания и комиссии.</li>
+<li>Руководителю нужен регулярный отчёт о совпавших и требующих проверки операциях.</li>
+</ul>
+<p>Решение особенно полезно, когда структура файлов повторяется, а правила сопоставления можно заранее описать. Если каждый банк или контрагент использует уникальный формат, сначала потребуется настройка импорта и правил обработки.</p>
+<h2>Какие данные используются</h2>
+<p>Для сверки обычно нужны два набора: банковские операции и внутренний реестр ожидаемых платежей. В выписке могут присутствовать дата операции, сумма, валюта, направление, контрагент, назначение, номер документа и банковский идентификатор. Во внутреннем реестре — номер счёта или заказа, контрагент, ожидаемая сумма, дата, статус и идентификатор платежа.</p>
+<p>Названия колонок зависят от банка и системы учёта. Поэтому программа должна сначала привести поля к единому внутреннему формату, а не рассчитывать на одинаковые заголовки во всех файлах.</p>
+<h2>Этап 1. Загрузка Excel и CSV</h2>
+<p>Для табличных файлов можно использовать pandas и openpyxl. Ниже упрощённый пример чтения CSV и Excel. В реальном проекте для каждого источника задаются кодировка, разделитель, лист и соответствие колонок.</p>
+<pre><code>from pathlib import Path
+import pandas as pd
+
+def load_statement(path: Path) -> pd.DataFrame:
+    suffix = path.suffix.lower()
+
+    if suffix == ".csv":
+        df = pd.read_csv(path, dtype=str, encoding="utf-8-sig")
+    elif suffix in {".xlsx", ".xlsm"}:
+        df = pd.read_excel(path, dtype=str)
+    else:
+        raise ValueError(f"Неподдерживаемый формат: {suffix}")
+
+    return df
+</code></pre>
+<p>Не следует без проверки объединять все файлы из папки. Сначала полезно определить источник, период выписки, валюту и наличие обязательных колонок. Если формат неизвестен или изменился, файл лучше поместить в список ошибок импорта.</p>
+<h2>Этап 2. Нормализация дат и сумм</h2>
+<p>Одна и та же дата может быть записана как 26.11.2026, 2026-11-26 или в формате даты Excel. Суммы могут содержать пробелы, запятые, обозначение валюты и знак минус. Перед сопоставлением значения приводятся к единому виду.</p>
+<p>Для денежных расчётов предпочтителен Decimal, а не двоичный float: это помогает избежать ошибок округления при сравнении сумм.</p>
+<pre><code>from decimal import Decimal, InvalidOperation
+import re
+
+def parse_amount(value: str) -> Decimal | None:
+    if value is None:
+        return None
+
+    text = str(value).strip()
+    text = text.replace("\u00a0", "").replace(" ", "")
+    text = text.replace("₽", "").replace("руб.", "")
+    text = text.replace(",", ".")
+
+    if not text:
+        return None
+
+    try:
+        return Decimal(text)
+    except InvalidOperation:
+        return None
+
+def normalize_date(series):
+    return pd.to_datetime(series, dayfirst=True, errors="coerce")
+</code></pre>
+<p>Пример показывает общий принцип, но форматирование конкретной банковской выгрузки нужно проверить отдельно. В частности, скобки для отрицательных сумм, разделители тысяч и валютные обозначения могут требовать дополнительных правил.</p>
+<h2>Этап 3. Приведение колонок к общей схеме</h2>
+<p>После импорта полезно сформировать единый набор полей: operation_date, amount, currency, direction, counterparty, purpose, document_number и bank_operation_id. Исходные названия колонок сохраняются в настройках конкретного импортёра.</p>
+<p>Для направления операции можно использовать отдельное поле debit_credit или знак суммы — в зависимости от формата источника. Нельзя смешивать поступления и списания только потому, что их абсолютные суммы совпадают.</p>
+<h2>Этап 4. Сопоставление с реестром платежей</h2>
+<p>Самый надёжный вариант — сопоставлять операции по уникальному идентификатору, если он присутствует в обоих наборах. Это может быть номер счёта, заказа или платёжного документа. Если идентификатора нет, используются комбинации признаков: сумма, валюта, контрагент, дата и назначение.</p>
+<p>Пример строгого сопоставления по номеру документа и сумме:</p>
+<pre><code>from decimal import Decimal
+
+def exact_match(bank_row, expected_row) -> bool:
+    return (
+        bank_row["document_number"] == expected_row["document_number"]
+        and bank_row["currency"] == expected_row["currency"]
+        and bank_row["amount"] == expected_row["amount"]
+    )
+</code></pre>
+<p>В реальном проекте нужно также учитывать направление платежа, статус операции, возвраты и уникальность найденной пары. Если один банковский платёж подходит сразу к нескольким счетам, программа не должна выбирать первый попавшийся вариант.</p>
+<h2>Нечёткое сопоставление и назначение платежа</h2>
+<p>Назначение платежа может содержать сокращения, дополнительные слова, номера договоров и технические символы. Для предварительного поиска кандидатов можно нормализовать строку: привести к нижнему регистру, убрать лишние пробелы и унифицировать разделители. Для оценки текстовой похожести подходят специализированные библиотеки, например RapidFuzz.</p>
+<p>Нечёткое совпадение не является доказательством оплаты. Его результат следует использовать как подсказку оператору, а не как основание автоматически закрывать счёт.</p>
+<pre><code>import re
+
+def normalize_text(value: str) -> str:
+    value = (value or "").lower()
+    value = re.sub(r"[^0-9a-zа-яё]+", " ", value)
+    return " ".join(value.split())
+</code></pre>
+<h2>Частичные платежи, комиссии и возвраты</h2>
+<p>Одна операция не всегда равна одному счёту. Контрагент может оплатить счёт частями, объединить несколько счетов в один перевод или перечислить сумму за вычетом комиссии. Возможны возвраты и корректировки.</p>
+<p>Для таких случаев нужна отдельная логика:</p>
+<ul>
+<li><strong>Частичная оплата.</strong> Сумма нескольких подтверждённых поступлений накапливается в рамках одного счёта.</li>
+<li><strong>Общий платёж.</strong> Одна операция может относиться к нескольким документам, если есть проверяемая расшифровка.</li>
+<li><strong>Комиссия.</strong> Комиссия учитывается отдельной операцией или отдельной частью проводки, а не маскируется изменением суммы счёта.</li>
+<li><strong>Возврат.</strong> Возврат связывается с исходной операцией и отражается отдельно.</li>
+<li><strong>Переплата.</strong> Излишек фиксируется как отдельное расхождение для дальнейшего решения.</li>
+</ul>
+<p>Не стоит автоматически распределять сумму по счетам без согласованного правила. В спорных случаях результатом сверки должен быть статус «требует проверки».</p>
+<h2>Поиск дублей и повторных операций</h2>
+<p>Повторная строка в выгрузке может быть настоящим дубликатом, а может быть двумя легитимными платежами на одинаковую сумму. Для первичной проверки можно использовать банковский идентификатор операции. Если его нет, формируется составной ключ из даты, суммы, направления, контрагента и назначения. Такой ключ помогает найти подозрительные записи, но сам по себе не доказывает дублирование.</p>
+<p>В отчёте полезно показывать обе строки, источник файла и причину, по которой они попали в список возможных повторов.</p>
+<h2>Статусы сверки</h2>
+<p>Чтобы результат был понятен сотруднику, каждой записи присваивается статус:</p>
+<ul>
+<li><strong>Совпало.</strong> Найдено однозначное соответствие по заданным правилам.</li>
+<li><strong>Частично оплачено.</strong> Подтверждена только часть ожидаемой суммы.</li>
+<li><strong>Не найдено.</strong> Ожидаемый платёж отсутствует в загруженных выписках.</li>
+<li><strong>Лишняя операция.</strong> Банковская запись не сопоставлена с внутренним реестром.</li>
+<li><strong>Возможный дубль.</strong> Обнаружены похожие операции, требующие проверки.</li>
+<li><strong>Требует проверки.</strong> Есть неоднозначность по сумме, дате, валюте или контрагенту.</li>
+</ul>
+<h2>Формирование отчёта Excel</h2>
+<p>Итоговый файл может содержать отдельные листы: «Совпадения», «Не найдено», «Частичные оплаты», «Лишние операции», «Возможные дубли» и «Ошибки импорта». Для каждой строки стоит указывать исходный файл и номер строки, чтобы сотрудник мог быстро вернуться к первоисточнику.</p>
+<pre><code>with pd.ExcelWriter("reconciliation_report.xlsx", engine="openpyxl") as writer:
+    matched.to_excel(writer, sheet_name="Совпадения", index=False)
+    unmatched.to_excel(writer, sheet_name="Не найдено", index=False)
+    review.to_excel(writer, sheet_name="Проверить", index=False)
+</code></pre>
+<p>Перед выдачей отчёта следует проверить, что все исходные операции учтены ровно один раз, суммы не потерялись при преобразовании, а строки с ошибками не исчезли из результата.</p>
+<h2>Хранение истории и повторный запуск</h2>
+<p>Для разовой задачи может хватить обработки файлов и сохранения отчёта. Если сверка выполняется постоянно, удобнее хранить импортированные операции, идентификаторы источников, результаты сопоставления и историю ручных подтверждений в базе данных.</p>
+<p>Повторная загрузка одной и той же выписки не должна создавать дубли. Для этого сохраняют идентификатор операции банка, а при его отсутствии — контрольный отпечаток записи и сведения об исходном файле. Изменения правил сверки также полезно журналировать, чтобы можно было объяснить, почему статус операции поменялся.</p>
+<h2>Автоматический запуск и уведомления</h2>
+<p>Сверку можно запускать по расписанию после появления новой выписки или вручную из интерфейса. После обработки система формирует отчёт и уведомляет ответственного сотрудника о количестве совпадений и строках, требующих проверки. Для отправки уведомлений можно использовать почту или согласованный API.</p>
+<p>Автоматизация не должна пересылать полные банковские реквизиты и финансовые документы в открытые каналы. Состав уведомления и круг получателей определяются заранее.</p>
+<h2>Защита финансовых данных</h2>
+<ul>
+<li>Ограничить доступ к исходным выпискам и отчётам.</li>
+<li>Не хранить пароли и токены доступа в исходном коде.</li>
+<li>Использовать защищённое соединение и резервное копирование.</li>
+<li>Вести журнал импорта и действий пользователей.</li>
+<li>Удалять временные файлы после обработки согласно согласованному регламенту.</li>
+<li>Не передавать банковские документы сторонним сервисам без отдельного разрешения.</li>
+</ul>
+<h2>Как внедряется сверка на Python</h2>
+<ol>
+<li><strong>Изучение примеров.</strong> Проверяются реальные форматы выписок и внутреннего реестра.</li>
+<li><strong>Согласование правил.</strong> Определяются ключи сопоставления, допуски по датам, валюты и статусы.</li>
+<li><strong>Импорт и очистка.</strong> Создаётся обработчик файлов и проверка обязательных полей.</li>
+<li><strong>Сопоставление.</strong> Реализуются строгие правила и отдельная очередь неоднозначных случаев.</li>
+<li><strong>Отчётность.</strong> Формируется Excel-отчёт с пояснениями и ссылками на источники строк.</li>
+<li><strong>Проверка на истории.</strong> Результаты сравниваются с ранее выполненной ручной сверкой.</li>
+<li><strong>Запуск.</strong> Настраивается регулярная обработка и контроль ошибок.</li>
+</ol>
+<p>Объём работ зависит от количества банков, форматов файлов, сложности назначений и необходимости интеграции с учётной системой. Начинать разумно с одного типа выписки и одного реестра, а затем расширять обработку.</p>
+<h2>Когда достаточно Excel, а когда нужен Python</h2>
+<p>Если операций немного и формат стабилен, ручной фильтр или формулы Excel могут быть достаточны. Python становится полезнее при регулярной обработке множества файлов, повторяющихся правилах, нескольких источниках и необходимости сохранять историю. Иногда оптимален комбинированный подход: обработка выполняется скриптом, а сотрудник проверяет итоговую таблицу.</p>
+<h2>Частые вопросы</h2>
+<h3>Можно ли сверять выписки разных банков?</h3>
+<p>Да, если для каждого формата настроен отдельный импортёр, который приводит данные к общей схеме. Отличия в полях и правилах обработки необходимо проверить на примерах файлов.</p>
+<h3>Можно ли автоматически определить, какой счёт оплачен?</h3>
+<p>При наличии уникального номера счёта или другого надёжного идентификатора — часто да. Если назначение платежа свободное или неполное, система может предложить кандидатов, но неоднозначные случаи нужно подтверждать.</p>
+<h3>Подходит ли решение для частичных оплат?</h3>
+<p>Да. Для этого учитываются несколько поступлений по одному счёту и остаток к оплате. Правила распределения должны быть согласованы заранее.</p>
+<h3>Можно ли выгружать результат в Excel?</h3>
+<p>Да. Отчёт можно разделить на листы по статусам, добавить итоги и сохранить исходные идентификаторы операций.</p>
+<h3>Нужно ли подключать банк напрямую?</h3>
+<p>Не обязательно. Первый вариант можно построить на загружаемых выписках. Прямое подключение к API банка рассматривается отдельно и зависит от доступных интерфейсов, прав и требований безопасности.</p>
+<h2>Автоматизация сверки платежей под конкретный процесс</h2>
+<p>Можно разработать обработку банковских выписок и внутренних реестров на Python: настроить импорт Excel и CSV, очистку данных, поиск совпадений и возможных дублей, учёт частичных оплат и формирование отчётов. Состав решения определяется по примерам файлов и правилам учёта.</p>
+<p>Подробнее об услуге: <a href="/uslugi/avtomatizaciya-na-python/">автоматизация задач на Python</a>. Для обработки прайс-листов и других табличных источников также может быть полезна <a href="/uslugi/parser-cen/">автоматизация сбора и обработки данных</a>. Обсудить задачу можно на странице <a href="/contacts/">контактов</a>.</p>
+<!--[googlesitekit-end-of-content]-->
+</div>
+		
+		<div class="wp-block-group has-global-padding is-layout-constrained wp-block-group-is-layout-constrained" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)">
+			
+		</div>
+		
+		
+		
+<div class="wp-block-group alignwide is-layout-flow wp-block-group-is-layout-flow" style="margin-top:var(--wp--preset--spacing--60);margin-bottom:var(--wp--preset--spacing--60);">
+	
+	<nav class="wp-block-group alignwide is-content-justification-space-between is-nowrap is-layout-flex wp-container-core-group-is-layout-878fe601 wp-block-group-is-layout-flex" aria-label="Навигация по записям" style="border-top-color:var(--wp--preset--color--accent-6);border-top-width:1px;padding-top:var(--wp--preset--spacing--40);padding-bottom:var(--wp--preset--spacing--40)">
+		<div class="post-navigation-link-previous wp-block-post-navigation-link"><span class="wp-block-post-navigation-link__arrow-previous is-arrow-arrow" aria-hidden="true">←</span><a href="https://ipkorotkov.online/avtomatizaciya-obrabotki-zakazov-internet-magazina-python/" rel="prev">Автоматизация обработки заказов интернет-магазина на Python</a></div>
+		<div class="post-navigation-link-next wp-block-post-navigation-link"><a href="https://ipkorotkov.online/avtomatizaciya-ucheta-rashodov-python/" rel="next">Автоматизация учёта расходов на Python: категории, бюджеты и финансовые отчёты</a><span class="wp-block-post-navigation-link__arrow-next is-arrow-arrow" aria-hidden="true">→</span></div>
+	</nav>
+	
+</div>
+
+
+		
+
+	</div>
+	
+	
+<div class="wp-block-group alignwide has-global-padding is-layout-constrained wp-block-group-is-layout-constrained" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)">
+	
+	<h2 class="wp-block-heading alignwide has-small-font-size" style="font-style:normal;font-weight:700;letter-spacing:1.4px;text-transform:uppercase">Больше записей</h2>
+	
+
+	
+	<div class="wp-block-query alignwide is-layout-flow wp-block-query-is-layout-flow">
+		<ul class="alignfull wp-block-post-template is-layout-flow wp-container-core-post-template-is-layout-b4d04ffe wp-block-post-template-is-layout-flow"><li class="wp-block-post post-4815 post type-post status-publish format-standard has-post-thumbnail hentry category-dizain-i-kontent">
+			
+			<div class="wp-block-group alignfull is-content-justification-space-between is-nowrap is-layout-flex wp-container-core-group-is-layout-cba70755 wp-block-group-is-layout-flex" style="border-bottom-color:var(--wp--preset--color--accent-6);border-bottom-width:1px;padding-top:var(--wp--preset--spacing--30);padding-bottom:var(--wp--preset--spacing--30)">
+				<h3 class="wp-block-post-title has-large-font-size"><a href="https://ipkorotkov.online/kartochki-tovarov-dlya-marketpleysov/" target="_self" >Карточки товаров для маркетплейсов: оформление, инфографика и подготовка изображений</a></h3>
+				<div class="has-text-align-right wp-block-post-date"><a href="https://ipkorotkov.online/kartochki-tovarov-dlya-marketpleysov/"><time datetime="2026-11-29T11:19:50+00:00">29 ноября, 2026</time></a></div>
+			</div>
+			
+		</li><li class="wp-block-post post-4578 post type-post status-publish format-standard has-post-thumbnail hentry category-drony-i-bpla category-12">
+			
+			<div class="wp-block-group alignfull is-content-justification-space-between is-nowrap is-layout-flex wp-container-core-group-is-layout-cba70755 wp-block-group-is-layout-flex" style="border-bottom-color:var(--wp--preset--color--accent-6);border-bottom-width:1px;padding-top:var(--wp--preset--spacing--30);padding-bottom:var(--wp--preset--spacing--30)">
+				<h3 class="wp-block-post-title has-large-font-size"><a href="https://ipkorotkov.online/chto-oformit-pered-poletami-drona/" target="_self" >Что оформить перед полётами дрона: учёт, разрешения и полёты вне прямой видимости</a></h3>
+				<div class="has-text-align-right wp-block-post-date"><a href="https://ipkorotkov.online/chto-oformit-pered-poletami-drona/"><time datetime="2026-11-27T20:59:50+00:00">27 ноября, 2026</time></a></div>
+			</div>
+			
+		</li><li class="wp-block-post post-4577 post type-post status-publish format-standard has-post-thumbnail hentry category-drony-i-bpla category-12">
+			
+			<div class="wp-block-group alignfull is-content-justification-space-between is-nowrap is-layout-flex wp-container-core-group-is-layout-cba70755 wp-block-group-is-layout-flex" style="border-bottom-color:var(--wp--preset--color--accent-6);border-bottom-width:1px;padding-top:var(--wp--preset--spacing--30);padding-bottom:var(--wp--preset--spacing--30)">
+				<h3 class="wp-block-post-title has-large-font-size"><a href="https://ipkorotkov.online/zashchita-upravleniya-dronom-ot-perekhvata/" target="_self" >Как защитить управление дроном от перехвата: чек-лист из 10 пунктов</a></h3>
+				<div class="has-text-align-right wp-block-post-date"><a href="https://ipkorotkov.online/zashchita-upravleniya-dronom-ot-perekhvata/"><time datetime="2026-11-27T20:59:46+00:00">27 ноября, 2026</time></a></div>
+			</div>
+			
+		</li><li class="wp-block-post post-4576 post type-post status-publish format-standard has-post-thumbnail hentry category-drony-i-bpla category-12">
+			
+			<div class="wp-block-group alignfull is-content-justification-space-between is-nowrap is-layout-flex wp-container-core-group-is-layout-cba70755 wp-block-group-is-layout-flex" style="border-bottom-color:var(--wp--preset--color--accent-6);border-bottom-width:1px;padding-top:var(--wp--preset--spacing--30);padding-bottom:var(--wp--preset--spacing--30)">
+				<h3 class="wp-block-post-title has-large-font-size"><a href="https://ipkorotkov.online/svyaz-dlya-drona-lte-5g-rezervirovanie/" target="_self" >Связь для дрона: LTE, 5G и резервирование каналов</a></h3>
+				<div class="has-text-align-right wp-block-post-date"><a href="https://ipkorotkov.online/svyaz-dlya-drona-lte-5g-rezervirovanie/"><time datetime="2026-11-27T20:59:40+00:00">27 ноября, 2026</time></a></div>
+			</div>
+			
+		</li></ul>
+	</div>
+	
+</div>
+
+
+</main>
+
+
+<footer class="wp-block-template-part">
+<div class="wp-block-group alignfull site-footer has-global-padding is-layout-constrained wp-container-core-group-is-layout-b2743ebf wp-block-group-is-layout-constrained">
+
+<div class="wp-block-columns footer-columns is-layout-flex wp-container-core-columns-is-layout-794e3cfa wp-block-columns-is-layout-flex">
+
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow" style="flex-basis:60%">
+<h2 class="wp-block-site-title"><a href="https://ipkorotkov.online" target="_self" rel="home">Услуги программиста</a></h2>
+
+<p class="wp-block-paragraph">Удалённая разработка сайтов, автоматизация на Python, обработка данных и 3D-моделирование деталей.</p>
+
+</div>
+
+
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow" style="flex-basis:40%">
+
+<h3 class="wp-block-heading">Разделы сайта</h3>
+
+<nav class="is-vertical wp-block-navigation is-layout-flex wp-container-core-navigation-is-layout-831b2db5 wp-block-navigation-is-layout-flex" aria-label=" 2"><ul class="wp-block-navigation__container is-vertical wp-block-navigation"><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content"  href="https://ipkorotkov.online/uslugi/"><span class="wp-block-navigation-item__label">Услуги</span></a></li><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content"  href="https://ipkorotkov.online/about/"><span class="wp-block-navigation-item__label">Обо мне</span></a></li><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content"  href="https://ipkorotkov.online/blog/"><span class="wp-block-navigation-item__label">Блог</span></a></li><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content"  href="https://ipkorotkov.online/partneram/"><span class="wp-block-navigation-item__label">Партнёрам</span></a></li><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content"  href="https://ipkorotkov.online/contacts/"><span class="wp-block-navigation-item__label">Контакты</span></a></li></ul></nav>
+</div>
+
+</div>
+
+
+<div class="wp-block-group footer-partners has-global-padding is-layout-constrained wp-block-group-is-layout-constrained">
+
+<h3 class="wp-block-heading">Полезные сервисы</h3>
+
+
+<p class="has-small-font-size wp-block-paragraph">Timeweb и Timeweb Cloud — хостинг и VPS для размещения сайтов и проектов. MyReviews — сервис для сбора и публикации отзывов клиентов.</p>
+
+
+<div class="wp-block-columns partner-links is-layout-flex wp-container-core-columns-is-layout-794e3cfa wp-block-columns-is-layout-flex">
+
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow">
+
+<p class="wp-block-paragraph"><a href="https://timeweb.cloud/?i=151783" target="_blank" rel="sponsored nofollow noopener">Timeweb Cloud</a></p>
+
+</div>
+
+
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow">
+
+<p class="wp-block-paragraph"><a href="https://timeweb.com/ru/?i=151783" target="_blank" rel="sponsored nofollow noopener">Timeweb</a></p>
+
+</div>
+
+
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow">
+
+<p class="wp-block-paragraph"><a href="https://myreviews.dev/?i=151783" target="_blank" rel="sponsored nofollow noopener">MyReviews</a></p>
+
+</div>
+
+</div>
+
+
+<p class="has-small-font-size affiliate-disclosure wp-block-paragraph">Некоторые ссылки являются партнёрскими. Если вы перейдёте по ним и воспользуетесь сервисом, сайт может получить вознаграждение. Для вас это не увеличивает стоимость услуг.</p>
+
+</div>
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity footer-separator"/>
+
+
+<p class="has-small-font-size footer-copy wp-block-paragraph">© 2026 Коротков Константин Сергеевич. Самозанятый (плательщик налога на профессиональный доход). <a href="https://ipkorotkov.online/privacy-policy/">Политика конфиденциальности</a>.</p>
+
+</div>
+</footer>
+</div>
+				<div class="siteleads-root --siteleads-root-alignment-left">
+					<div class="siteleads-root-inner">
+						<div class="siteleads-fc-widgets">
+													</div>
+					</div>
+				</div>
+				<div class="siteleads-root --siteleads-root-alignment-right">
+					<div class="siteleads-root-inner">
+						<div class="siteleads-fc-widgets">
+													</div>
+					</div>
+				</div>
+				<script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/twentytwentyfive/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+<script data-wp-router-options="{&quot;loadOnClientNavigation&quot;:true}" fetchpriority="low" id="@wordpress/block-library/navigation/view-js-module" src="https://ipkorotkov.online/wp-includes/js/dist/script-modules/block-library/navigation/view.min.js?ver=1bf28ded04f9f188bdcb" type="module"></script>
+<script id="wp-hooks-js" src="https://ipkorotkov.online/wp-includes/js/dist/hooks.min.js?ver=f0f188028580e8dc1255"></script>
+<script id="wp-i18n-js" src="https://ipkorotkov.online/wp-includes/js/dist/i18n.min.js?ver=1dfe7db3940c23ea9216"></script>
+<script id="wp-i18n-js-after">
+wp.i18n.setLocaleData( { 'text direction\u0004ltr': [ 'ltr' ] } );
+//# sourceURL=wp-i18n-js-after
+</script>
+<script id="swv-js" src="https://ipkorotkov.online/wp-content/plugins/contact-form-7/includes/swv/js/index.js?ver=6.2.6"></script>
+<script id="contact-form-7-js-translations">
+( function( domain, translations ) {
+	var localeData = translations.locale_data[ domain ] || translations.locale_data.messages;
+	localeData[""].domain = domain;
+	wp.i18n.setLocaleData( localeData, domain );
+} )( "contact-form-7", {"translation-revision-date":"2026-10-17 14:01:26+0000","generator":"GlotPress\/4.1.0","domain":"messages","locale_data":{"messages":{"":{"domain":"messages","plural-forms":"nplurals=3; plural=(n % 10 == 1 && n % 100 != 11) ? 0 : ((n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? 1 : 2);","lang":"ru"},"This contact form is placed in the wrong place.":["\u042d\u0442\u0430 \u043a\u043e\u043d\u0442\u0430\u043a\u0442\u043d\u0430\u044f \u0444\u043e\u0440\u043c\u0430 \u0440\u0430\u0437\u043c\u0435\u0449\u0435\u043d\u0430 \u0432 \u043d\u0435\u043f\u0440\u0430\u0432\u0438\u043b\u044c\u043d\u043e\u043c \u043c\u0435\u0441\u0442\u0435."],"Error:":["\u041e\u0448\u0438\u0431\u043a\u0430:"]}},"comment":{"reference":"includes\/js\/index.js"}} );
+//# sourceURL=contact-form-7-js-translations
+</script>
+<script id="contact-form-7-js-before">
+var wpcf7 = {
+    "api": {
+        "root": "https:\/\/ipkorotkov.online\/wp-json\/",
+        "namespace": "contact-form-7\/v1"
+    }
+};
+//# sourceURL=contact-form-7-js-before
+</script>
+<script id="contact-form-7-js" src="https://ipkorotkov.online/wp-content/plugins/contact-form-7/includes/js/index.js?ver=6.2.6"></script>
+<script id="wp-dom-ready-js" src="https://ipkorotkov.online/wp-includes/js/dist/dom-ready.min.js?ver=3fe927cab37bf38d6a23"></script>
+<script id="siteleads-frontend_widgets-js-extra">
+var siteLeadsData = {"ajax_url":"https://ipkorotkov.online/wp-admin/admin-ajax.php","referrer":"","server_time":"1796239152","site_url":"https://ipkorotkov.online"};
+//# sourceURL=siteleads-frontend_widgets-js-extra
+</script>
+<script id="siteleads-frontend_widgets-js" src="https://ipkorotkov.online/wp-content/plugins/siteleads/build/frontend/widgets/index.js?ver=96f0dd4ccdb235a4d97f"></script>
+<script id="siteleads-frontend_widgets-js-after">
+(async function (settings = {}) {
+	const url = new URL(window.location.href);
+	const urlParams = new URLSearchParams(url.search);
+
+	const MOBILE_MAX_WIDTH = 600;
+
+	function isPhone() {
+		// 1. URL Override for testing
+		if (urlParams.get('siteleads-preview')) {
+			return urlParams.get('preview-device') === 'mobile';
+		}
+
+		const shortSide = Math.min(window.innerWidth, window.innerHeight);
+
+		// 2. Check for Touch Primary Input
+		const isTouchPrimary = window.matchMedia('(pointer: coarse)').matches;
+
+		return (
+			shortSide <= MOBILE_MAX_WIDTH && // Lowered to 480 to exclude most tablets
+			isTouchPrimary
+		);
+	}
+
+	const getTimestamp = () => {
+		const date = new Date();
+		const ts = Math.floor(date.getTime() / 1000);
+		return ts;
+	};
+
+	const generateUniqueId = () => {
+		if (window.crypto && window.crypto.randomUUID) {
+			return crypto.randomUUID();
+		}
+
+		const uuid = new Array(36);
+		for (let i = 0; i < 36; i++) {
+			uuid[i] = Math.floor(Math.random() * 16);
+		}
+		uuid[14] = 4;
+		uuid[19] = uuid[19] &= ~(1 << 2);
+		uuid[19] = uuid[19] |= 1 << 3;
+		uuid[8] = uuid[13] = uuid[18] = uuid[23] = '-';
+		return uuid.map((x) => x.toString(16)).join('');
+	};
+
+	settings = {
+		...settings,
+		getVisitorId: () => {
+			let id = window.localStorage.getItem('siteleads_visitor_id');
+			if (!id) {
+				id = generateUniqueId();
+				window.localStorage.setItem('siteleads_visitor_id', id);
+			}
+			return id;
+		},
+	};
+
+	settings.getVisitorId();
+
+	const browserTime = getTimestamp();
+
+	const { server_time: serverTime = 0, referrer = '' } = settings;
+
+	const getReferrer = () => {
+		if (
+			serverTime &&
+			browserTime &&
+			parseInt(serverTime) + 2 > browserTime &&
+			referrer
+		) {
+			return {
+				source: 'server',
+				referrer,
+			};
+		}
+
+		return {
+			source: 'browser',
+			referrer: document.referrer || '',
+		};
+	};
+
+	const widgetIds = [
+		...document.querySelectorAll('[data-siteleads-widget-placeholders]'),
+	]
+		.map((el) => el.getAttribute('data-siteleads-widget-placeholders'))
+		.filter(Boolean);
+
+	const formData = new FormData();
+	formData.append('siteleads_load_widgets', '1');
+
+	const payload = {
+		widgets: widgetIds,
+		referrer: getReferrer(),
+		timestamp: new Date().toISOString(),
+		device: isPhone() ? 'mobile' : 'desktop',
+	};
+
+	formData.append('payload', JSON.stringify(payload));
+
+	try {
+		const response = await fetch(url, {
+			method: 'POST',
+			body: formData,
+		});
+
+		const data = await response.json();
+
+		if (data.success) {
+			const responseData = data.data || {};
+			// @ts-ignore
+			settings = {
+				...settings,
+				...responseData,
+			};
+
+			if (Array.isArray(responseData.styles)) {
+				responseData.styles.forEach((style) => {
+					if (style.type === 'url' && style.value) {
+						const link = document.createElement('link');
+						link.setAttribute(
+							'siteleads-dynamic-link-element',
+							'1'
+						);
+						link.rel = 'stylesheet';
+						link.href = style.value;
+						document.head.appendChild(link);
+					}
+
+					if (style.type === 'inline' && style.value) {
+						const styleEl = document.createElement('style');
+						styleEl.setAttribute(
+							'siteleads-dynamic-style-element',
+							'1'
+						);
+						styleEl.innerHTML = style.value;
+						document.head.appendChild(styleEl);
+					}
+				});
+			}
+		}
+	} catch (error) {
+		console.error('Error fetching popups data:', error);
+	}
+
+	// @ts-ignore
+	window.siteLeadsData = settings;
+
+	document.body.setAttribute('data-siteleads-widgets-remote-loaded', '1');
+	const event = new CustomEvent('siteleads-widgets-remote-loaded');
+	document.dispatchEvent(event);
+
+	// @ts-ignore
+})(window.siteLeadsData || {});
+
+//# sourceURL=siteleads-frontend_widgets-js-after
+</script>
+<script id="googlesitekit-events-provider-contact-form-7-js" src="https://ipkorotkov.online/wp-content/plugins/google-site-kit/dist/assets/js/googlesitekit-events-provider-contact-form-7-3ac287af84a753cfbaa5.js" defer></script>
+<script id="googlesitekit-events-provider-content-events-js-before">
+window._googlesitekit = window._googlesitekit || {};
+window._googlesitekit.contentEvents = {"postID":3933,"isReadableSinglePost":true,"hasVimeoEmbed":false,"wordCount":1620,"estimatedReadTimeSeconds":408,"isLastPageOfMultiPagePost":true,"readTimeThresholdPercent":85,"minimumReadTimeSeconds":5};
+//# sourceURL=googlesitekit-events-provider-content-events-js-before
+</script>
+<script id="googlesitekit-events-provider-content-events-js" src="https://ipkorotkov.online/wp-content/plugins/google-site-kit/dist/assets/js/googlesitekit-events-provider-content-events-90bacb156ab34fa090db.js" defer></script>
+<script id="jetpack-stats-js-before">
+_stq = window._stq || [];
+_stq.push([ "view", {"v":"ext","blog":"258897130","post":"3933","tz":"0","srv":"ipkorotkov.online","j":"1:16.4"} ]);
+_stq.push([ "clickTrackerInit", "258897130", "3933" ]);
+//# sourceURL=jetpack-stats-js-before
+</script>
+<script data-wp-strategy="defer" defer fetchpriority="low" id="jetpack-stats-js" src="https://stats.wp.com/e-202649.js"></script>
+<script id="wp-emoji-settings" type="application/json">
+{"baseUrl":"https://s.w.org/images/core/emoji/17.0.2/72x72/","ext":".png","svgUrl":"https://s.w.org/images/core/emoji/17.0.2/svg/","svgExt":".svg","source":{"concatemoji":"https://ipkorotkov.online/wp-includes/js/wp-emoji-release.min.js?ver=7.1.5"}}
+</script>
+<script type="module">
+/*! This file is auto-generated */
+var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof HTMLScriptElement))throw new Error("Element missing: "+e);const r=JSON.parse(t.text),s=(window._wpemojiSettings=r,"wpEmojiSettingsSupports"),o=["flag","emoji"];function i(e){try{var t={supportTests:e,timestamp:(new Date).valueOf()};sessionStorage.setItem(s,JSON.stringify(t))}catch(e){}}function c(e,t,n){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);t=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(n,0,0);const r=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);return t.every((e,t)=>e===r[t])}function p(e,t){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);var n=e.getImageData(16,16,1,1);for(let e=0;e<n.data.length;e++)if(0!==n.data[e])return!1;return!0}function u(e,t,n,r){switch(t){case"flag":return n(e,"\ud83c\udff3\ufe0f\u200d\u26a7\ufe0f","\ud83c\udff3\ufe0f\u200b\u26a7\ufe0f")?!1:!n(e,"\ud83c\udde8\ud83c\uddf6","\ud83c\udde8\u200b\ud83c\uddf6")&&!n(e,"\ud83c\udff4\udb40\udc67\udb40\udc62\udb40\udc65\udb40\udc6e\udb40\udc67\udb40\udc7f","\ud83c\udff4\u200b\udb40\udc67\u200b\udb40\udc62\u200b\udb40\udc65\u200b\udb40\udc6e\u200b\udb40\udc67\u200b\udb40\udc7f");case"emoji":return!r(e,"\ud83e\u1fac8")}return!1}function f(e,t,n,r){let a;const s=(a="undefined"!=typeof WorkerGlobalScope&&self instanceof WorkerGlobalScope?new OffscreenCanvas(300,150):document.createElement("canvas")).getContext("2d",{willReadFrequently:!0}),o=(s.textBaseline="top",s.font="600 32px Arial",{});return e.forEach(e=>{o[e]=t(s,e,n,r)}),o}function a(e){var t=document.createElement("script");t.src=e,t.defer=!0,document.head.appendChild(t)}r.supports={everything:!0,everythingExceptFlag:!0},new Promise(t=>{let n=function(){try{var e=JSON.parse(sessionStorage.getItem(s));if("object"==typeof e&&"number"==typeof e.timestamp&&(new Date).valueOf()<e.timestamp+604800&&"object"==typeof e.supportTests)return e.supportTests}catch(e){}return null}();if(!n){if("undefined"!=typeof Worker&&"undefined"!=typeof OffscreenCanvas&&"undefined"!=typeof URL&&URL.createObjectURL&&"undefined"!=typeof Blob)try{var e="postMessage("+f.toString()+"("+[JSON.stringify(o),u.toString(),c.toString(),p.toString()].join(",")+"));",r=new Blob([e],{type:"text/javascript"});const a=new Worker(URL.createObjectURL(r),{name:"wpTestEmojiSupports"});return void(a.onmessage=e=>{i(n=e.data),a.terminate(),t(n)})}catch(e){}i(n=f(o,u,c,p))}t(n)}).then(e=>{for(const n in e)r.supports[n]=e[n],r.supports.everything=r.supports.everything&&r.supports[n],"flag"!==n&&(r.supports.everythingExceptFlag=r.supports.everythingExceptFlag&&r.supports[n]);var t;r.supports.everythingExceptFlag=r.supports.everythingExceptFlag&&!r.supports.flag,r.supports.everything||((t=r.source||{}).concatemoji?a(t.concatemoji):t.wpemoji&&t.twemoji&&(a(t.twemoji),a(t.wpemoji)))});
+//# sourceURL=https://ipkorotkov.online/wp-includes/js/wp-emoji-loader.min.js
+</script>
+</body>
+</html>
