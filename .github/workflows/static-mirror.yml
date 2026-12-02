@@ -1,5 +1,9 @@
 name: Build static mirror
 on:
+  push:
+    paths:
+      - ".github/workflows/static-mirror.yml"
+      - "scripts/mirror_site.py"
   workflow_dispatch:
   schedule:
     - cron: "17 2 * * *"
