@@ -20,11 +20,11 @@ jobs:
         with:
           fetch-depth: 2
 
-      - name: Publish article to Telegram
+      - name: Publish article with image to Telegram
         env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.ipkorotkov_publisher_bot }}
+          TELEGRAM_BOT_TOKEN: \${{ secrets.ipkorotkov_publisher_bot }}
           TELEGRAM_CHANNEL: "@ipkorotkovonline"
-          GITHUB_SHA: ${{ github.sha }}
+          GITHUB_SHA: \${{ github.sha }}
         run: |
           python - <<'PY'
           import html
@@ -47,6 +47,47 @@ jobs:
                   key = data.get("property") or data.get("name")
                   if key and data.get("content"):
                       self.values[key.lower()] = data["content"]
+
+          class ArticleTextParser(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.depth = 0
+                  self.capturing = False
+                  self.skip_depth = 0
+                  self.parts = []
+              def handle_starttag(self, tag, attrs):
+                  attrs = dict(attrs)
+                  if not self.capturing and tag == "div" and "entry-content" in attrs.get("class", "").split():
+                      self.capturing = True
+                      self.depth = 1
+                      return
+                  if not self.capturing:
+                      return
+                  if tag in ("script", "style"):
+                      self.skip_depth += 1
+                  if self.skip_depth:
+                      return
+                  if tag == "div":
+                      self.depth += 1
+                  if tag in ("p", "h1", "h2", "h3", "h4", "li"):
+                      self.parts.append("\n\n")
+              def handle_endtag(self, tag):
+                  if not self.capturing:
+                      return
+                  if tag in ("script", "style") and self.skip_depth:
+                      self.skip_depth -= 1
+                      return
+                  if self.skip_depth:
+                      return
+                  if tag in ("p", "h1", "h2", "h3", "h4", "li"):
+                      self.parts.append("\n\n")
+                  if tag == "div":
+                      self.depth -= 1
+                      if self.depth <= 0:
+                          self.capturing = False
+              def handle_data(self, data):
+                  if self.capturing and not self.skip_depth:
+                      self.parts.append(data)
 
           token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
           channel = os.environ["TELEGRAM_CHANNEL"]
@@ -75,100 +116,53 @@ jobs:
                   result = json.loads(response.read().decode())
               if not result.get("ok"):
                   raise RuntimeError(result)
-              return result
+              return result["result"]
 
           for path in articles:
               with open(path, encoding="utf-8") as file:
                   source = file.read()
-              parser = MetaParser()
-              parser.feed(source)
-              meta = parser.values
+
+              meta_parser = MetaParser()
+              meta_parser.feed(source)
+              meta = meta_parser.values
               title = meta.get("og:title", "Новая статья на сайте").removesuffix(" | Коротков")
               link = meta.get("og:url", "")
               if not link:
                   slug = path.split("/")[-2]
                   link = f"https://ipkorotkov.online/blog/{slug}/"
               photo = meta.get("og:image", "")
-
-              # Extract only the article body; never fall back to the full HTML document.
-              class ArticleTextParser(HTMLParser):
-                  def __init__(self):
-                      super().__init__()
-                      self.depth = 0
-                      self.capturing = False
-                      self.skip_depth = 0
-                      self.parts = []
-                  def handle_starttag(self, tag, attrs):
-                      attrs = dict(attrs)
-                      if not self.capturing and tag == "div" and "entry-content" in attrs.get("class", "").split():
-                          self.capturing = True
-                          self.depth = 1
-                          return
-                      if not self.capturing:
-                          return
-                      if tag in ("script", "style"):
-                          self.skip_depth += 1
-                      if self.skip_depth:
-                          return
-                      if tag == "div":
-                          self.depth += 1
-                      if tag in ("p", "h1", "h2", "h3", "h4", "li"):
-                          self.parts.append("\\n\\n")
-                  def handle_endtag(self, tag):
-                      if not self.capturing:
-                          return
-                      if tag in ("script", "style") and self.skip_depth:
-                          self.skip_depth -= 1
-                          return
-                      if self.skip_depth:
-                          return
-                      if tag in ("p", "h1", "h2", "h3", "h4", "li"):
-                          self.parts.append("\\n\\n")
-                      if tag == "div":
-                          self.depth -= 1
-                          if self.depth <= 0:
-                              self.capturing = False
-                  def handle_data(self, data):
-                      if self.capturing and not self.skip_depth:
-                          self.parts.append(data)
+              if not photo:
+                  raise RuntimeError(f"No og:image for {path}; refusing to publish a text-only post")
 
               article_parser = ArticleTextParser()
               article_parser.feed(source)
               body_text = html.unescape("".join(article_parser.parts))
-              body_text = re.sub(r'[ \\t]+', ' ', body_text)
-              body_text = re.sub(r' *\\n *', '\\n', body_text)
-              body_text = re.sub(r'\\n{3,}', '\\n\\n', body_text).strip()
+              body_text = re.sub(r"[ \t]+", " ", body_text)
+              body_text = re.sub(r" *\n *", "\n", body_text)
+              body_text = re.sub(r"\n{3,}", "\n\n", body_text).strip()
               if not body_text:
                   raise RuntimeError(f"Could not extract article body from {path}")
-              body_text = body_text[:3400].rsplit(' ', 1)[0].rstrip()
-              message = (
-                  f"{title}\n\n"
-                  f"{body_text}\n\n"
-                  f"Полная статья на сайте:\n{link}"
-              )
-              if len(message) > 4000:
-                  message = message[:3950].rsplit(' ', 1)[0] + f"\n\n{link}"
 
-              caption = f"{title}\n\nПодробный разбор — в следующем сообщении.\n{link}"
-              try:
-                  if photo:
-                      photo_result = send("sendPhoto", {
-                          "chat_id": channel, "photo": photo,
-                          "caption": caption
-                      })
-                      sent = photo_result["result"]
-                      sizes = sent.get("photo", [])
-                      largest = sizes[-1] if sizes else {}
-                      print(f"Photo sent: message_id={sent.get('message_id')}, file_id={largest.get('file_id')}, dimensions={largest.get('width')}x{largest.get('height')}")
-                  else:
-                      print("No image URL in article metadata.")
-              except Exception as error:
-                  print(f"Photo send failed: {error}")
+              # Telegram photo captions are limited to 1024 characters.
+              # Publish one image post with a concise, article-specific caption.
+              lead = body_text[:700].rsplit(" ", 1)[0].rstrip()
+              caption = f"{title}\n\n{lead}\n\nПолная статья: {link}"
+              if len(caption) > 1024:
+                  available = 1024 - len(f"{title}\n\n\n\nПолная статья: {link}")
+                  lead = body_text[:max(100, available)].rsplit(" ", 1)[0].rstrip()
+                  caption = f"{title}\n\n{lead}\n\nПолная статья: {link}"
 
-              send("sendMessage", {
+              sent = send("sendPhoto", {
                   "chat_id": channel,
-                  "text": message,
-                  "disable_web_page_preview": "true"
+                  "photo": photo,
+                  "caption": caption
               })
-              print(f"Published article text with direct URL: {link}")
+              sizes = sent.get("photo", [])
+              largest = sizes[-1] if sizes else {}
+              print(
+                  f"Published one photo post: message_id={sent.get('message_id')}, "
+                  f"file_id={largest.get('file_id')}, "
+                  f"dimensions={largest.get('width')}x{largest.get('height')}, "
+                  f"caption_length={len(caption)}, url={link}"
+              )
           PY
