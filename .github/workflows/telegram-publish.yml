@@ -22,7 +22,7 @@ jobs:
 
       - name: Publish article to Telegram
         env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.ipkorotkov_publisher_bot }}
           TELEGRAM_CHANNEL: "@ipkorotkovonline"
           GITHUB_SHA: ${{ github.sha }}
         run: |
