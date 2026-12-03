@@ -15,8 +15,10 @@ Fixes:
      navigation view) needed for the menu/submenus.
 5. Creates sitemap_index.xml (referenced by robots.txt but 404) and rebuilds
    sitemap.xml from the current sub-sitemaps (drops stale SPA-era URLs).
-6. Audits remaining local asset references and prints any still-missing files.
-7. Cleans up the temporary main-repo checkout so it is never committed into
+6. Replaces the Jetpack contact form (POST -> 405 on static hosting) with a
+   direct-contacts note, and removes dead jetpack-forms/stats script/link tags.
+7. Audits remaining local asset references and prints any still-missing files.
+8. Cleans up the temporary main-repo checkout so it is never committed into
    gh-pages (a gitlink without .gitmodules breaks the Pages build).
 """
 import glob
@@ -50,6 +52,29 @@ RE_STYLE_PLUGIN = re.compile(
 )
 RE_CSS_URL = re.compile(
     r"url\(\s*[\"']?(https://ipkorotkov\.online/[^)\"']+)[\"']?\s*\)"
+)
+
+# Jetpack contact form is backend-only: on the static mirror POST returns 405.
+# Replace the form with a direct-contacts note (same data as the contacts card).
+CONTACT_NOTE = (
+    '<section class="kc-card"><h2>Заявка</h2>'
+    '<p class="kc-note">Форма отправки временно недоступна — напишите напрямую, отвечу быстро:</p>'
+    '<div class="kc-item"><span class="kc-label">Telegram</span>'
+    '<a href="https://t.me/+79641519362" target="_blank" rel="noopener noreferrer">Написать в Telegram</a></div>'
+    '<div class="kc-item"><span class="kc-label">Электронная почта</span>'
+    '<a href="mailto:tochka_rosta24@list.ru">tochka_rosta24@list.ru</a></div>'
+    '<div class="kc-item"><span class="kc-label">MAX</span>'
+    '<a href="https://max.ru/u/f9LHodD0cOLDCVk4BwdKehW1RsW5hzz6v6N22YWoCYZJZyfWY8FRM7XEB7U" target="_blank" rel="noopener noreferrer">Написать в MAX</a></div>'
+    '</section>'
+)
+RE_JP_FORM = re.compile(
+    r"<form\b[^>]*jetpack-contact-form__form[^>]*>.*?</form>\s*", re.I | re.S
+)
+RE_JP_TAG = re.compile(
+    r"<(?:script|link)\b[^>]*(?:jetpack-forms|grunion|jetpack-stats)[^>]*>\s*", re.I
+)
+RE_JP_SCRIPT = re.compile(
+    r"<script\b[^>]*jetpack-stats-js-before[^>]*>.*?</script>\s*", re.I | re.S
 )
 
 # (source URL, destination path inside gh-pages)
@@ -86,6 +111,8 @@ html_files = sorted(
 nav_stats = {}
 link_removed = 0
 script_removed = 0
+form_replaced = 0
+jp_tag_removed = 0
 for f in html_files:
     with open(f, encoding="utf-8", errors="replace") as fh:
         s = fh.read()
@@ -101,6 +128,11 @@ for f in html_files:
     s, n4 = RE_LINK_PLUGIN.subn("", s)
     link_removed += n1 + n4
     script_removed += n2 + n3
+    s, n5 = RE_JP_FORM.subn(CONTACT_NOTE, s)
+    s, n6 = RE_JP_TAG.subn("", s)
+    s, n7 = RE_JP_SCRIPT.subn("", s)
+    form_replaced += n5
+    jp_tag_removed += n6 + n7
     if s != orig:
         with open(f, "w", encoding="utf-8") as fh:
             fh.write(s)
@@ -113,6 +145,8 @@ for f in no_nav[:20]:
     print("  untouched: %s" % f)
 print("Dead <link> tags removed: %d" % link_removed)
 print("Plugin script/style tags removed: %d" % script_removed)
+print("Jetpack forms replaced with contacts note: %d" % form_replaced)
+print("Jetpack form tags removed: %d" % jp_tag_removed)
 
 # --- sitemap_index.xml + rebuilt sitemap.xml -----------------------------
 pairs = []
