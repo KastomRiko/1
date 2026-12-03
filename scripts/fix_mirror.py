@@ -25,6 +25,7 @@ Fixes:
 import glob
 import os
 import re
+import shutil
 import subprocess
 import sys
 import urllib.parse
@@ -220,17 +221,71 @@ for url, rel in DOWNLOADS:
         print("FETCH FAIL %s -> %s" % (url, e))
 
 # --- regenerate missing WP image sizes (srcset variants) -----------------
+subprocess.run([sys.executable, "-m", "pip", "install", "--quiet", "pillow"],
+               check=False, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 try:
     from PIL import Image
 except ImportError:
-    subprocess.run([sys.executable, "-m", "pip", "install", "--quiet", "pillow"], check=True)
-    from PIL import Image
+    Image = None
 
 UP_RE = re.compile(
     r"https://ipkorotkov\.online/wp-content/uploads/[^\s\"'<>)<]+\.(?:jpe?g|png|webp|gif)",
     re.I,
 )
 SIZE_RE = re.compile(r"^(.+)-(\d+)x(\d+)\.(\w{3,4})$")
+
+
+def _gen_image(src_p, dst_p, w, h, crop=False):
+    """Resize src to (w, h); Pillow first, ImageMagick fallback."""
+    if Image is not None:
+        try:
+            img = Image.open(src_p)
+            if dst_p.lower().endswith((".jpg", ".jpeg")):
+                img = img.convert("RGB")
+            if crop:
+                sw, sh = img.size
+                tr = w / h
+                if sw / sh > tr:
+                    nw = int(sh * tr)
+                    left = (sw - nw) // 2
+                    img = img.crop((left, 0, left + nw, sh))
+                else:
+                    nh = int(sw / tr)
+                    top = (sh - nh) // 2
+                    img = img.crop((0, top, sw, top + nh))
+            img = img.resize((w, h), Image.LANCZOS)
+            os.makedirs(os.path.dirname(dst_p), exist_ok=True)
+            if dst_p.lower().endswith((".jpg", ".jpeg")):
+                img.save(dst_p, "JPEG", quality=82, optimize=True)
+            elif dst_p.lower().endswith(".png"):
+                img.save(dst_p, "PNG", optimize=True)
+            else:
+                img.save(dst_p)
+            return True
+        except Exception as e:  # noqa: BLE001
+            print("IMG PIL FAIL %s: %s" % (dst_p, e))
+    magick = shutil.which("magick") or shutil.which("convert")
+    if not magick:
+        return False
+    os.makedirs(os.path.dirname(dst_p), exist_ok=True)
+    cmd = [magick, src_p]
+    if crop:
+        cmd += ["-resize", "%dx%d^" % (w, h), "-gravity", "center",
+                "-extent", "%dx%d" % (w, h)]
+    else:
+        cmd += ["-resize", "%dx%d!" % (w, h)]
+    if dst_p.lower().endswith((".jpg", ".jpeg")):
+        cmd += ["-quality", "82"]
+    cmd += [dst_p]
+    try:
+        subprocess.run(cmd, check=True,
+                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        return True
+    except Exception as e:  # noqa: BLE001
+        print("IMG IM FAIL %s: %s" % (dst_p, e))
+        return False
+
+
 up_urls = set()
 for f in html_files:
     if not os.path.isfile(f):
@@ -238,12 +293,16 @@ for f in html_files:
     with open(f, encoding="utf-8", errors="replace") as fh:
         up_urls.update(UP_RE.findall(fh.read()))
 
+
 def _img_area(pth):
+    if Image is None:
+        return 0
     try:
         with Image.open(pth) as im:
             return im.width * im.height
     except Exception:
         return 0
+
 
 gen_images = skipped_images = 0
 for u in sorted(up_urls):
@@ -271,22 +330,11 @@ for u in sorted(up_urls):
         print("IMG NO SOURCE %s" % path)
         skipped_images += 1
         continue
-    try:
-        best = max(cands, key=_img_area)
-        img = Image.open(best)
-        if ext.lower() in ("jpg", "jpeg"):
-            img = img.convert("RGB")
-        img = img.resize((w, h), Image.LANCZOS)
-        os.makedirs(dirname, exist_ok=True)
-        if ext.lower() in ("jpg", "jpeg"):
-            img.save(path, "JPEG", quality=82, optimize=True)
-        elif ext.lower() == "png":
-            img.save(path, "PNG", optimize=True)
-        else:
-            img.save(path)
+    best = max(cands, key=_img_area)
+    if _gen_image(best, path, w, h):
         gen_images += 1
-    except Exception as e:  # noqa: BLE001
-        print("IMG GEN FAIL %s: %s" % (path, e))
+    else:
+        skipped_images += 1
 print("Image sizes generated: %d (unresolved: %d)" % (gen_images, skipped_images))
 
 # --- targeted rebuilds for originals whose source file is lost -----------
@@ -301,30 +349,10 @@ FALLBACK_REBUILDS = [
 for src_p, dst_p, fw, fh_ in FALLBACK_REBUILDS:
     if os.path.isfile(dst_p) or not os.path.isfile(src_p):
         continue
-    try:
-        img = Image.open(src_p)
-        if dst_p.lower().endswith((".jpg", ".jpeg")):
-            img = img.convert("RGB")
-        # cover-crop to the target aspect ratio, then resize
-        sw, sh = img.size
-        target_ratio = fw / fh_
-        if sw / sh > target_ratio:
-            nw = int(sh * target_ratio)
-            left = (sw - nw) // 2
-            img = img.crop((left, 0, left + nw, sh))
-        else:
-            nh = int(sw / target_ratio)
-            top = (sh - nh) // 2
-            img = img.crop((0, top, sw, top + nh))
-        img = img.resize((fw, fh_), Image.LANCZOS)
-        os.makedirs(os.path.dirname(dst_p), exist_ok=True)
-        if dst_p.lower().endswith((".jpg", ".jpeg")):
-            img.save(dst_p, "JPEG", quality=82, optimize=True)
-        else:
-            img.save(dst_p)
+    if _gen_image(src_p, dst_p, fw, fh_, crop=True):
         print("FALLBACK REBUILD %s" % dst_p)
-    except Exception as e:  # noqa: BLE001
-        print("FALLBACK FAIL %s: %s" % (dst_p, e))
+    else:
+        print("FALLBACK FAIL %s" % dst_p)
 
 # --- cleanup: keep main-repo checkout out of the pushed tree -------------
 subprocess.run(["rm", "-rf", "main-repo"], check=False)
