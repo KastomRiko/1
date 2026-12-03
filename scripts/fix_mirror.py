@@ -23,9 +23,10 @@ Fixes:
    gh-pages (a gitlink without .gitmodules breaks the Pages build).
 9. Removes the Jetpack stats inline code that some scraped pages carried
    WITHOUT a <script> wrapper (rendered as visible text at the page bottom).
-10. For blog posts whose <main> has no link to /uslugi/, appends a small CTA
-    block linking the matching service page (matched by post slug) and the
-    Telegram contact (idempotent).
+10. Anchors blog posts to the services section: redirects old (now-dead)
+    /uslugi/<slug>/ links inside posts to the closest live services page,
+    and appends a small CTA block to posts whose <main> has no live services
+    link (matched by post slug, idempotent).
 """
 import glob
 import os
@@ -168,7 +169,7 @@ print("Jetpack form tags removed: %d" % jp_tag_removed)
 # --- posts without services links: add a CTA block -----------------------
 # Anchors each blog post to the matching services page, so readers can go
 # straight from an article to ordering the related work. Skips posts that
-# already reference /uslugi/ inside <main> (idempotent).
+# already reference a LIVE /uslugi/ page inside <main> (idempotent).
 USLUG_SERVICES = [
     (r"vps|vpn", "servery-vps-vpn", "серверы, VPS и VPN"),
     (r"sozdanie-sajta|wordpress", "sozdanie-sajtov", "создание сайтов и WordPress"),
@@ -178,7 +179,22 @@ USLUG_SERVICES = [
      "parsing-obrabotka-dannyh", "парсинг и обработка данных"),
 ]
 USLUG_DEFAULT = ("programmirovanie-avtomatizaciya", "программирование и автоматизация")
+USLUG_VALID = {
+    "1s-avtomatizaciya-ucheta", "3d-modelirovanie", "parsing-obrabotka-dannyh",
+    "programmirovanie-avtomatizaciya", "publikaciya-prilozhenij",
+    "servery-vps-vpn", "sozdanie-sajtov",
+}
+# Old service slugs referenced by scraped posts no longer exist on the live
+# site; redirect them to the closest current services page.
+BROKEN_USLUG_MAP = {
+    "avtomatizaciya-na-python": "programmirovanie-avtomatizaciya",
+    "parser-cen": "parsing-obrabotka-dannyh",
+    "dorabotki-i-lechenie-wordpress": "sozdanie-sajtov",
+    "sozdanie-sajtov-pod-klyuch": "sozdanie-sajtov",
+    "udalyonnoe-upravlenie-bpla": "programmirovanie-avtomatizaciya",
+}
 RE_MAIN_BLOCK = re.compile(r"<main\b.*?</main>", re.S)
+RE_USLUG_REF = re.compile(r"/uslugi/([a-z0-9-]+)/")
 
 def uslug_match(slug):
     for pat, uslug_slug, title in USLUG_SERVICES:
@@ -187,6 +203,7 @@ def uslug_match(slug):
     return USLUG_DEFAULT
 
 cta_added = cta_skipped = 0
+broken_fixed = 0
 if os.path.exists("post-sitemap.xml"):
     post_urls = [
         u.strip() for u in re.findall(r"<loc>([^<]+)</loc>", open("post-sitemap.xml", encoding="utf-8").read())
@@ -201,27 +218,35 @@ if os.path.exists("post-sitemap.xml"):
         slug = path.rsplit("/", 1)[-1].replace("index.html", "").strip("/")
         with open(path, encoding="utf-8", errors="replace") as fh:
             s = fh.read()
+        n_broken = 0
+        for old_slug, target in BROKEN_USLUG_MAP.items():
+            n_broken += s.count("/uslugi/%s/" % old_slug)
+            s = s.replace("/uslugi/%s/" % old_slug, "/uslugi/%s/" % target)
+        broken_fixed += n_broken
         m = RE_MAIN_BLOCK.search(s)
-        if not m or "uslugi" in m.group(0):
+        ref_slugs = set(RE_USLUG_REF.findall(m.group(0))) if m else set()
+        if not m or not (ref_slugs & USLUG_VALID):
+            uslug_slug, title = uslug_match(slug)
+            cta = (
+                '<section style="margin-top:2rem;padding:1rem 1.25rem;border:1px solid #cfd8dc;border-radius:12px;">'
+                '<p style="margin:0;"><strong>Нужна помощь по теме статьи?</strong> '
+                'Посмотрите услугу <a href="https://ipkorotkov.online/uslugi/%s/">%s</a> — '
+                'или <a href="https://t.me/+79641519362">напишите в Telegram</a>.</p>'
+                "</section>\n"
+            ) % (uslug_slug, title)
+            if m:
+                i = s.rfind("</main>")
+                s = s[:i] + cta + s[i:]
+                cta_added += 1
+            else:
+                cta_skipped += 1
+        else:
             cta_skipped += 1
-            continue
-        uslug_slug, title = uslug_match(slug)
-        cta = (
-            '<section style="margin-top:2rem;padding:1rem 1.25rem;border:1px solid #cfd8dc;border-radius:12px;">'
-            '<p style="margin:0;"><strong>Нужна помощь по теме статьи?</strong> '
-            'Посмотрите услугу <a href="https://ipkorotkov.online/uslugi/%s/">%s</a> — '
-            'или <a href="https://t.me/+79641519362">напишите в Telegram</a>.</p>'
-            "</section>\n"
-        ) % (uslug_slug, title)
-        i = s.rfind("</main>")
-        if i == -1:
-            cta_skipped += 1
-            continue
-        s = s[:i] + cta + s[i:]
-        with open(path, "w", encoding="utf-8") as fh:
-            fh.write(s)
-        cta_added += 1
+        if s != open(path, "rb").read().decode("utf-8", errors="replace"):
+            with open(path, "w", encoding="utf-8") as fh:
+                fh.write(s)
 print("Posts CTA services blocks added: %d (skipped: %d)" % (cta_added, cta_skipped))
+print("Broken /uslugi/ links redirected: %d" % broken_fixed)
 
 # --- sitemap_index.xml + rebuilt sitemap.xml -----------------------------
 pairs = []
