@@ -92,27 +92,27 @@ jobs:
 
               # Build a readable long Telegram text from the actual article body.
               match = re.search(
-                  r'<div class="entry-content[^"]*"[^>]*>(.*?)</div>\\s*'
+                  r'<div class="entry-content[^"]*"[^>]*>(.*?)</div>\s*'
                   r'<div class="wp-block-group alignwide is-layout-flow',
                   source, re.S
               )
               body_html = match.group(1) if match else source
-              body_html = re.sub(r'<(script|style)[^>]*>.*?</\\1>', ' ', body_html, flags=re.S|re.I)
-              body_html = re.sub(r'</(?:p|h[1-6]|li|div)>', '\\n\\n', body_html, flags=re.I)
+              body_html = re.sub(r'<(script|style)[^>]*>.*?</\1>', ' ', body_html, flags=re.S|re.I)
+              body_html = re.sub(r'</(?:p|h[1-6]|li|div)>', '\n\n', body_html, flags=re.I)
               body_text = html.unescape(re.sub(r'<[^>]+>', ' ', body_html))
-              body_text = re.sub(r'[ \\t]+', ' ', body_text)
-              body_text = re.sub(r' *\\n *', '\\n', body_text)
-              body_text = re.sub(r'\\n{3,}', '\\n\\n', body_text).strip()
+              body_text = re.sub(r'[ \t]+', ' ', body_text)
+              body_text = re.sub(r' *\n *', '\n', body_text)
+              body_text = re.sub(r'\n{3,}', '\n\n', body_text).strip()
               body_text = body_text[:3400].rsplit(' ', 1)[0].rstrip()
               message = (
-                  f"{title}\\n\\n"
-                  f"{body_text}\\n\\n"
-                  f"Полная статья на сайте:\\n{link}"
+                  f"{title}\n\n"
+                  f"{body_text}\n\n"
+                  f"Полная статья на сайте:\n{link}"
               )
               if len(message) > 4000:
-                  message = message[:3950].rsplit(' ', 1)[0] + f"\\n\\n{link}"
+                  message = message[:3950].rsplit(' ', 1)[0] + f"\n\n{link}"
 
-              caption = f"{title}\\n\\nПодробный разбор — в следующем сообщении.\\n{link}"
+              caption = f"{title}\n\nПодробный разбор — в следующем сообщении.\n{link}"
               try:
                   if photo:
                       send("sendPhoto", {
