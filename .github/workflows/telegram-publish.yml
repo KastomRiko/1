@@ -30,6 +30,7 @@ jobs:
           import html
           import json
           import os
+          import re
           import subprocess
           import urllib.parse
           import urllib.request
@@ -50,7 +51,7 @@ jobs:
           token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
           channel = os.environ["TELEGRAM_CHANNEL"]
           if not token:
-              raise SystemExit("Missing TELEGRAM_BOT_TOKEN repository secret")
+              raise SystemExit("Missing Telegram bot token repository secret")
 
           sha = os.environ["GITHUB_SHA"]
           paths = subprocess.check_output(
@@ -70,7 +71,7 @@ jobs:
               url = f"https://api.telegram.org/bot{token}/{method}"
               data = urllib.parse.urlencode(payload).encode()
               request = urllib.request.Request(url, data=data)
-              with urllib.request.urlopen(request, timeout=30) as response:
+              with urllib.request.urlopen(request, timeout=40) as response:
                   result = json.loads(response.read().decode())
               if not result.get("ok"):
                   raise RuntimeError(result)
@@ -82,36 +83,52 @@ jobs:
               parser = MetaParser()
               parser.feed(source)
               meta = parser.values
-              title = meta.get("og:title", "Новая статья на сайте")
-              description = meta.get("og:description", "")
+              title = meta.get("og:title", "Новая статья на сайте").removesuffix(" | Коротков")
               link = meta.get("og:url", "")
-              photo = meta.get("og:image", "")
               if not link:
                   slug = path.split("/")[-2]
                   link = f"https://ipkorotkov.online/blog/{slug}/"
-              title = title.removesuffix(" | Коротков")
-              caption = (
-                  f"<b>{html.escape(title)}</b>\n\n"
-                  f"{html.escape(description[:600])}\n\n"
-                  f'<a href="{html.escape(link, quote=True)}">Читать статью на сайте</a>'
+              photo = meta.get("og:image", "")
+
+              # Build a readable long Telegram text from the actual article body.
+              match = re.search(
+                  r'<div class="entry-content[^"]*"[^>]*>(.*?)</div>\\s*'
+                  r'<div class="wp-block-group alignwide is-layout-flow',
+                  source, re.S
               )
-              caption = caption[:1000]
+              body_html = match.group(1) if match else source
+              body_html = re.sub(r'<(script|style)[^>]*>.*?</\\1>', ' ', body_html, flags=re.S|re.I)
+              body_html = re.sub(r'</(?:p|h[1-6]|li|div)>', '\\n\\n', body_html, flags=re.I)
+              body_text = html.unescape(re.sub(r'<[^>]+>', ' ', body_html))
+              body_text = re.sub(r'[ \\t]+', ' ', body_text)
+              body_text = re.sub(r' *\\n *', '\\n', body_text)
+              body_text = re.sub(r'\\n{3,}', '\\n\\n', body_text).strip()
+              body_text = body_text[:3400].rsplit(' ', 1)[0].rstrip()
+              message = (
+                  f"{title}\\n\\n"
+                  f"{body_text}\\n\\n"
+                  f"Полная статья на сайте:\\n{link}"
+              )
+              if len(message) > 4000:
+                  message = message[:3950].rsplit(' ', 1)[0] + f"\\n\\n{link}"
+
+              caption = f"{title}\\n\\nПодробный разбор — в следующем сообщении.\\n{link}"
               try:
                   if photo:
                       send("sendPhoto", {
                           "chat_id": channel, "photo": photo,
-                          "caption": caption, "parse_mode": "HTML"
+                          "caption": caption
                       })
+                      print(f"Photo sent: {photo}")
                   else:
-                      send("sendMessage", {
-                          "chat_id": channel, "text": caption,
-                          "parse_mode": "HTML", "disable_web_page_preview": "false"
-                      })
+                      print("No image URL in article metadata.")
               except Exception as error:
-                  print(f"Photo post failed ({error}); trying text-only post.")
-                  send("sendMessage", {
-                      "chat_id": channel, "text": caption,
-                      "parse_mode": "HTML", "disable_web_page_preview": "false"
-                  })
-              print(f"Published: {link}")
+                  print(f"Photo send failed: {error}")
+
+              send("sendMessage", {
+                  "chat_id": channel,
+                  "text": message,
+                  "disable_web_page_preview": "true"
+              })
+              print(f"Published article text with direct URL: {link}")
           PY
