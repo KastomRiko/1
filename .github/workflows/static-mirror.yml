@@ -9,12 +9,8 @@ concurrency:
   group: pages
   cancel-in-progress: true
 jobs:
-  disabled_guard:
-    if: false
-    runs-on: ubuntu-latest
-    steps:
-      - run: echo "Workflow temporarily disabled by site maintenance request."
   mirror:
+    if: false
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
