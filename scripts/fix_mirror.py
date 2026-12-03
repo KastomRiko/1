@@ -227,13 +227,25 @@ except ImportError:
     Image = None
     for args in (["pillow"], ["--break-system-packages", "pillow"]):
         p = subprocess.run([sys.executable, "-m", "pip", "install", "--quiet"] + args,
-                           check=False, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                           capture_output=True, text=True)
         if p.returncode == 0:
             try:
                 from PIL import Image
                 break
             except ImportError:
                 continue
+        print("PIP FAIL %s: %s" % (" ".join(args),
+                                    (p.stderr or p.stdout).strip().splitlines()[:2]))
+    if Image is None:
+        a = subprocess.run(["sudo", "apt-get", "install", "-y", "-qq", "python3-pil"],
+                           capture_output=True, text=True)
+        print("APT python3-pil rc=%s" % a.returncode)
+        try:
+            from PIL import Image
+        except ImportError:
+            pass
+    if Image is None:
+        print("NO IMAGE TOOLKIT: PIL unavailable, convert=%s" % shutil.which("convert"))
 
 UP_RE = re.compile(
     r"https://ipkorotkov\.online/wp-content/uploads/[^\s\"'<>)<]+\.(?:jpe?g|png|webp|gif)",
