@@ -21,6 +21,8 @@ Fixes:
 7. Audits remaining local asset references and prints any still-missing files.
 8. Cleans up the temporary main-repo checkout so it is never committed into
    gh-pages (a gitlink without .gitmodules breaks the Pages build).
+9. Removes the Jetpack stats inline code that some scraped pages carried
+   WITHOUT a <script> wrapper (rendered as visible text at the page bottom).
 """
 import glob
 import os
@@ -45,10 +47,10 @@ PORTFOLIO_LI = (
 
 RE_DEAD_LINK = re.compile(r"<link\b[^>]*\b(?:wp-json|xmlrpc)[^>]*>\s*", re.I)
 RE_SCRIPT_PLUGIN = re.compile(
-    r"<script\b[^>]*\b(?:siteleads|google-site-kit)[^>]*>.*?</script>\s*", re.I | re.S
+    r"<script\b[^>]*\b(?:siteleads|google-site-kit|googlesitekit)[^>]*>.*?</script>\s*", re.I | re.S
 )
 RE_LINK_PLUGIN = re.compile(
-    r"<link\b[^>]*\b(?:siteleads|google-site-kit)[^>]*>\s*", re.I
+    r"<link\b[^>]*\b(?:siteleads|google-site-kit|googlesitekit)[^>]*>\s*", re.I
 )
 RE_STYLE_PLUGIN = re.compile(
     r"<style\b[^>]*\bsiteleads[^>]*>.*?</style>\s*", re.I | re.S
@@ -78,6 +80,14 @@ RE_JP_TAG = re.compile(
 )
 RE_JP_SCRIPT = re.compile(
     r"<script\b[^>]*jetpack-stats-js-before[^>]*>.*?</script>\s*", re.I | re.S
+)
+# Some scraped pages carried the Jetpack stats inline code WITHOUT a <script>
+# wrapper, so browsers rendered it as visible text at the bottom of the page.
+# It is matched and removed only AFTER the tagged variants are gone, so a
+# well-formed inline script is never damaged by this pattern.
+RE_JP_STATS_BARE = re.compile(
+    r"[ \t]*_stq = window\._stq \|\| \[\];.*?//#\s*sourceURL=jetpack-stats-js-before[ \t\r\n]*",
+    re.S,
 )
 
 # (source URL, destination path inside gh-pages)
@@ -134,8 +144,9 @@ for f in html_files:
     s, n5 = RE_JP_FORM.subn(CONTACT_NOTE, s)
     s, n6 = RE_JP_TAG.subn("", s)
     s, n7 = RE_JP_SCRIPT.subn("", s)
+    s, n8 = RE_JP_STATS_BARE.subn("", s)
     form_replaced += n5
-    jp_tag_removed += n6 + n7
+    jp_tag_removed += n6 + n7 + n8
     if s != orig:
         with open(f, "w", encoding="utf-8") as fh:
             fh.write(s)
