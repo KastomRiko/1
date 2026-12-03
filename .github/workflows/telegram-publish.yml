@@ -1,0 +1,97 @@
+name: Publish new articles to Telegram
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "site-files/blog/**/index.html"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out site
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Publish article to Telegram
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHANNEL: "@ipkorotkovonline"
+          GITHUB_SHA: ${{ github.sha }}
+        run: |
+          python - <<'PY'
+          import html
+          import os
+          import re
+          import subprocess
+          import urllib.parse
+          import urllib.request
+          import json
+
+          token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+          channel = os.environ["TELEGRAM_CHANNEL"]
+          if not token:
+              raise SystemExit("Missing TELEGRAM_BOT_TOKEN repository secret")
+
+          sha = os.environ["GITHUB_SHA"]
+          paths = subprocess.check_output(
+              ["git", "diff-tree", "--no-commit-id", "--name-only", "-r", sha],
+              text=True
+          ).splitlines()
+          articles = [
+              p for p in paths
+              if p.startswith("site-files/blog/") and p.endswith("/index.html")
+              and p != "site-files/blog/index.html"
+          ]
+          if not articles:
+              print("No article pages changed; nothing to publish.")
+              raise SystemExit(0)
+
+          def meta(source, key, attr="property"):
+              pattern = rf'<meta\\s+{attr}=["\\']{re.escape(key)}["\\']\\s+content=["\\']([^"\\']*)'
+              m = re.search(pattern, source, re.I)
+              if not m:
+                  pattern = rf'<meta\\s+content=["\\']([^"\\']*)["\\']\\s+{attr}=["\\']{re.escape(key)}["\\']'
+                  m = re.search(pattern, source, re.I)
+              return html.unescape(m.group(1)).strip() if m else ""
+
+          def send(method, payload):
+              url = f"https://api.telegram.org/bot{token}/{method}"
+              data = urllib.parse.urlencode(payload).encode()
+              req = urllib.request.Request(url, data=data)
+              with urllib.request.urlopen(req, timeout=30) as response:
+                  result = json.loads(response.read().decode())
+              if not result.get("ok"):
+                  raise RuntimeError(result)
+              return result
+
+          for path in articles:
+              with open(path, encoding="utf-8") as f:
+                  source = f.read()
+              title = meta(source, "og:title") or meta(source, "title", "name")
+              description = meta(source, "og:description") or meta(source, "description", "name")
+              link = meta(source, "og:url")
+              photo = meta(source, "og:image")
+              if not link:
+                  slug = path.split("/")[-2]
+                  link = f"https://ipkorotkov.online/blog/{slug}/"
+              title = re.sub(r"\\s*\\|\\s*Коротков$", "", title)
+              caption = f"<b>{html.escape(title or 'Новая статья на сайте')}</b>\\n\\n{html.escape(description[:600])}\\n\\n<a href=\"{html.escape(link, quote=True)}\">Читать статью на сайте</a>"
+              caption = caption[:1000]
+              try:
+                  if photo:
+                      send("sendPhoto", {"chat_id": channel, "photo": photo, "caption": caption, "parse_mode": "HTML"})
+                  else:
+                      send("sendMessage", {"chat_id": channel, "text": caption, "parse_mode": "HTML", "disable_web_page_preview": "false"})
+              except Exception as photo_error:
+                  print(f"Photo post failed ({photo_error}); trying text-only post.")
+                  send("sendMessage", {"chat_id": channel, "text": caption, "parse_mode": "HTML", "disable_web_page_preview": "false"})
+              print(f"Published: {link}")
+          PY
