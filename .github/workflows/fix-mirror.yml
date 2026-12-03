@@ -1,0 +1,34 @@
+name: Fix static mirror (one-shot)
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: main-repo
+
+      - name: Apply fixes
+        run: python3 main-repo/scripts/fix_mirror.py
+
+      - name: Commit and push
+        run: |
+          git config user.name "mirror-fix-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "mirror-fix: restore portfolio menu, theme fonts, core JS, clean dead endpoints"
+            git push origin gh-pages
+          fi
