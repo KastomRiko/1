@@ -1,0 +1,356 @@
+.prozen-dzen-card {
+    max-width: 330px;
+    width: 100%;
+    font-family: Arial, sans-serif;
+    margin-bottom: 8px;
+    border-radius: var(--prozen-dzen-card-radius, 8px) !important;
+    background-color: var(--prozen-dzen-card-bg, inherit);
+    overflow: hidden;
+    position: relative;
+    box-sizing: border-box;
+}
+
+.prozen-dzen-card a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.prozen-dzen-card-image {
+    position: relative;
+    width: 100%;
+    display: block;
+    overflow: hidden;
+    background: #e2e4e7;
+}
+
+.prozen-dzen-card-image>img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover;
+    display: block;
+    z-index: 1;
+}
+
+.prozen-dzen-card.style-1,
+.prozen-dzen-card.style-2 {
+    border: 1px solid #dcdcdc;
+    border-color: color-mix(in srgb, CanvasText 10%, Canvas 10%);
+}
+
+.prozen-dzen-card.style-1 .prozen-dzen-card-image,
+.prozen-dzen-card.style-4 .prozen-dzen-card-image {
+    aspect-ratio: 16 / 9;
+}
+
+.prozen-dzen-card.style-2 .prozen-dzen-card-image,
+.prozen-dzen-card.style-3 .prozen-dzen-card-image {
+    aspect-ratio: 4 / 3;
+}
+
+.prozen-dzen-card-overlay-inside,
+.prozen-dzen-card-overlay-below {
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    box-sizing: border-box;
+}
+
+.prozen-dzen-card-overlay-below {
+    padding: 8px;
+    text-align: left;
+    display: flex;
+    align-items: center;
+}
+
+.prozen-dzen-card-overlay-inside {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 10px;
+    background: var(--prozen-dzen-card-bg, rgba(0, 0, 0, 0.5));
+    color: #fff;
+    z-index: 2;
+}
+
+@supports (background-color: rgb(from white r g b / 0.5)) {
+    .prozen-dzen-card-overlay-inside {
+        background-color: rgb(from var(--prozen-dzen-card-bg, rgb(0 0 0)) r g b / 0.5);
+    }
+}
+
+.prozen-dzen-card-title {
+    flex-grow: 1;
+    color: var(--prozen-dzen-card-text-color, inherit);
+    font-size: var(--prozen-dzen-card-title-size, 14px);
+    text-align: left;
+    line-height: 1.3em;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    margin: 0;
+}
+
+.prozen-dzen-card-logo {
+    position: relative !important;
+    width: auto !important;
+    height: auto !important;
+    max-height: 32px !important;
+    max-width: 32px !important;
+    display: inline-block !important;
+    flex-shrink: 0 !important;
+    margin-right: 8px !important;
+    object-fit: contain !important;
+}
+
+.prozen-dzen-block-wrapper {
+    container-type: inline-size;
+    width: 100%;
+    margin: 25px 0;
+    clear: both;
+}
+
+.prozen-dzen-block-grid {
+    display: grid;
+    grid-template-columns: repeat(var(--prozen-dzen-cols, 3), 1fr);
+    gap: var(--prozen-dzen-gap, 20px);
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.prozen-dzen-block-grid .prozen-dzen-card {
+    margin-bottom: 0 !important;
+    max-width: none !important;
+}
+
+@media screen and (max-width: 1024px) {
+    .prozen-dzen-block-grid {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: var(--prozen-dzen-gap, 15px);
+    }
+}
+
+@container (max-width: 550px) {
+    .prozen-dzen-block-grid.is-behavior-wrap {
+        grid-template-columns: 1fr !important;
+        gap: var(--prozen-dzen-gap, 15px) !important;
+    }
+
+    .prozen-dzen-block-grid.is-behavior-wrap .prozen-dzen-card {
+        max-width: 100% !important;
+    }
+}
+
+@container (max-width: 550px) {
+    .prozen-dzen-block-grid.is-behavior-scroll {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        scroll-snap-type: x mandatory;
+        scroll-behavior: smooth;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+        padding: 10px 0;
+        gap: var(--prozen-dzen-gap, 15px) !important;
+        /* Создаем эффект "вылета" за края */
+        width: calc(100% + 20px);
+        margin-left: -10px;
+        padding-left: 10px;
+    }
+
+    .prozen-dzen-block-grid.is-behavior-scroll::-webkit-scrollbar {
+        display: none;
+    }
+
+    .prozen-dzen-block-grid.is-behavior-scroll .prozen-dzen-card {
+        flex: 0 0 280px !important;
+        /* Запрещаем сжатие карточек в карусели */
+        max-width: 85% !important;
+        scroll-snap-align: start;
+        margin-bottom: 0 !important;
+    }
+}
+
+.wp-block-embed-prozen-dzen-article,
+.wp-block-embed.is-provider-prozen-dzen-article {
+    margin: 20px 0 !important;
+    padding: 0 !important;
+}
+
+.prozen-dzen-oembed-card {
+    font-size: var(--prozen-dzen-oembed-font-size, 14px) !important;
+    background-color: var(--prozen-dzen-oembed-bg, transparent);
+    border: 1px solid color-mix(in srgb, var(--prozen-dzen-oembed-text, currentColor), transparent 85%);
+    border-radius: var(--prozen-dzen-oembed-radius, 8px);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    color: var(--prozen-dzen-oembed-text, inherit);
+    display: flex;
+    text-decoration: none;
+    overflow: hidden;
+}
+
+.prozen-dzen-oembed-card:hover {
+    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
+    transform: translateY(-1px);
+}
+
+.prozen-dzen-oembed-author {
+    font-size: 0.8em !important;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    letter-spacing: 0.5px;
+    opacity: 0.7;
+}
+
+.prozen-dzen-oembed-title {
+    margin: 0 0 10px 0 !important;
+    font-size: 1.3em !important;
+    line-height: 1.3 !important;
+    font-weight: 700 !important;
+}
+
+.prozen-dzen-oembed-snippet {
+    font-size: 1em !important;
+    line-height: 1.5 !important;
+    opacity: 0.9;
+}
+
+.prozen-dzen-video-container {
+    margin: 25px auto;
+    max-width: 100%;
+    display: block;
+}
+
+.prozen-dzen-video-inner {
+    position: relative;
+    width: 100%;
+    background: #000;
+}
+
+.prozen-dzen-video-responsive {
+    aspect-ratio: 16 / 9;
+}
+
+.prozen-dzen-video-inner iframe {
+    width: 100% !important;
+    height: 100% !important;
+    border: 0;
+    display: block;
+}
+
+@supports not (aspect-ratio: 16 / 9) {
+    .prozen-dzen-video-responsive {
+        padding-top: 56.25%;
+        height: 0;
+    }
+
+    .prozen-dzen-video-responsive iframe {
+        position: absolute;
+        top: 0;
+        left: 0;
+    }
+}
+
+.prozen-dzen-video-compact-link {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    box-sizing: border-box;
+    background: rgba(255, 109, 54, 0.05);
+    border: 1px solid #ff6d36;
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin: 25px 0;
+    text-decoration: none !important;
+    transition: transform 0.2s ease, background 0.2s ease;
+    color: inherit !important;
+}
+
+.prozen-dzen-video-compact-link:hover {
+    background: rgba(255, 109, 54, 0.1);
+    transform: translateY(-2px);
+}
+
+.prozen-dzen-video-compact-icon {
+    width: 32px;
+    height: 32px;
+    color: #ff6d36;
+    margin-right: 18px;
+    flex-shrink: 0;
+    display: flex;
+}
+
+.prozen-dzen-video-compact-text {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.prozen-dzen-video-editor-preview-wrapper {
+    border: 2px solid #ff6d36;
+    background: rgba(255, 109, 54, 0.03);
+    border-radius: 12px;
+    padding: 10px;
+    position: relative;
+}
+
+.prozen-dzen-video-editor-placeholder {
+    text-align: center;
+    padding: 30px 10px;
+    color: #ff6d36;
+}
+
+.prozen-dzen-video-editor-icon {
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 10px;
+}
+
+.prozen-dzen-video-status-bar {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(255, 109, 54, 0.2);
+    font-size: 11px;
+    text-align: center;
+    color: #666;
+}
+
+.prozen-dzen-video-status-bar .is-ready {
+    color: #46b450;
+    font-weight: bold;
+}
+
+.prozen-dzen-video-status-bar .is-empty {
+    color: #ff6d36;
+}
+
+.prozen-dzen-video-editor-preview-wrapper .prozen-dzen-video-container,
+.prozen-dzen-video-editor-preview-wrapper .prozen-dzen-video-compact-link {
+    margin: 0;
+}
+
+.prozen-dzen-video-editor-preview-wrapper.vk-style {
+    border-color: #0077FF;
+    background: rgba(0, 119, 255, 0.03);
+}
+.prozen-dzen-video-editor-placeholder.vk-style {
+    color: #0077FF;
+}
+
+.prozen-dzen-video-editor-preview-wrapper.rt-style {
+    border-color: #ED143B;
+    background: rgba(237, 20, 59, 0.03);
+}
+.prozen-dzen-video-editor-placeholder.rt-style {
+    color: #ED143B;
+}
