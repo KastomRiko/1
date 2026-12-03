@@ -15,8 +15,9 @@ Fixes:
      navigation view) needed for the menu/submenus.
 5. Creates sitemap_index.xml (referenced by robots.txt but 404) and rebuilds
    sitemap.xml from the current sub-sitemaps (drops stale SPA-era URLs).
-6. Replaces the Jetpack contact form (POST -> 405 on static hosting) with a
-   direct-contacts note, and removes dead jetpack-forms/stats script/link tags.
+6. Regenerates missing WordPress image sizes (the -WxH thumbnails referenced
+   by srcset attributes) from the largest available file of the same image.
+   This fills the 404s that make portfolio/blog cards render without images.
 7. Audits remaining local asset references and prints any still-missing files.
 8. Cleans up the temporary main-repo checkout so it is never committed into
    gh-pages (a gitlink without .gitmodules breaks the Pages build).
@@ -25,6 +26,7 @@ import glob
 import os
 import re
 import subprocess
+import sys
 import urllib.parse
 import urllib.request
 
@@ -216,6 +218,113 @@ for url, rel in DOWNLOADS:
         print("FETCHED %s (%d bytes)" % (rel, len(data)))
     except Exception as e:  # noqa: BLE001
         print("FETCH FAIL %s -> %s" % (url, e))
+
+# --- regenerate missing WP image sizes (srcset variants) -----------------
+try:
+    from PIL import Image
+except ImportError:
+    subprocess.run([sys.executable, "-m", "pip", "install", "--quiet", "pillow"], check=True)
+    from PIL import Image
+
+UP_RE = re.compile(
+    r"https://ipkorotkov\.online/wp-content/uploads/[^\s\"'<>)<]+\.(?:jpe?g|png|webp|gif)",
+    re.I,
+)
+SIZE_RE = re.compile(r"^(.+)-(\d+)x(\d+)\.(\w{3,4})$")
+up_urls = set()
+for f in html_files:
+    if not os.path.isfile(f):
+        continue
+    with open(f, encoding="utf-8", errors="replace") as fh:
+        up_urls.update(UP_RE.findall(fh.read()))
+
+def _img_area(pth):
+    try:
+        with Image.open(pth) as im:
+            return im.width * im.height
+    except Exception:
+        return 0
+
+gen_images = skipped_images = 0
+for u in sorted(up_urls):
+    path = urllib.parse.unquote(u.split("ipkorotkov.online/")[1])
+    if os.path.isfile(path):
+        continue
+    m = SIZE_RE.match(path)
+    if not m:
+        print("IMG NO SOURCE %s" % path)
+        skipped_images += 1
+        continue
+    stem, w, h, ext = m.group(1), int(m.group(2)), int(m.group(3)), m.group(4)
+    cands = []
+    if os.path.isfile(stem + "." + ext):
+        cands.append(stem + "." + ext)
+    dirname = os.path.dirname(path)
+    if os.path.isdir(dirname):
+        prefix = os.path.basename(stem) + "-"
+        for f2 in os.listdir(dirname):
+            if f2.startswith(prefix) and f2.endswith("." + ext) and f2 != os.path.basename(path):
+                m2 = SIZE_RE.match(f2)
+                if m2 and (int(m2.group(2)), int(m2.group(3))) != (w, h):
+                    cands.append(os.path.join(dirname, f2))
+    if not cands:
+        print("IMG NO SOURCE %s" % path)
+        skipped_images += 1
+        continue
+    try:
+        best = max(cands, key=_img_area)
+        img = Image.open(best)
+        if ext.lower() in ("jpg", "jpeg"):
+            img = img.convert("RGB")
+        img = img.resize((w, h), Image.LANCZOS)
+        os.makedirs(dirname, exist_ok=True)
+        if ext.lower() in ("jpg", "jpeg"):
+            img.save(path, "JPEG", quality=82, optimize=True)
+        elif ext.lower() == "png":
+            img.save(path, "PNG", optimize=True)
+        else:
+            img.save(path)
+        gen_images += 1
+    except Exception as e:  # noqa: BLE001
+        print("IMG GEN FAIL %s: %s" % (path, e))
+print("Image sizes generated: %d (unresolved: %d)" % (gen_images, skipped_images))
+
+# --- targeted rebuilds for originals whose source file is lost -----------
+# (source path, destination path, width, height) — rebuild og:image files
+# from the closest available version of the same image.
+FALLBACK_REBUILDS = [
+    ("wp-content/uploads/2026/11/browser_1217683-300x300.png",
+     "wp-content/uploads/2026/11/browser_1217683.png", 512, 512),
+    ("wp-content/uploads/2026/11/Разработка-сайтов-на-WordPress.jpg",
+     "wp-content/uploads/2026/11/Иллюстрация-разработки-сайтов-и-WordPress.jpg", 1200, 675),
+]
+for src_p, dst_p, fw, fh_ in FALLBACK_REBUILDS:
+    if os.path.isfile(dst_p) or not os.path.isfile(src_p):
+        continue
+    try:
+        img = Image.open(src_p)
+        if dst_p.lower().endswith((".jpg", ".jpeg")):
+            img = img.convert("RGB")
+        # cover-crop to the target aspect ratio, then resize
+        sw, sh = img.size
+        target_ratio = fw / fh_
+        if sw / sh > target_ratio:
+            nw = int(sh * target_ratio)
+            left = (sw - nw) // 2
+            img = img.crop((left, 0, left + nw, sh))
+        else:
+            nh = int(sw / target_ratio)
+            top = (sh - nh) // 2
+            img = img.crop((0, top, sw, top + nh))
+        img = img.resize((fw, fh_), Image.LANCZOS)
+        os.makedirs(os.path.dirname(dst_p), exist_ok=True)
+        if dst_p.lower().endswith((".jpg", ".jpeg")):
+            img.save(dst_p, "JPEG", quality=82, optimize=True)
+        else:
+            img.save(dst_p)
+        print("FALLBACK REBUILD %s" % dst_p)
+    except Exception as e:  # noqa: BLE001
+        print("FALLBACK FAIL %s: %s" % (dst_p, e))
 
 # --- cleanup: keep main-repo checkout out of the pushed tree -------------
 subprocess.run(["rm", "-rf", "main-repo"], check=False)
