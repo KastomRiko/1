@@ -1,11 +1,6 @@
 name: Publish new articles to Telegram
 
 on:
-  push:
-    branches:
-      - main
-    paths:
-      - "site-files/blog/**/index.html"
   workflow_dispatch:
 
 permissions:
