@@ -221,12 +221,19 @@ for url, rel in DOWNLOADS:
         print("FETCH FAIL %s -> %s" % (url, e))
 
 # --- regenerate missing WP image sizes (srcset variants) -----------------
-subprocess.run([sys.executable, "-m", "pip", "install", "--quiet", "pillow"],
-               check=False, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 try:
     from PIL import Image
 except ImportError:
     Image = None
+    for args in (["pillow"], ["--break-system-packages", "pillow"]):
+        p = subprocess.run([sys.executable, "-m", "pip", "install", "--quiet"] + args,
+                           check=False, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        if p.returncode == 0:
+            try:
+                from PIL import Image
+                break
+            except ImportError:
+                continue
 
 UP_RE = re.compile(
     r"https://ipkorotkov\.online/wp-content/uploads/[^\s\"'<>)<]+\.(?:jpe?g|png|webp|gif)",
