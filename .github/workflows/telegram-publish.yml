@@ -7,6 +7,11 @@ permissions:
   contents: read
 
 jobs:
+  disabled_guard:
+    if: false
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Workflow temporarily disabled by site maintenance request."
   publish:
     runs-on: ubuntu-latest
     steps:
