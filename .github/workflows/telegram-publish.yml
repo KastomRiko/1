@@ -90,19 +90,56 @@ jobs:
                   link = f"https://ipkorotkov.online/blog/{slug}/"
               photo = meta.get("og:image", "")
 
-              # Build a readable long Telegram text from the actual article body.
-              match = re.search(
-                  r'<div class="entry-content[^"]*"[^>]*>(.*?)</div>\s*'
-                  r'<div class="wp-block-group alignwide is-layout-flow',
-                  source, re.S
-              )
-              body_html = match.group(1) if match else source
-              body_html = re.sub(r'<(script|style)[^>]*>.*?</\1>', ' ', body_html, flags=re.S|re.I)
-              body_html = re.sub(r'</(?:p|h[1-6]|li|div)>', '\n\n', body_html, flags=re.I)
-              body_text = html.unescape(re.sub(r'<[^>]+>', ' ', body_html))
-              body_text = re.sub(r'[ \t]+', ' ', body_text)
-              body_text = re.sub(r' *\n *', '\n', body_text)
-              body_text = re.sub(r'\n{3,}', '\n\n', body_text).strip()
+              # Extract only the article body; never fall back to the full HTML document.
+              class ArticleTextParser(HTMLParser):
+                  def __init__(self):
+                      super().__init__()
+                      self.depth = 0
+                      self.capturing = False
+                      self.skip_depth = 0
+                      self.parts = []
+                  def handle_starttag(self, tag, attrs):
+                      attrs = dict(attrs)
+                      if not self.capturing and tag == "div" and "entry-content" in attrs.get("class", "").split():
+                          self.capturing = True
+                          self.depth = 1
+                          return
+                      if not self.capturing:
+                          return
+                      if tag in ("script", "style"):
+                          self.skip_depth += 1
+                      if self.skip_depth:
+                          return
+                      if tag == "div":
+                          self.depth += 1
+                      if tag in ("p", "h1", "h2", "h3", "h4", "li"):
+                          self.parts.append("\\n\\n")
+                  def handle_endtag(self, tag):
+                      if not self.capturing:
+                          return
+                      if tag in ("script", "style") and self.skip_depth:
+                          self.skip_depth -= 1
+                          return
+                      if self.skip_depth:
+                          return
+                      if tag in ("p", "h1", "h2", "h3", "h4", "li"):
+                          self.parts.append("\\n\\n")
+                      if tag == "div":
+                          self.depth -= 1
+                          if self.depth <= 0:
+                              self.capturing = False
+                  def handle_data(self, data):
+                      if self.capturing and not self.skip_depth:
+                          self.parts.append(data)
+
+              article_parser = ArticleTextParser()
+              article_parser.feed(source)
+              body_text = html.unescape("".join(article_parser.parts))
+              body_text = re.sub(r'[ \\t]+', ' ', body_text)
+              body_text = re.sub(r' *\\n *', '\\n', body_text)
+              body_text = re.sub(r'\\n{3,}', '\\n\\n', body_text).strip()
+              if not body_text:
+                  raise RuntimeError(f"Could not extract article body from {path}")
               body_text = body_text[:3400].rsplit(' ', 1)[0].rstrip()
               message = (
                   f"{title}\n\n"
@@ -115,11 +152,14 @@ jobs:
               caption = f"{title}\n\nПодробный разбор — в следующем сообщении.\n{link}"
               try:
                   if photo:
-                      send("sendPhoto", {
+                      photo_result = send("sendPhoto", {
                           "chat_id": channel, "photo": photo,
                           "caption": caption
                       })
-                      print(f"Photo sent: {photo}")
+                      sent = photo_result["result"]
+                      sizes = sent.get("photo", [])
+                      largest = sizes[-1] if sizes else {}
+                      print(f"Photo sent: message_id={sent.get('message_id')}, file_id={largest.get('file_id')}, dimensions={largest.get('width')}x{largest.get('height')}")
                   else:
                       print("No image URL in article metadata.")
               except Exception as error:
