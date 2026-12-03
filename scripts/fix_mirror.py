@@ -78,7 +78,10 @@ SUB_SITEMAPS = [
     "post_tag-sitemap.xml",
 ]
 
-html_files = sorted(set(glob.glob("**/*.html", recursive=True)))
+html_files = sorted(
+    f for f in set(glob.glob("**/*.html", recursive=True))
+    if not f.startswith("main-repo/") and os.path.isfile(f)
+)
 
 nav_stats = {}
 link_removed = 0
@@ -189,6 +192,8 @@ print("main-repo cleanup done")
 # --- final asset audit ----------------------------------------------------
 missing = set()
 for f in html_files:
+    if not os.path.isfile(f):
+        continue
     with open(f, encoding="utf-8", errors="replace") as fh:
         s = fh.read()
     refs = re.findall(r'(?:src|href)=["\']([^"\']+)["\']', s)
