@@ -23,6 +23,9 @@ Fixes:
    gh-pages (a gitlink without .gitmodules breaks the Pages build).
 9. Removes the Jetpack stats inline code that some scraped pages carried
    WITHOUT a <script> wrapper (rendered as visible text at the page bottom).
+10. For blog posts whose <main> has no link to /uslugi/, appends a small CTA
+    block linking the matching service page (matched by post slug) and the
+    Telegram contact (idempotent).
 """
 import glob
 import os
@@ -161,6 +164,64 @@ print("Dead <link> tags removed: %d" % link_removed)
 print("Plugin script/style tags removed: %d" % script_removed)
 print("Jetpack forms replaced with contacts note: %d" % form_replaced)
 print("Jetpack form tags removed: %d" % jp_tag_removed)
+
+# --- posts without services links: add a CTA block -----------------------
+# Anchors each blog post to the matching services page, so readers can go
+# straight from an article to ordering the related work. Skips posts that
+# already reference /uslugi/ inside <main> (idempotent).
+USLUG_SERVICES = [
+    (r"vps|vpn", "servery-vps-vpn", "серверы, VPS и VPN"),
+    (r"sozdanie-sajta|wordpress", "sozdanie-sajtov", "создание сайтов и WordPress"),
+    (r"(?:^|/)1s|sverka|bankovskih", "1s-avtomatizaciya-ucheta", "услуги по 1С"),
+    (r"prilozhenie|google-play", "publikaciya-prilozhenij", "публикация приложений"),
+    (r"pars|monitoring|dannyh|prajs|excel|pochtu|fajlov|marketplejs|zayavok|otchet|skladsk",
+     "parsing-obrabotka-dannyh", "парсинг и обработка данных"),
+]
+USLUG_DEFAULT = ("programmirovanie-avtomatizaciya", "программирование и автоматизация")
+RE_MAIN_BLOCK = re.compile(r"<main\b.*?</main>", re.S)
+
+def uslug_match(slug):
+    for pat, uslug_slug, title in USLUG_SERVICES:
+        if re.search(pat, slug):
+            return uslug_slug, title
+    return USLUG_DEFAULT
+
+cta_added = cta_skipped = 0
+if os.path.exists("post-sitemap.xml"):
+    post_urls = [
+        u.strip() for u in re.findall(r"<loc>([^<]+)</loc>", open("post-sitemap.xml", encoding="utf-8").read())
+        if "/wp-content/" not in u and "/blog" not in u
+    ]
+    for u in post_urls:
+        path = urllib.parse.unquote(u[len(BASE):].lstrip("/"))
+        if not os.path.isfile(path):
+            path = path.rstrip("/") + "/index.html"
+            if not os.path.isfile(path):
+                continue
+        slug = path.rsplit("/", 1)[-1].replace("index.html", "").strip("/")
+        with open(path, encoding="utf-8", errors="replace") as fh:
+            s = fh.read()
+        m = RE_MAIN_BLOCK.search(s)
+        if not m or "uslugi" in m.group(0):
+            cta_skipped += 1
+            continue
+        uslug_slug, title = uslug_match(slug)
+        cta = (
+            '<section style="margin-top:2rem;padding:1rem 1.25rem;border:1px solid #cfd8dc;border-radius:12px;">'
+            '<p style="margin:0;"><strong>Нужна помощь по теме статьи?</strong> '
+            'Посмотрите услугу <a href="https://ipkorotkov.online/uslugi/%s/">%s</a> — '
+            'или <a href="https://t.me/+79641519362">напишите в Telegram</a>.</p>'
+            "</section>\n"
+        ) % (uslug_slug, title)
+        i = s.rfind("</main>")
+        if i == -1:
+            cta_skipped += 1
+            continue
+        s = s[:i] + cta + s[i:]
+        with open(path, "w", encoding="utf-8") as fh:
+            fh.write(s)
+        cta_added += 1
+print("Posts CTA services blocks added: %d (skipped: %d)" % (cta_added, cta_skipped))
 
 # --- sitemap_index.xml + rebuilt sitemap.xml -----------------------------
 pairs = []
