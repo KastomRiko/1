@@ -44,8 +44,8 @@ button.wp-block-navigation-item__content{background-color:transparent;border:non
 :where(.wp-block-navigation.has-background .wp-block-navigation-item a:not(.wp-element-button)),:where(.wp-block-navigation.has-background .wp-block-navigation-submenu a:not(.wp-element-button)){padding:.5em 1em}
 :where(.wp-block-navigation .wp-block-navigation__submenu-container .wp-block-navigation-item a:not(.wp-element-button)),:where(.wp-block-navigation .wp-block-navigation__submenu-container .wp-block-navigation-submenu a:not(.wp-element-button)),:where(.wp-block-navigation .wp-block-navigation__submenu-container .wp-block-navigation-submenu button.wp-block-navigation-item__content){padding:.5em 1em}
 .wp-block-navigation.items-justified-right .wp-block-navigation__container .has-child .wp-block-navigation__submenu-container{left:auto;right:0}
-.wp-block-navigation.items-justified-right .wp-block-navigation__container .has-child .wp-block-navigation__submenu-container{left:-1px;right:-1px}
-@media (min-width:782px){.wp-block-navigation.items-justified-right .wp-block-navigation__container .has-child .wp-block-navigation__submenu-container{left:auto;right:100%}}
+.wp-block-navigation.items-justified-right .wp-block-navigation__container .has-child .wp-block-navigation__submenu-container .wp-block-navigation__submenu-container{left:-1px;right:-1px}
+@media (min-width:782px){.wp-block-navigation.items-justified-right .wp-block-navigation__container .has-child .wp-block-navigation__submenu-container .wp-block-navigation__submenu-container{left:auto;right:100%}}
 .wp-block-navigation:not(.has-background) .wp-block-navigation__submenu-container{background-color:#fff;border:1px solid rgba(0,0,0,.15)}
 .wp-block-navigation.has-background .wp-block-navigation__submenu-container{background-color:inherit}
 .wp-block-navigation:not(.has-text-color) .wp-block-navigation__submenu-container{color:#000}
@@ -209,7 +209,8 @@ h6{font-size: var(--wp--preset--font-size--small);font-weight: 700;letter-spacin
 .has-base-background-color{background-color: var(--wp--preset--color--base) !important;}
 .has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}
 .has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;
+500;600;700&display=swap');
 
 
 
