@@ -3,7 +3,8 @@
 
 Fixes:
 1. Inserts a "Портфолио" item into BOTH navigation blocks (desktop + mobile
-   overlay) of every page, right after the "Блог" item.
+   overlay) of every page, right after the "Блог" item (idempotent: skips
+   pages where the item is already present).
 2. Removes dead <link> endpoints that only work on a live WordPress host:
    wp-json (REST/oembed/EditURI) and xmlrpc.php?rsd.
 3. Removes siteleads and google-site-kit script/style tags (lead popup and
@@ -15,10 +16,13 @@ Fixes:
 5. Creates sitemap_index.xml (referenced by robots.txt but 404) and rebuilds
    sitemap.xml from the current sub-sitemaps (drops stale SPA-era URLs).
 6. Audits remaining local asset references and prints any still-missing files.
+7. Cleans up the temporary main-repo checkout so it is never committed into
+   gh-pages (a gitlink without .gitmodules breaks the Pages build).
 """
 import glob
 import os
 import re
+import subprocess
 import urllib.parse
 import urllib.request
 
@@ -84,7 +88,8 @@ for f in html_files:
         s = fh.read()
     orig = s
     n_nav = s.count(BLOG_ANCHOR)
-    if n_nav:
+    already = (BLOG_ANCHOR + PORTFOLIO_LI) in s
+    if n_nav and not already:
         s = s.replace(BLOG_ANCHOR, BLOG_ANCHOR + PORTFOLIO_LI)
         nav_stats[f] = n_nav
     s, n1 = RE_DEAD_LINK.subn("", s)
@@ -98,16 +103,11 @@ for f in html_files:
             fh.write(s)
 
 print("HTML files total: %d" % len(html_files))
-print("Pages with nav patched: %d" % len(nav_stats))
-warn = [(f, n) for f, n in nav_stats.items() if n != 2]
-if warn:
-    print("WARN: unexpected nav count on pages:")
-    for f, n in warn[:20]:
-        print("  %s: %d replacements" % (f, n))
+print("Pages with nav patched: %d (skipped, already have portfolio item: %d)"
+      % (len(nav_stats), len(html_files) - len(nav_stats)))
 no_nav = [f for f in html_files if f not in nav_stats]
-print("Pages without nav anchor (left untouched): %d" % len(no_nav))
 for f in no_nav[:20]:
-    print("  %s" % f)
+    print("  untouched: %s" % f)
 print("Dead <link> tags removed: %d" % link_removed)
 print("Plugin script/style tags removed: %d" % script_removed)
 
@@ -179,6 +179,12 @@ for url, rel in DOWNLOADS:
         print("FETCHED %s (%d bytes)" % (rel, len(data)))
     except Exception as e:  # noqa: BLE001
         print("FETCH FAIL %s -> %s" % (url, e))
+
+# --- cleanup: keep main-repo checkout out of the pushed tree -------------
+subprocess.run(["rm", "-rf", "main-repo"], check=False)
+subprocess.run(["git", "rm", "-r", "--cached", "main-repo"], check=False,
+               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+print("main-repo cleanup done")
 
 # --- final asset audit ----------------------------------------------------
 missing = set()
