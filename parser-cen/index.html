@@ -1,0 +1,217 @@
+нному списку страниц и каталогов по расписанию, фиксирует цены и складывает всё в таблицу с датами изменений.</p>
+
+<p class="wp-block-paragraph">Отдельная часть задачи — заявки. Формы на сайтах конкурентов формально закрыты: заявка уходит владельцу сайта, и перехватить её нельзя — и не нужно. Но значительная часть заявок публикуется открыто: тендеры и госзакупки, доски объявлений, профильные биржи, разделы «ищем подрядчика», коммерческие предложения, которые компании сами выкладывают в открытый доступ. Эти источники парсятся легально: мы не трогаем личные данные, авторизацию и закрытые страницы.</p>
+
+<h2 class="wp-block-heading">Что делает парсер цен</h2>
+
+<ul class="wp-block-list"><li>следит за ценами на конкретных страницах и в каталогах конкурентов;</li><li>фиксирует изменения по расписанию: раз в день, раз в час или по событию;</li><li>сохраняет историю в таблицу — видно, когда и на сколько менялась цена;</li><li>собирает открытые заявки с тендерных площадок, досок объявлений и профильных разделов;</li><li>приводит всё к одному виду: Excel или Google Sheets, колонки «товар — цена — дата — источник»;</li><li>присылает уведомление в Telegram или на почту, когда цена у конкурента меняется.</li></ul>
+
+<h2 class="wp-block-heading">Что нужно для заказа</h2>
+
+<ul class="wp-block-list"><li>список сайтов или страниц конкурентов, по которым собираем цены;</li><li>перечень площадок с открытыми заявками, если они нужны;</li><li>желаемая частота обхода: ежедневно, несколько раз в день или по расписанию;</li><li>удобный формат выгрузки: Excel, Google Sheets или база данных.</li></ul>
+
+<p class="wp-block-paragraph">Технически парсер — это Python: статические страницы обходятся напрямую, страницы с подгрузкой — через headless-браузер. Для объёмного обхода подключаются резидентные прокси: запросы распределяются по адресам, соблюдаются лимиты и паузы, так что поведение остаётся похоже на обычного посетителя, а не на массовый скрипт. Там, где источник закрывается капчей или требует авторизацию, парсер останавливается и помечает этот источник — за рамки открытых данных мы не выходим. Данные пишутся в хранилище, отчёт собирается автоматически и падает вам в таблицу или канал.</p>
+
+<h2 class="wp-block-heading">Можно ли «купить заявки с сайта конкурента»</h2>
+
+<p class="wp-block-paragraph">Прямо: перехватить заявки с чужой формы невозможно — и этого никто из порядочных разработчиков делать не будет. Заявка уходит на почту владельцу сайта, и доступ к чужой почте — это уже не парсинг, а нарушение закона. Но под формулировкой «купить заявки с сайта конкурента» в реальности клиенты почти всегда имеют в виду другое: собрать открытые заявки раньше конкурента. Это тендеры, госзакупки, доски объявлений и биржи: заявка там ещё не взята конкурентом и лежит в открытом доступе. Парсер собирает их по фильтрам — регион, ниша, бюджет — и отдаёт таблицей с контактами компаний, которые сами опубликовали запрос. Это легально, и для большинства задач этого достаточно.</p>
+
+<h2 class="wp-block-heading">Что вы получаете в итоге</h2>
+
+<ul class="wp-block-list"><li>таблицу цен конкурентов с историей изменений по датам;</li><li>поток открытых заявок с нужных площадок в одной таблице;</li><li>часы, которые раньше уходили на ручной просмотр сайтов, — на другие дела.</li></ul>
+
+<p class="wp-block-paragraph">Обсудить парсер цен или сбор открытых заявок можно на странице <a href="https://ipkorotkov.online/uslugi/">услуг</a> или через раздел <a href="https://ipkorotkov.online/contact/">контактов</a>.</p>
+
+
+<!--[googlesitekit-end-of-content]-->
+
+</div>
+		
+		<div class="wp-block-group has-global-padding is-layout-constrained wp-block-group-is-layout-constrained" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)">
+			
+		</div>
+		
+		
+		
+<div class="wp-block-group alignwide is-layout-flow wp-block-group-is-layout-flow" style="margin-top:var(--wp--preset--spacing--60);margin-bottom:var(--wp--preset--spacing--60);">
+	
+	<nav class="wp-block-group alignwide is-content-justification-space-between is-nowrap is-layout-flex wp-container-core-group-is-layout-878fe601 wp-block-group-is-layout-flex" aria-label="Навигация по записям" style="border-top-color:var(--wp--preset--color--accent-6);border-top-width:1px;padding-top:var(--wp--preset--spacing--40);padding-bottom:var(--wp--preset--spacing--40)">
+		<div class="post-navigation-link-previous wp-block-post-navigation-link"><span class="wp-block-post-navigation-link__arrow-previous is-arrow-arrow" aria-hidden="true">←</span><a href="https://ipkorotkov.online/avtomatizaciya-excel-na-python/" rel="prev">Автоматизация Excel на Python: обработка таблиц без ручной рутины</a></div>
+		<div class="post-navigation-link-next wp-block-post-navigation-link"><a href="https://ipkorotkov.online/kak-vylozhit-prilozhenie-v-google-play-2026/" rel="next">Как выложить приложение в Google Play в 2026 году: пошаговая инструкция (+ RuStore)</a><span class="wp-block-post-navigation-link__arrow-next is-arrow-arrow" aria-hidden="true">→</span></div>
+	</nav>
+	
+</div>
+
+
+		
+
+	</div>
+	
+	
+<div class="wp-block-group alignwide has-global-padding is-layout-constrained wp-block-group-is-layout-constrained" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)">
+	
+	<h2 class="wp-block-heading alignwide has-small-font-size" style="font-style:normal;font-weight:700;letter-spacing:1.4px;text-transform:uppercase">Больше записей</h2>
+	
+
+	
+	<div class="wp-block-query alignwide is-layout-flow wp-block-query-is-layout-flow">
+		<ul class="alignfull wp-block-post-template is-layout-flow wp-container-core-post-template-is-layout-b4d04ffe wp-block-post-template-is-layout-flow"><li class="wp-block-post post-4815 post type-post status-publish format-standard has-post-thumbnail hentry category-dizain-i-kontent">
+			
+			<div class="wp-block-group alignfull is-content-justification-space-between is-nowrap is-layout-flex wp-container-core-group-is-layout-cba70755 wp-block-group-is-layout-flex" style="border-bottom-color:var(--wp--preset--color--accent-6);border-bottom-width:1px;padding-top:var(--wp--preset--spacing--30);padding-bottom:var(--wp--preset--spacing--30)">
+				<h3 class="wp-block-post-title has-large-font-size"><a href="https://ipkorotkov.online/kartochki-tovarov-dlya-marketpleysov/" target="_self" >Карточки товаров для маркетплейсов: оформление, инфографика и подготовка изображений</a></h3>
+				<div class="has-text-align-right wp-block-post-date"><a href="https://ipkorotkov.online/kartochki-tovarov-dlya-marketpleysov/"><time datetime="2026-11-29T11:19:50+00:00">29 ноября, 2026</time></a></div>
+			</div>
+			
+		</li><li class="wp-block-post post-4578 post type-post status-publish format-standard has-post-thumbnail hentry category-drony-i-bpla category-12">
+			
+			<div class="wp-block-group alignfull is-content-justification-space-between is-nowrap is-layout-flex wp-container-core-group-is-layout-cba70755 wp-block-group-is-layout-flex" style="border-bottom-color:var(--wp--preset--color--accent-6);border-bottom-width:1px;padding-top:var(--wp--preset--spacing--30);padding-bottom:var(--wp--preset--spacing--30)">
+				<h3 class="wp-block-post-title has-large-font-size"><a href="https://ipkorotkov.online/chto-oformit-pered-poletami-drona/" target="_self" >Что оформить перед полётами дрона: учёт, разрешения и полёты вне прямой видимости</a></h3>
+				<div class="has-text-align-right wp-block-post-date"><a href="https://ipkorotkov.online/chto-oformit-pered-poletami-drona/"><time datetime="2026-11-27T20:59:50+00:00">27 ноября, 2026</time></a></div>
+			</div>
+			
+		</li><li class="wp-block-post post-4577 post type-post status-publish format-standard has-post-thumbnail hentry category-drony-i-bpla category-12">
+			
+			<div class="wp-block-group alignfull is-content-justification-space-between is-nowrap is-layout-flex wp-container-core-group-is-layout-cba70755 wp-block-group-is-layout-flex" style="border-bottom-color:var(--wp--preset--color--accent-6);border-bottom-width:1px;padding-top:var(--wp--preset--spacing--30);padding-bottom:var(--wp--preset--spacing--30)">
+				<h3 class="wp-block-post-title has-large-font-size"><a href="https://ipkorotkov.online/zashchita-upravleniya-dronom-ot-perekhvata/" target="_self" >Как защитить управление дроном от перехвата: чек-лист из 10 пунктов</a></h3>
+				<div class="has-text-align-right wp-block-post-date"><a href="https://ipkorotkov.online/zashchita-upravleniya-dronom-ot-perekhvata/"><time datetime="2026-11-27T20:59:46+00:00">27 ноября, 2026</time></a></div>
+			</div>
+			
+		</li><li class="wp-block-post post-4576 post type-post status-publish format-standard has-post-thumbnail hentry category-drony-i-bpla category-12">
+			
+			<div class="wp-block-group alignfull is-content-justification-space-between is-nowrap is-layout-flex wp-container-core-group-is-layout-cba70755 wp-block-group-is-layout-flex" style="border-bottom-color:var(--wp--preset--color--accent-6);border-bottom-width:1px;padding-top:var(--wp--preset--spacing--30);padding-bottom:var(--wp--preset--spacing--30)">
+				<h3 class="wp-block-post-title has-large-font-size"><a href="https://ipkorotkov.online/svyaz-dlya-drona-lte-5g-rezervirovanie/" target="_self" >Связь для дрона: LTE, 5G и резервирование каналов</a></h3>
+				<div class="has-text-align-right wp-block-post-date"><a href="https://ipkorotkov.online/svyaz-dlya-drona-lte-5g-rezervirovanie/"><time datetime="2026-11-27T20:59:40+00:00">27 ноября, 2026</time></a></div>
+			</div>
+			
+		</li></ul>
+	</div>
+	
+</div>
+
+
+</main>
+
+
+<footer class="wp-block-template-part">
+<div class="wp-block-group alignfull site-footer has-global-padding is-layout-constrained wp-container-core-group-is-layout-b2743ebf wp-block-group-is-layout-constrained">
+
+<div class="wp-block-columns footer-columns is-layout-flex wp-container-core-columns-is-layout-794e3cfa wp-block-columns-is-layout-flex">
+
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow" style="flex-basis:60%">
+<h2 class="wp-block-site-title"><a href="https://ipkorotkov.online" target="_self" rel="home">Услуги программиста</a></h2>
+
+<p class="wp-block-paragraph">Удалённая разработка сайтов, автоматизация на Python, обработка данных и 3D-моделирование деталей.</p>
+
+</div>
+
+
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow" style="flex-basis:40%">
+
+<h3 class="wp-block-heading">Разделы сайта</h3>
+
+<nav class="is-vertical wp-block-navigation is-layout-flex wp-container-core-navigation-is-layout-831b2db5 wp-block-navigation-is-layout-flex" aria-label=" 2"><ul class="wp-block-navigation__container is-vertical wp-block-navigation"><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content"  href="https://ipkorotkov.online/uslugi/"><span class="wp-block-navigation-item__label">Услуги</span></a></li><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content"  href="https://ipkorotkov.online/about/"><span class="wp-block-navigation-item__label">Обо мне</span></a></li><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content"  href="https://ipkorotkov.online/blog/"><span class="wp-block-navigation-item__label">Блог</span></a></li><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content"  href="https://ipkorotkov.online/portfolio/"><span class="wp-block-navigation-item__label">Портфолио</span></a></li><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content"  href="https://ipkorotkov.online/partneram/"><span class="wp-block-navigation-item__label">Партнёрам</span></a></li><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content"  href="https://ipkorotkov.online/contacts/"><span class="wp-block-navigation-item__label">Контакты</span></a></li></ul></nav>
+</div>
+
+</div>
+
+
+<div class="wp-block-group footer-partners has-global-padding is-layout-constrained wp-block-group-is-layout-constrained">
+
+<h3 class="wp-block-heading">Полезные сервисы</h3>
+
+
+<p class="has-small-font-size wp-block-paragraph">Timeweb и Timeweb Cloud — хостинг и VPS для размещения сайтов и проектов. MyReviews — сервис для сбора и публикации отзывов клиентов.</p>
+
+
+<div class="wp-block-columns partner-links is-layout-flex wp-container-core-columns-is-layout-794e3cfa wp-block-columns-is-layout-flex">
+
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow">
+
+<p class="wp-block-paragraph"><a href="https://timeweb.cloud/?i=151783" target="_blank" rel="sponsored nofollow noopener">Timeweb Cloud</a></p>
+
+</div>
+
+
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow">
+
+<p class="wp-block-paragraph"><a href="https://timeweb.com/ru/?i=151783" target="_blank" rel="sponsored nofollow noopener">Timeweb</a></p>
+
+</div>
+
+
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow">
+
+<p class="wp-block-paragraph"><a href="https://myreviews.dev/?i=151783" target="_blank" rel="sponsored nofollow noopener">MyReviews</a></p>
+
+</div>
+
+</div>
+
+
+<p class="has-small-font-size affiliate-disclosure wp-block-paragraph">Некоторые ссылки являются партнёрскими. Если вы перейдёте по ним и воспользуетесь сервисом, сайт может получить вознаграждение. Для вас это не увеличивает стоимость услуг.</p>
+
+</div>
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity footer-separator"/>
+
+
+<p class="has-small-font-size footer-copy wp-block-paragraph">© 2026 Коротков Константин Сергеевич. Самозанятый (плательщик налога на профессиональный доход). <a href="https://ipkorotkov.online/privacy-policy/">Политика конфиденциальности</a>.</p>
+
+</div>
+</footer>
+</div>
+				<div class="siteleads-root --siteleads-root-alignment-left">
+					<div class="siteleads-root-inner">
+						<div class="siteleads-fc-widgets">
+													</div>
+					</div>
+				</div>
+				<div class="siteleads-root --siteleads-root-alignment-right">
+					<div class="siteleads-root-inner">
+						<div class="siteleads-fc-widgets">
+													</div>
+					</div>
+				</div>
+				<script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/twentytwentyfive/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+<script data-wp-router-options="{&quot;loadOnClientNavigation&quot;:true}" fetchpriority="low" id="@wordpress/block-library/navigation/view-js-module" src="https://ipkorotkov.online/wp-includes/js/dist/script-modules/block-library/navigation/view.min.js?ver=1bf28ded04f9f188bdcb" type="module"></script>
+<script id="wp-hooks-js" src="https://ipkorotkov.online/wp-includes/js/dist/hooks.min.js?ver=f0f188028580e8dc1255"></script>
+<script id="wp-i18n-js" src="https://ipkorotkov.online/wp-includes/js/dist/i18n.min.js?ver=1dfe7db3940c23ea9216"></script>
+<script id="wp-i18n-js-after">
+wp.i18n.setLocaleData( { 'text direction\u0004ltr': [ 'ltr' ] } );
+//# sourceURL=wp-i18n-js-after
+</script>
+<script id="swv-js" src="https://ipkorotkov.online/wp-content/plugins/contact-form-7/includes/swv/js/index.js?ver=6.2.6"></script>
+<script id="contact-form-7-js-translations">
+( function( domain, translations ) {
+	var localeData = translations.locale_data[ domain ] || translations.locale_data.messages;
+	localeData[""].domain = domain;
+	wp.i18n.setLocaleData( localeData, domain );
+} )( "contact-form-7", {"translation-revision-date":"2026-10-17 14:01:26+0000","generator":"GlotPress\/4.1.0","domain":"messages","locale_data":{"messages":{"":{"domain":"messages","plural-forms":"nplurals=3; plural=(n % 10 == 1 && n % 100 != 11) ? 0 : ((n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? 1 : 2);","lang":"ru"},"This contact form is placed in the wrong place.":["\u042d\u0442\u0430 \u043a\u043e\u043d\u0442\u0430\u043a\u0442\u043d\u0430\u044f \u0444\u043e\u0440\u043c\u0430 \u0440\u0430\u0437\u043c\u0435\u0449\u0435\u043d\u0430 \u0432 \u043d\u0435\u043f\u0440\u0430\u0432\u0438\u043b\u044c\u043d\u043e\u043c \u043c\u0435\u0441\u0442\u0435."],"Error:":["\u041e\u0448\u0438\u0431\u043a\u0430:"]}},"comment":{"reference":"includes\/js\/index.js"}} );
+//# sourceURL=contact-form-7-js-translations
+</script>
+<script id="contact-form-7-js-before">
+var wpcf7 = {
+    "api": {
+        "root": "https:\/\/ipkorotkov.online\/wp-json\/",
+        "namespace": "contact-form-7\/v1"
+    }
+};
+//# sourceURL=contact-form-7-js-before
+</script>
+<script id="contact-form-7-js" src="https://ipkorotkov.online/wp-content/plugins/contact-form-7/includes/js/index.js?ver=6.2.6"></script>
+<script id="wp-dom-ready-js" src="https://ipkorotkov.online/wp-includes/js/dist/dom-ready.min.js?ver=3fe927cab37bf38d6a23"></script>
+</script>
+</script>
+<script id="wp-emoji-settings" type="application/json">
+{"baseUrl":"https://s.w.org/images/core/emoji/17.0.2/72x72/","ext":".png","svgUrl":"https://s.w.org/images/core/emoji/17.0.2/svg/","svgExt":".svg","source":{"concatemoji":"https://ipkorotkov.online/wp-includes/js/wp-emoji-release.min.js?ver=7.1.5"}}
+</script>
+<script type="module">
+/*! This file is auto-generated */
+var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof HTMLScriptElement))throw new Error("Element missing: "+e);const r=JSON.parse(t.text),s=(window._wpemojiSettings=r,"wpEmojiSettingsSupports"),o=["flag","emoji"];function i(e){try{var t=supportTests:e,timestamp:(new Date).valueOf()};sessionStorage.setItem(s,JSON.stringify(t))}catch(e){}}function c(e,t,n){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);t=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(n,0,0);const r=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);return t.every((e,t)=>e===r[t])}function p(e,t){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);var n=e.getImageData(16,16,1,1);for(let e=0;e<n.data.length;e++)if(0!==n.data[e])return!1;return!0}function u(e,t,n,r){switch(t){case"flag":return n(e,"\ud83c\udff3\ufe0f\u200d\u26a7\ufe0f","\ud83c\udff3\ufe0f\u200b\u26a7\ufe0f")?!1:!n(e,"\ud83c\udde8\ud83c\uddf6","\ud83c\udde8\u200b\ud83c\uddf6")&&!n(e,"\ud83c\udff4\udb40\udc67\udb40\udc62\udb40\udc65\udb40\udc6e\udb40\udc67\udb40\udc7f","\ud83c\udff4\u200b\udb40\udc67\u200b\udb40\udc62\u200b\udb40\udc65\u200b\udb40\udc6e\u200b\udb40\udc67\u200b\udb40\udc7f");case"emoji":return!r(e,"\ud83e\u1fac8")}return!1}function f(e,t,n,r){let a;const s=(a="undefined"!=typeof WorkerGlobalScope&&self instanceof WorkerGlobalScope?new OffscreenCanvas(300,150):document.createElement("canvas")).getContext("2d",{willReadFrequently:!0}),o=(s.textBaseline="top",s.font="600 32px Arial",{});return e.forEach(e=>{o[e]=t(s,e,n,r)}),o}function a(e){var t=document.createElement("script");t.src=e,t.defer=!0,document.head.appendChild(t)}r.supports={everything:!0,everythingExceptFlag:!0},new Promise(t=>{let n=function(){try{var e=JSON.parse(sessionStorage.getItem(s));if("object"==typeof e&&"number"==typeof e.timestamp&&(new Date).valueOf()<e.timestamp+604800&&"object"==typeof e.supportTests)return e.supportTests}catch(e){}return null}();if(!n){if("undefined"!=typeof Worker&&"undefined"!=typeof OffscreenCanvas&&"undefined"!=typeof URL&&URL.createObjectURL&&"undefined"!=typeof Blob)try{var e="postMessage("+f.toString()+"("+[JSON.stringify(o),u.toString(),c.toString(),p.toString()].join(",")+"));",r=new Blob([e],{type:"text/javascript"});const a=new Worker(URL.createObjectURL(r),{name:"wpTestEmojiSupports"});return void(a.onmessage=e=>{i(n=e.data),a.terminate(),t(n)})}catch(e){}i(n=f(o,u,c,p))}t(n)}).then(e=>{for(const n in e)r.supports[n]=e[n],r.supports.everything=r.supports.everything&&r.supports[n],"flag"!==n&&(r.supports.everythingExceptFlag=r.supports.everythingExceptFlag&&r.supports[n]);var t;r.supports.everythingExceptFlag=r.supports.everythingExceptFlag&&!r.supports.flag,r.supports.everything||((t=r.source||{}).concatemoji?a(t.concatemoji):t.wpemoji&&t.twemoji&&(a(t.twemoji),a(t.wpemoji)))});
+//# sourceURL=https://ipkorotkov.online/wp-includes/js/wp-emoji-loader.min.js
+</script>
+</body>
+</html>
