@@ -28,12 +28,24 @@ jobs:
         run: |
           python - <<'PY'
           import html
+          import json
           import os
-          import re
           import subprocess
           import urllib.parse
           import urllib.request
-          import json
+          from html.parser import HTMLParser
+
+          class MetaParser(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.values = {}
+              def handle_starttag(self, tag, attrs):
+                  if tag.lower() != "meta":
+                      return
+                  data = {k.lower(): v for k, v in attrs}
+                  key = data.get("property") or data.get("name")
+                  if key and data.get("content"):
+                      self.values[key.lower()] = data["content"]
 
           token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
           channel = os.environ["TELEGRAM_CHANNEL"]
@@ -54,44 +66,52 @@ jobs:
               print("No article pages changed; nothing to publish.")
               raise SystemExit(0)
 
-          def meta(source, key, attr="property"):
-              pattern = rf'<meta\\s+{attr}=["\\']{re.escape(key)}["\\']\\s+content=["\\']([^"\\']*)'
-              m = re.search(pattern, source, re.I)
-              if not m:
-                  pattern = rf'<meta\\s+content=["\\']([^"\\']*)["\\']\\s+{attr}=["\\']{re.escape(key)}["\\']'
-                  m = re.search(pattern, source, re.I)
-              return html.unescape(m.group(1)).strip() if m else ""
-
           def send(method, payload):
               url = f"https://api.telegram.org/bot{token}/{method}"
               data = urllib.parse.urlencode(payload).encode()
-              req = urllib.request.Request(url, data=data)
-              with urllib.request.urlopen(req, timeout=30) as response:
+              request = urllib.request.Request(url, data=data)
+              with urllib.request.urlopen(request, timeout=30) as response:
                   result = json.loads(response.read().decode())
               if not result.get("ok"):
                   raise RuntimeError(result)
               return result
 
           for path in articles:
-              with open(path, encoding="utf-8") as f:
-                  source = f.read()
-              title = meta(source, "og:title") or meta(source, "title", "name")
-              description = meta(source, "og:description") or meta(source, "description", "name")
-              link = meta(source, "og:url")
-              photo = meta(source, "og:image")
+              with open(path, encoding="utf-8") as file:
+                  source = file.read()
+              parser = MetaParser()
+              parser.feed(source)
+              meta = parser.values
+              title = meta.get("og:title", "Новая статья на сайте")
+              description = meta.get("og:description", "")
+              link = meta.get("og:url", "")
+              photo = meta.get("og:image", "")
               if not link:
                   slug = path.split("/")[-2]
                   link = f"https://ipkorotkov.online/blog/{slug}/"
-              title = re.sub(r"\\s*\\|\\s*Коротков$", "", title)
-              caption = f"<b>{html.escape(title or 'Новая статья на сайте')}</b>\\n\\n{html.escape(description[:600])}\\n\\n<a href=\"{html.escape(link, quote=True)}\">Читать статью на сайте</a>"
+              title = title.removesuffix(" | Коротков")
+              caption = (
+                  f"<b>{html.escape(title)}</b>\n\n"
+                  f"{html.escape(description[:600])}\n\n"
+                  f'<a href="{html.escape(link, quote=True)}">Читать статью на сайте</a>'
+              )
               caption = caption[:1000]
               try:
                   if photo:
-                      send("sendPhoto", {"chat_id": channel, "photo": photo, "caption": caption, "parse_mode": "HTML"})
+                      send("sendPhoto", {
+                          "chat_id": channel, "photo": photo,
+                          "caption": caption, "parse_mode": "HTML"
+                      })
                   else:
-                      send("sendMessage", {"chat_id": channel, "text": caption, "parse_mode": "HTML", "disable_web_page_preview": "false"})
-              except Exception as photo_error:
-                  print(f"Photo post failed ({photo_error}); trying text-only post.")
-                  send("sendMessage", {"chat_id": channel, "text": caption, "parse_mode": "HTML", "disable_web_page_preview": "false"})
+                      send("sendMessage", {
+                          "chat_id": channel, "text": caption,
+                          "parse_mode": "HTML", "disable_web_page_preview": "false"
+                      })
+              except Exception as error:
+                  print(f"Photo post failed ({error}); trying text-only post.")
+                  send("sendMessage", {
+                      "chat_id": channel, "text": caption,
+                      "parse_mode": "HTML", "disable_web_page_preview": "false"
+                  })
               print(f"Published: {link}")
           PY
