@@ -9,16 +9,23 @@ main-repo/site-files/contacts; this script installs it on /contacts/
 link to the live form, and publishes thanks.html (the form redirect
 target). Editing the form in main and re-running the
 "Fix static mirror (one-shot)" workflow updates it everywhere.
+
+fix_mirror.py removes the temporary main-repo checkout before this
+script runs, so the sources fall back to raw.githubusercontent.com.
 """
 import glob
 import os
 import re
 import shutil
+import urllib.request
 
 BASE = "https://ipkorotkov.online"
+UA = {"User-Agent": "mirror-fix/1.0 (+https://ipkorotkov.online)"}
 
 CONTACT_FORM_SRC = os.path.join("main-repo", "site-files", "contacts", "index.html")
 THANKS_SRC = os.path.join("main-repo", "site-files", "thanks.html")
+REMOTE_CONTACT_SRC = "https://raw.githubusercontent.com/KastomRiko/1/main/site-files/contacts/index.html"
+REMOTE_THANKS_SRC = "https://raw.githubusercontent.com/KastomRiko/1/main/site-files/thanks.html"
 
 # Must match CONTACT_NOTE in fix_mirror.py: the note that replaced the
 # (dead) Jetpack form.
@@ -47,12 +54,19 @@ CONTACT_NOTE_LINKED = (
 )
 
 
-def load_contact_form():
-    """Return (style_block, form_html) from the main-repo contacts source."""
+def _load_local_or_remote(local_path, remote_url):
     try:
-        src = open(CONTACT_FORM_SRC, encoding="utf-8", errors="replace").read()
+        with open(local_path, encoding="utf-8", errors="replace") as fh:
+            return fh.read()
     except OSError:
-        return None, None
+        pass
+    req = urllib.request.Request(remote_url, headers=UA)
+    return urllib.request.urlopen(req, timeout=60).read().decode("utf-8", "replace")
+
+
+def load_contact_form():
+    """Return (style_block, form_html) from the main contacts source."""
+    src = _load_local_or_remote(CONTACT_FORM_SRC, REMOTE_CONTACT_SRC)
     style = None
     for m in re.finditer(r"<style[^>]*>.*?</style>", src, re.S):
         if ".contact-form-modern" in m.group(0):
@@ -74,9 +88,15 @@ def main():
     )
 
     # thanks.html: the FormSubmit _next redirect target, must live in gh-pages.
-    if os.path.isfile(THANKS_SRC) and not os.path.isfile("thanks.html"):
-        shutil.copyfile(THANKS_SRC, "thanks.html")
-        print("thanks.html published from main-repo")
+    if not os.path.isfile("thanks.html"):
+        try:
+            src = _load_local_or_remote(THANKS_SRC, REMOTE_THANKS_SRC)
+            with open("thanks.html", "w", encoding="utf-8") as fh:
+                fh.write(src)
+            print("thanks.html published (source: %s)" % (
+                "main-repo" if os.path.isfile(THANKS_SRC) else "remote"))
+        except Exception as e:  # noqa: BLE001
+            print("THANKS PUBLISH FAIL: %s" % e)
 
     style, form = load_contact_form()
     if not (style and form):
