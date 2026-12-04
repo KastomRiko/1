@@ -116,6 +116,16 @@
 		<changefreq>weekly</changefreq>
 	</url>
 	<url>
+		<loc>https://ipkorotkov.online/blog/avtomatizaciya-otchetov-excel-python/</loc>
+		<lastmod>2026-12-05T00:00:00+00:00</lastmod>
+		<changefreq>weekly</changefreq>
+	</url>
+	<url>
+		<loc>https://ipkorotkov.online/blog/zadachi-teryayutsya-v-rabochih-chatah/</loc>
+		<lastmod>2026-12-04T00:00:00+00:00</lastmod>
+		<changefreq>weekly</changefreq>
+	</url>
+	<url>
 		<loc>https://ipkorotkov.online/category/%d0%b8%d1%82/</loc>
 		<lastmod>2026-12-02T10:48:31+00:00</lastmod>
 		<changefreq>weekly</changefreq>
@@ -206,6 +216,11 @@
 		<changefreq>weekly</changefreq>
 	</url>
 	<url>
+		<loc>https://ipkorotkov.online/messenger/</loc>
+		<lastmod>2026-12-04T00:00:00+00:00</lastmod>
+		<changefreq>weekly</changefreq>
+	</url>
+	<url>
 		<loc>https://ipkorotkov.online/monitoring-cen-konkurentov/</loc>
 		<lastmod>2026-11-27T14:38:44+00:00</lastmod>
 		<changefreq>weekly</changefreq>
@@ -228,6 +243,11 @@
 	<url>
 		<loc>https://ipkorotkov.online/obsluzhivanie-windows-linux-serverov/</loc>
 		<lastmod>2026-11-28T04:40:35+00:00</lastmod>
+		<changefreq>weekly</changefreq>
+	</url>
+	<url>
+		<loc>https://ipkorotkov.online/parser-cen/</loc>
+		<lastmod>2026-12-03T20:00:00+00:00</lastmod>
 		<changefreq>weekly</changefreq>
 	</url>
 	<url>
@@ -318,6 +338,16 @@
 	<url>
 		<loc>https://ipkorotkov.online/uslugi/3d-modelirovanie/3d-model-po-eskizu/</loc>
 		<lastmod>2026-11-26T13:36:06+00:00</lastmod>
+		<changefreq>weekly</changefreq>
+	</url>
+	<url>
+		<loc>https://ipkorotkov.online/uslugi/korporativnye-messendzhery/</loc>
+		<lastmod>2026-12-04T00:00:00+00:00</lastmod>
+		<changefreq>weekly</changefreq>
+	</url>
+	<url>
+		<loc>https://ipkorotkov.online/uslugi/korporativnye-messendzhery/sozdanie-korporativnogo-messendzhera/</loc>
+		<lastmod>2026-12-04T00:00:00+00:00</lastmod>
 		<changefreq>weekly</changefreq>
 	</url>
 	<url>
