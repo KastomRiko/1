@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ru-RU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name='robots' content='index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'>
+<meta name="description" content="Создание корпоративного мессенджера под задачи компании: задачи из сообщений с дедлайнами, треды, интеграции с Bitrix24 и amoCRM, ИИ-помощник, облако или on-premise. Открытые исходники и API-документация."/>
+<link rel="canonical" href="https://ipkorotkov.online/messenger/">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Создание корпоративного мессенджера под задачи бизнеса">
+<meta property="og:description" content="Задачи из сообщений с дедлайнами, треды, интеграции с Bitrix24 и amoCRM, ИИ-помощник, облако или on-premise. Открытые исходники и API-документация.">
+<meta property="og:url" content="https://ipkorotkov.online/messenger/">
+<meta property="og:site_name" content="Услуги программиста">
+<meta property="og:image" content="https://ipkorotkov.online/messenger/cover.webp">
+<meta property="article:modified_time" content="2026-12-04T00:00:00+00:00">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:label1" content="Написано">
+<meta name="twitter:data1" content="Константин Коротков">
+<meta name="twitter:label2" content="Время чтения">
+<meta name="twitter:data2" content="5 минут">
+<script type="application/ld+json" class="yoast-schema-graph">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://ipkorotkov.online/messenger/#webpage","url":"https://ipkorotkov.online/messenger/","name":"Создание корпоративного мессенджера под задачи бизнеса","isPartOf":{"@id":"https://ipkorotkov.online/#website"},"datePublished":"2026-12-04T00:00:00+00:00","dateModified":"2026-12-04T00:00:00+00:00","description":"Корпоративный мессенджер под задачи компании: задачи из сообщений с дедлайнами, треды, интеграции с Bitrix24 и amoCRM, ИИ-помощник, облако или on-premise.","breadcrumb":{"@id":"https://ipkorotkov.online/messenger/#breadcrumb"},"inLanguage":"ru-RU","potentialAction":[{"@type":"ReadAction","target":["https://ipkorotkov.online/messenger/"]}]},{"@id":"https://ipkorotkov.online/messenger/#breadcrumb","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"WebPage","@id":"https://ipkorotkov.online/","url":"https://ipkorotkov.online/"}},{"@type":"ListItem","position":2,"item":{"@type":"WebPage","@id":"https://ipkorotkov.online/uslugi/","url":"https://ipkorotkov.online/uslugi/"}},{"@type":"ListItem","position":3,"item":{"@type":"WebPage","@id":"https://ipkorotkov.online/messenger/","url":"https://ipkorotkov.online/messenger/"}}]},{"@type":"Organization","@id":"https://ipkorotkov.online/#organization","name":"Программист","url":"https://ipkorotkov.online/","sameAs":[],"logo":{"@type":"ImageObject","@id":"https://ipkorotkov.online/#logo","url":"https://ipkorotkov.online/wp-content/uploads/2026/11/browser_1217683.png","contentUrl":"https://ipkorotkov.online/wp-content/uploads/2026/11/browser_1217683.png","width":512,"height":512,"caption":"Программист"},"image":{"@id":"https://ipkorotkov.online/#logo"}},{"@type":"WebSite","@id":"https://ipkorotkov.online/#website","url":"https://ipkorotkov.online/","name":"Услуги программиста","description":"Разработка сайтов, автоматизация на Python, парсинг и обработка данных, 3D-моделирование","publisher":{"@id":"https://ipkorotkov.online/#organization"},"inLanguage":"ru-RU","potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://ipkorotkov.online/?s={search_term_string}"},"query-input":"required name=search_term_string"}}]}</script>
+<title>Создание корпоративного мессенджера под задачи бизнеса | Коротков</title>
+<link rel="dns-prefetch" href="//www.googletagmanager.com">
+<link rel="icon" href="https://ipkorotkov.online/wp-content/uploads/2026/11/browser_1217683-150x150.png" sizes="32x32">
+<link rel="icon" href="https://ipkorotkov.online/wp-content/uploads/2026/11/browser_1217683-300x300.png" sizes="192x192">
+<link rel="apple-touch-icon" href="https://ipkorotkov.online/wp-content/uploads/2026/11/browser_1217683-300x300.png">
+<meta name="msapplication-TileImage" content="https://ipkorotkov.online/wp-content/uploads/2026/11/browser_1217683-300x300.png">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site2.css">
+<style>
+:root{--ink:#14161a;--muted:#5c626c;--accent:#e8622a;--accent-dark:#c74e1d;--blue:#1f4bd8;--bg:#ffffff;--soft:#f6f7f9;--line:#e7e9ee;--radius:14px}
+.msgr .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.msgr .hero{padding:64px 0 48px}
+.msgr .hero .kicker{display:inline-block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:14px}
+.msgr .hero p.lead{font-size:clamp(16px,2.4vw,19px);color:var(--muted);max-width:680px;margin-top:16px}
+.msgr .btn{display:inline-block;margin-top:26px;padding:14px 26px;border-radius:999px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;font-size:16px;transition:background .15s}
+.msgr .btn:hover{background:var(--accent-dark)}
+.msgr .btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.msgr .btn.ghost:hover{border-color:var(--ink)}
+.msgr .hero .meta{margin-top:14px;font-size:14px;color:var(--muted)}
+.msgr section{padding:56px 0;border-top:1px solid var(--line)}
+.msgr h2{font-size:clamp(22px,3.4vw,30px);letter-spacing:-.01em;margin-bottom:10px}
+.msgr .sec-sub{color:var(--muted);max-width:680px;margin-bottom:28px}
+.msgr .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.msgr .card{background:var(--soft);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.msgr .card .ico{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:14px;background:#fff;border:1px solid var(--line)}
+.msgr .card h3{font-size:17px;margin-bottom:8px}
+.msgr .card p{font-size:14.5px;color:var(--muted)}
+.msgr .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;counter-reset:step}
+.msgr .step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.msgr .step b{display:block;font-size:13px;color:var(--accent);margin-bottom:6px;counter-increment:step}
+.msgr .step b::before{content:"0" counter(step) " · "}
+.msgr .step p{font-size:13.5px;color:var(--muted)}
+.msgr .why{background:var(--soft);border-radius:var(--radius);padding:28px;border:1px solid var(--line)}
+.msgr .why ul{list-style:none}
+.msgr .why li{padding:10px 0 10px 34px;position:relative;border-bottom:1px dashed var(--line);font-size:15.5px}
+.msgr .why li:last-child{border-bottom:0}
+.msgr .why li::before{content:"";position:absolute;left:4px;top:16px;width:16px;height:16px;border-radius:50%;background:var(--accent);opacity:.9}
+.msgr .why li::after{content:"";position:absolute;left:8px;top:19px;width:7px;height:4px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg)}
+.msgr .ai-note{margin-top:18px;padding:14px 18px;border-left:4px solid var(--blue);background:#eef2ff;border-radius:0 10px 10px 0;font-size:14.5px;color:var(--muted)}
+.msgr details{border:1px solid var(--line);border-radius:var(--radius);padding:16px 20px;margin-bottom:12px;background:#fff}
+.msgr details summary{cursor:pointer;font-weight:600;font-size:15.5px}
+.msgr details p{margin-top:10px;color:var(--muted);font-size:14.5px}
+.msgr .cta{background:linear-gradient(135deg,#14161a,#2b2f38);color:#fff;border-radius:20px;padding:44px 36px;text-align:center}
+.msgr .cta h2{color:#fff}
+.msgr .cta p{color:#c9cdd6;max-width:560px;margin:10px auto 0}
+.msgr .cta .btn{margin-top:24px}
+.msgr .cta .btn.ghost{color:#fff;border-color:#4a4f5a}
+.msgr .cta .btn.ghost:hover{border-color:#fff}
+@media(max-width:860px){.msgr .grid{grid-template-columns:repeat(2,1fr)}
+.msgr .steps{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.msgr .grid{grid-template-columns:1fr}
+.msgr .steps{grid-template-columns:1fr}
+.msgr .hero{padding:44px 0 36px}
+.msgr .cta{padding:34px 22px}}
+</style>
+<script id="google_gtagjs-js" src="https://www.googletagmanager.com/gtag/js?id=G-XRRRHLZJXL" async=""></script>
+<script id="google_gtagjs-js-after">
+window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}
+gtag("set","linker",{"domains":["ipkorotkov.online"]});
+gtag("js", new Date());
+gtag("set", "developer_id.dZTNiMT", true);
+gtag("config", "G-XRRRHLZJXL", {"googlesitekit_post_type":"page"});
+//# sourceURL=google_gtagjs-js-after
+</script>
+</head>
+<body>
+<div class="wp-site-blocks">
+<header class="wp-block-template-part">
+<div class="wp-block-group alignfull site-header has-global-padding is-layout-constrained wp-container-core-group-is-layout-b2743ebf wp-block-group-is-layout-constrained">
+<div class="wp-block-group alignwide is-content-justification-space-between is-layout-flex wp-container-core-group-is-layout-ffbb8546 wp-block-group-is-layout-flex">
+<p class="wp-block-site-title"><a href="https://ipkorotkov.online" target="_self" rel="home">Услуги программиста</a></p>
+<nav class="items-justified-right wp-block-navigation is-content-justification-right is-layout-flex wp-container-core-navigation-is-layout-6e943505 wp-block-navigation-is-layout-flex">
+<ul class="wp-block-navigation__container items-justified-right wp-block-navigation"><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content" href="https://ipkorotkov.online/"><span class="wp-block-navigation-item__label">Главная</span></a></li><li class="wp-block-navigation-item has-child open-on-hover-click wp-block-navigation-submenu"><a class="wp-block-navigation-item__content" href="https://ipkorotkov.online/uslugi/"><span class="wp-block-navigation-item__label">Услуги</span></a><button class="wp-block-navigation__submenu-icon wp-block-navigation-submenu__toggle"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12" fill="none" focusable="false"><path d="M1.50002 4L6.00002 8L10.5 4" stroke-width="1.5"></path></svg></button><ul class="wp-block-navigation__submenu-container has-text-color has-contrast-color has-background has-base-background-color wp-block-navigation-submenu"><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content" href="https://ipkorotkov.online/uslugi/1s-avtomatizaciya-ucheta/"><span class="wp-block-navigation-item__label">1С и автоматизация учёта</span></a></li><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content" href="https://ipkorotkov.online/uslugi/sozdanie-sajtov/"><span class="wp-block-navigation-item__label">Создание сайтов и WordPress</span></a></li><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content" href="https://ipkorotkov.online/uslugi/programmirovanie-avtomatizaciya/"><span class="wp-block-navigation-item__label">Программирование и автоматизация</span></a></li><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content" href="https://ipkorotkov.online/uslugi/parsing-obrabotka-dannyh/"><span class="wp-block-navigation-item__label">Парсинг и обработка данных</span></a></li><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content" href="https://ipkorotkov.online/uslugi/3d-modelirovanie/"><span class="wp-block-navigation-item__label">3D-моделирование</span></a></li><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content" href="https://ipkorotkov.online/uslugi/publikaciya-prilozhenij/"><span class="wp-block-navigation-item__label">Мобильные приложения</span></a></li></ul></li><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content" href="https://ipkorotkov.online/about/"><span class="wp-block-navigation-item__label">Навыки и направления работы</span></a></li><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content" href="https://ipkorotkov.online/blog/"><span class="wp-block-navigation-item__label">Блог</span></a></li><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content" href="https://ipkorotkov.online/portfolio/"><span class="wp-block-navigation-item__label">Портфолио</span></a></li><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content" href="https://ipkorotkov.online/partneram/"><span class="wp-block-navigation-item__label">Партнёрам</span></a></li><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content" href="https://ipkorotkov.online/contacts/"><span class="wp-block-navigation-item__label">Контакты</span></a></li></ul></nav>
+</div>
+</div>
+</header>
+<main id="wp--skip-link--target" class="wp-block-group has-global-padding is-layout-constrained wp-block-group-is-layout-constrained" style="margin-top:var(--wp--preset--spacing--60)">
+<div class="wp-block-group alignfull has-global-padding is-layout-constrained wp-block-group-is-layout-constrained" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)">
+<h1 class="wp-block-post-title">Создание корпоративного мессенджера под задачи бизнеса</h1>
+<div class="entry-content alignfull wp-block-post-content has-global-padding is-layout-constrained wp-block-post-content-is-layout-constrained">
+<div class="msgr">
+<div class="hero">
+<span class="kicker">Собственный продукт · разработка под заказ</span>
+<p class="lead">Задачи создаются прямо из сообщений — с дедлайнами и статусами. Обсуждения живут в тредах. Заявки из Bitrix24 и amoCRM приходят в профильные чаты. Работает в облаке или в вашем контуре.</p>
+<a class="btn" href="https://ipkorotkov.online/contacts/">Обсудить задачу</a>
+<a class="btn ghost" href="#product">Что внутри</a>
+<div class="meta">Разработчик — Константин Коротков · открытые исходники · API-документация</div>
+</div>
+<section id="problem">
+<h2>Задачи теряются именно в чатах</h2>
+<p class="sec-sub">Обычный рабочий чат построен как лента: поручение с дедлайном живёт внутри переписки, уезжает вниз — и через день о нём никто не помнит.</p>
+<div class="why">
+<ul>
+<li>Согласование, которое должно занять день, живёт неделю — потому что «всплыло» и «спряталось» внутри канала.</li>
+<li>Мелкие поручения не попадают в трекер: копировать их из мессенджера никто не станет.</li>
+<li>У исполнителя нет напоминания, у руководителя — статуса. Дедлайн держится только на памяти.</li>
+<li>Заявки из CRM обсуждаются в одном месте, а данные по ним живут в другом.</li>
+</ul>
+</div>
+</section>
+<section id="product">
+<h2>Что внутри продукта</h2>
+<p class="sec-sub">Мессенджер собирается на основе собственной разработки и конфигурируется под процессы компании.</p>
+<div class="grid">
+<div class="card"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e8622a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><h3>Чаты и треды</h3><p>Личные и групповые чаты, публичные каналы, треды внутри обсуждений. Согласованные темы не расползаются по общему каналу.</p></div>
+<div class="card"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e8622a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div><h3>Задачи из сообщений</h3><p>Сообщение превращается в задачу с дедлайном прямо в переписке. Статусы, напоминания, привязка к контексту обсуждения.</p></div>
+<div class="card"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e8622a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></div><h3>Интеграции с CRM</h3><p>Bitrix24 и amoCRM: заявки и события из CRM приходят в профильные чаты, статусы синхронизируются через API и вебхуки.</p></div>
+<div class="card"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e8622a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h6v6H9z"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"/></svg></div><h3>ИИ-помощник</h3><p>Помогает вести переписку и работать с задачами. Виден в интерфейсе с явной пометкой AI — сотрудники всегда знают, с кем общаются.</p></div>
+<div class="card"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e8622a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div><h3>Облако или on-premise</h3><p>Облачный режим для быстрого старта или развёртывание в собственном контуре компании — переписка живёт на вашем сервере.</p></div>
+<div class="card"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e8622a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div><h3>Исходники и API</h3><p>Открытые исходники и API-документация: мессенджер встраивается в инфраструктуру компании, без привязки к чужому тарифу.</p></div>
+</div>
+<div class="ai-note">ИИ-помощник помечается как AI намеренно: для рабочего инструмента принципиально, чтобы сотрудники понимали, когда общаются с ассистентом, а когда с человеком.</div>
+</section>
+<section>
+<h2>Как проходит работа</h2>
+<p class="sec-sub">Состав функций фиксируется до старта — без «разберёмся по ходу».</p>
+<div class="steps">
+<div class="step"><b>Обсуждение</b><p>Как устроена переписка команд, какие задачи должны создаваться из сообщений, какие системы связать.</p></div>
+<div class="step"><b>Согласование</b><p>Состав функций, интеграции, режим размещения: облако или on-premise.</p></div>
+<div class="step"><b>Развёртывание</b><p>Настройка каналов, групп, ролей, подключение интеграций.</p></div>
+<div class="step"><b>Тестовый период</b><p>Работа на реальных процессах команды с корректировкой логики задач и напоминаний.</p></div>
+<div class="step"><b>Передача</b><p>Исходники, API-документация, инструкции для сотрудников.</p></div>
+</div>
+</section>
+<section>
+<h2>Частые вопросы</h2>
+<details><summary>Почему свой мессенджер, а не готовый?</summary><p>Готовые продукты дают аккуратную среду общения, но бизнес-логика в них зашита по чужому усреднённому представлению. Свой мессенджер решает то, что готовый не решит по определению: ваша логика задач, ваши интеграции, ваш контур размещения и открытые исходники.</p></details>
+<details><summary>Что с мобильной версией?</summary><p>Поставка отдельного приложения в магазинах приложений отдельно не обсуждается. Продукт работает в вебе и через клиентские сценарии, согласованные до старта работ.</p></details>
+<details><summary>Возможны ли интеграции кроме Bitrix24 и amoCRM?</summary><p>Сложные кастомные интеграции сверх Bitrix24 и amoCRM требуют отдельной оценки по вашим данным. Состав работ фиксируется до начала, и до оценки такие интеграции автоматически не считаются доступными.</p></details>
+<details><summary>Данные останутся в компании?</summary><p>Да: в режиме on-premise мессенджер разворачивается в контуре компании, рабочая переписка не покидает ваш периметр. Для быстрого старта доступен облачный режим.</p></details>
+</section>
+<section>
+<div class="cta">
+<h2>Обсудить создание мессенджера</h2>
+<p>Опишите, как сейчас устроена рабочая переписка в компании, какие задачи теряются и какие системы нужно связать. Оценка — по описанию задачи и доступным данным до начала работ.</p>
+<a class="btn" href="https://ipkorotkov.online/contacts/">Оставить заявку</a>
+<a class="btn ghost" href="https://ipkorotkov.online/uslugi/">Все услуги</a>
+</div>
+</section>
+</div>
+</div>
+</div>
+</main>
+<footer class="wp-block-template-part">
+<div class="wp-block-group alignfull site-footer has-global-padding is-layout-constrained wp-container-core-group-is-layout-b2743ebf wp-block-group-is-layout-constrained">
+
+<div class="wp-block-columns footer-columns is-layout-flex wp-container-core-columns-is-layout-794e3cfa wp-block-columns-is-layout-flex">
+
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow" style="flex-basis:60%">
+<h2 class="wp-block-site-title"><a href="https://ipkorotkov.online" target="_self" rel="home">Услуги программиста</a></h2>
+
+<p class="wp-block-paragraph">Удалённая разработка сайтов, автоматизация на Python, обработка данных и 3D-моделирование деталей.</p>
+
+</div>
+
+
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow" style="flex-basis:40%">
+
+<h3 class="wp-block-heading">Разделы сайта</h3>
+
+<nav class="is-vertical wp-block-navigation is-layout-flex wp-container-core-navigation-is-layout-831b2db5 wp-block-navigation-is-layout-flex" aria-label=" 2"><ul class="wp-block-navigation__container is-vertical wp-block-navigation"><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content" href="https://ipkorotkov.online/uslugi/"><span class="wp-block-navigation-item__label">Услуги</span></a></li><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content" href="https://ipkorotkov.online/about/"><span class="wp-block-navigation-item__label">Обо мне</span></a></li><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content" href="https://ipkorotkov.online/blog/"><span class="wp-block-navigation-item__label">Блог</span></a></li><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content" href="https://ipkorotkov.online/portfolio/"><span class="wp-block-navigation-item__label">Портфолио</span></a></li><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content" href="https://ipkorotkov.online/partneram/"><span class="wp-block-navigation-item__label">Партнёрам</span></a></li><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content" href="https://ipkorotkov.online/contacts/"><span class="wp-block-navigation-item__label">Контакты</span></a></li></ul></nav>
+</div>
+
+</div>
+
+
+<div class="wp-block-group footer-partners has-global-padding is-layout-constrained wp-block-group-is-layout-constrained">
+
+<h3 class="wp-block-heading">Полезные сервисы</h3>
+
+
+<p class="has-small-font-size wp-block-paragraph">Timeweb и Timeweb Cloud — хостинг и VPS для размещения сайтов и проектов. MyReviews — сервис для сбора и публикации отзывов клиентов.</p>
+
+
+<div class="wp-block-columns partner-links is-layout-flex wp-container-core-columns-is-layout-794e3cfa wp-block-columns-is-layout-flex">
+
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow">
+
+<p class="wp-block-paragraph"><a href="https://timeweb.cloud/?i=151783" target="_blank" rel="sponsored nofollow noopener">Timeweb Cloud</a></p>
+
+</div>
+
+
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow">
+
+<p class="wp-block-paragraph"><a href="https://timeweb.com/ru/?i=151783" target="_blank" rel="sponsored nofollow noopener">Timeweb</a></p>
+
+</div>
+
+
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow">
+
+<p class="wp-block-paragraph"><a href="https://myreviews.dev/?i=151783" target="_blank" rel="sponsored nofollow noopener">MyReviews</a></p>
+
+</div>
+
+</div>
+
+
+<p class="has-small-font-size affiliate-disclosure wp-block-paragraph">Некоторые ссылки являются партнёрскими. Если вы перейдёте по ним и воспользуетесь сервисом, сайт может получить вознаграждение. Для вас это не увеличивает стоимость услуг.</p>
+
+</div>
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity footer-separator">
+
+
+<p class="has-small-font-size footer-copy wp-block-paragraph">© 2026 Коротков Константин Сергеевич. Самозанятый (плательщик налога на профессиональный доход). <a href="https://ipkorotkov.online/privacy-policy/">Политика конфиденциальности</a>.</p>
+
+</div>
+</footer>
+<script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/twentytwentyfive/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\\\"nofollow\\\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+<script fetchpriority="low" src="https://ipkorotkov.online/wp-includes/js/dist/script-modules/block-library/navigation/view.min.js?ver=1bf28ded04f9f188bdcb" type="module"></script>
+<script id="wp-hooks-js" src="https://ipkorotkov.online/wp-includes/js/dist/hooks.min.js?ver=f0f188028580e8dc1255"></script>
+<script id="wp-i18n-js" src="https://ipkorotkov.online/wp-includes/js/dist/i18n.min.js?ver=1dfe7db3940c23ea9216"></script>
+<script id="wp-i18n-js-after">
+wp.i18n.setLocaleData( { 'text direction\u0004ltr': [ 'ltr' ] } );
+//# sourceURL=wp-i18n-js-after
+</script>
+</body>
+</html>
