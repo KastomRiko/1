@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru-RU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name='robots' content='index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'>
+<meta name="description" content="Ручные отчёты в Excel съедают часы каждую неделю. Рассказываю, какие задачи берёт на себя скрипт на Python, как он работает и что нужно, чтобы запустить автоматизацию."/>
+<link rel="canonical" href="https://ipkorotkov.online/blog/avtomatizaciya-otchetov-excel-python/">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Автоматизация отчётов и Excel на Python: как перестать считать руками">
+<meta property="og:description" content="Ручные отчёты в Excel съедают часы каждую неделю. Какие задачи берёт на себя скрипт на Python и что нужно, чтобы запустить автоматизацию.">
+<meta property="og:url" content="https://ipkorotkov.online/blog/avtomatizaciya-otchetov-excel-python/">
+<meta property="og:site_name" content="Услуги программиста">
+<meta property="og:image" content="https://ipkorotkov.online/blog/avtomatizaciya-otchetov-excel-python/cover.webp">
+<meta property="article:modified_time" content="2026-12-05T00:00:00+00:00">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:label1" content="Написано">
+<meta name="twitter:data1" content="Константин Коротков">
+<meta name="twitter:label2" content="Время чтения">
+<meta name="twitter:data2" content="5 минут">
+<script type="application/ld+json" class="yoast-schema-graph">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://ipkorotkov.online/blog/avtomatizaciya-otchetov-excel-python/#article","url":"https://ipkorotkov.online/blog/avtomatizaciya-otchetov-excel-python/","headline":"Автоматизация отчётов и Excel на Python: как перестать считать руками","isPartOf":{"@id":"https://ipkorotkov.online/#website"},"author":{"@id":"https://ipkorotkov.online/#organization"},"publisher":{"@id":"https://ipkorotkov.online/#organization"},"image":"https://ipkorotkov.online/blog/avtomatizaciya-otchetov-excel-python/cover.webp","datePublished":"2026-12-05T03:00:00+03:00","dateModified":"2026-12-05T03:00:00+03:00","description":"Ручные отчёты в Excel съедают часы каждую неделю. Рассказываю, какие задачи берёт на себя скрипт на Python, как он работает и что нужно, чтобы запустить автоматизацию.","inLanguage":"ru-RU","potentialAction":[{"@type":"ReadAction","target":["https://ipkorotkov.online/blog/avtomatizaciya-otchetov-excel-python/"]}]},{"@id":"https://ipkorotkov.online/blog/avtomatizaciya-otchetov-excel-python/#breadcrumb","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"WebPage","@id":"https://ipkorotkov.online/","url":"https://ipkorotkov.online/"}},{"@type":"ListItem","position":2,"item":{"@type":"WebPage","@id":"https://ipkorotkov.online/blog/","url":"https://ipkorotkov.online/blog/"}},{"@type":"ListItem","position":3,"item":{"@type":"WebPage","@id":"https://ipkorotkov.online/blog/avtomatizaciya-otchetov-excel-python/","url":"https://ipkorotkov.online/blog/avtomatizaciya-otchetov-excel-python/"}}]},{"@type":"Organization","@id":"https://ipkorotkov.online/#organization","name":"Программист","url":"https://ipkorotkov.online/","sameAs":[],"logo":{"@type":"ImageObject","@id":"https://ipkorotkov.online/#logo","url":"https://ipkorotkov.online/wp-content/uploads/2026/11/browser_1217683.png","contentUrl":"https://ipkorotkov.online/wp-content/uploads/2026/11/browser_1217683.png","width":512,"height":512,"caption":"Программист"},"image":{"@id":"https://ipkorotkov.online/#logo"}},{"@type":"WebSite","@id":"https://ipkorotkov.online/#website","url":"https://ipkorotkov.online/","name":"Услуги программиста","description":"Разработка сайтов, автоматизация на Python, парсинг и обработка данных, 3D-моделирование","publisher":{"@id":"https://ipkorotkov.online/#organization"},"inLanguage":"ru-RU","potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://ipkorotkov.online/?s={search_term_string}"},"query-input":"required name=search_term_string"}}]}</script>
+<title>Автоматизация отчётов и Excel на Python: как перестать считать руками | Коротков</title>
+<link rel="icon" href="https://ipkorotkov.online/wp-content/uploads/2026/11/browser_1217683-150x150.png" sizes="32x32">
+<link rel="icon" href="https://ipkorotkov.online/wp-content/uploads/2026/11/browser_1217683-300x300.png" sizes="192x192">
+<link rel="apple-touch-icon" href="https://ipkorotkov.online/wp-content/uploads/2026/11/browser_1217683-300x300.png">
+<meta name="msapplication-TileImage" content="https://ipkorotkov.online/wp-content/uploads/2026/11/browser_1217683-300x300.png">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site2.css">
+
+<script id="google_gtagjs-js" src="https://www.googletagmanager.com/gtag/js?id=G-XRRRHLZJXL" async=""></script>
+<script id="google_gtagjs-js-after">
+window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}
+gtag("set","linker",{"domains":["ipkorotkov.online"]});
+gtag("js", new Date());
+gtag("set", "developer_id.dZTNiMT", true);
+gtag("config", "G-XRRRHLZJXL", {"googlesitekit_post_type":"post"});
+</script>
+</head>
+<body>
+<div class="wp-site-blocks">
+<header class="wp-block-template-part">
+<div class="wp-block-group alignfull site-header has-global-padding is-layout-constrained wp-container-core-group-is-layout-b2743ebf wp-block-group-is-layout-constrained">
+<div class="wp-block-group alignwide is-content-justification-space-between is-layout-flex wp-container-core-group-is-layout-ffbb8546 wp-block-group-is-layout-flex">
+<p class="wp-block-site-title"><a href="https://ipkorotkov.online" target="_self" rel="home">Услуги программиста</a></p>
+<nav class="items-justified-right wp-block-navigation is-content-justification-right is-layout-flex wp-container-core-navigation-is-layout-6e943505 wp-block-navigation-is-layout-flex">
+<ul class="wp-block-navigation__container items-justified-right wp-block-navigation"><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content" href="https://ipkorotkov.online/"><span class="wp-block-navigation-item__label">Главная</span></a></li><li class="wp-block-navigation-item has-child open-on-hover-click wp-block-navigation-submenu"><a class="wp-block-navigation-item__content" href="https://ipkorotkov.online/uslugi/"><span class="wp-block-navigation-item__label">Услуги</span></a><button class="wp-block-navigation__submenu-icon wp-block-navigation-submenu__toggle"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12" fill="none" focusable="false"><path d="M1.50002 4L6.00002 8L10.5 4" stroke-width="1.5"></path></svg></button><ul class="wp-block-navigation__submenu-container has-text-color has-contrast-color has-background has-base-background-color wp-block-navigation-submenu"><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content" href="https://ipkorotkov.online/uslugi/1s-avtomatizaciya-ucheta/"><span class="wp-block-navigation-item__label">1С и автоматизация учёта</span></a></li><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content" href="https://ipkorotkov.online/uslugi/sozdanie-sajtov/"><span class="wp-block-navigation-item__label">Создание сайтов и WordPress</span></a></li><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content" href="https://ipkorotkov.online/uslugi/programmirovanie-avtomatizaciya/"><span class="wp-block-navigation-item__label">Программирование и автоматизация</span></a></li><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content" href="https://ipkorotkov.online/uslugi/parsing-obrabotka-dannyh/"><span class="wp-block-navigation-item__label">Парсинг и обработка данных</span></a></li><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content" href="https://ipkorotkov.online/uslugi/3d-modelirovanie/"><span class="wp-block-navigation-item__label">3D-моделирование</span></a></li><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content" href="https://ipkorotkov.online/uslugi/publikaciya-prilozhenij/"><span class="wp-block-navigation-item__label">Мобильные приложения</span></a></li></ul></li><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content" href="https://ipkorotkov.online/about/"><span class="wp-block-navigation-item__label">Навыки и направления работы</span></a></li><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content" href="https://ipkorotkov.online/blog/"><span class="wp-block-navigation-item__label">Блог</span></a></li><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content" href="https://ipkorotkov.online/portfolio/"><span class="wp-block-navigation-item__label">Портфолио</span></a></li><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content" href="https://ipkorotkov.online/partneram/"><span class="wp-block-navigation-item__label">Партнёрам</span></a></li><li class="wp-block-
