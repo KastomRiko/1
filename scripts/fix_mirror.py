@@ -30,6 +30,8 @@ Fixes:
 11. Publishes images (covers) listed in scripts/covers.json: downloads each
     one from its public Yandex Disk link and commits it into gh-pages, so
     new artwork never has to be uploaded to GitHub manually.
+12. Adds an "Реклама" label to the blog "Новые материалы" teasers block
+    (idempotent: pages that already carry the label are skipped).
 """
 import glob
 import json
@@ -169,6 +171,29 @@ print("Dead <link> tags removed: %d" % link_removed)
 print("Plugin script/style tags removed: %d" % script_removed)
 print("Jetpack forms replaced with contacts note: %d" % form_replaced)
 print("Jetpack form tags removed: %d" % jp_tag_removed)
+
+# --- ad label on the "Новые материалы" block ------------------------------
+# The two service teasers inside the blog "Новые материалы" section are
+# labelled as advertising. Idempotent: pages that already carry the label
+# are skipped.
+AD_LABEL = (
+    '<p class="new-articles-label" '
+    'style="font-size:12px;color:#6b7280;margin:-2px 0 6px;letter-spacing:.04em">'
+    'Реклама</p>'
+)
+NEW_ART_H2 = '<h2>Новые материалы</h2>'
+ad_labelled = 0
+for f in html_files:
+    if not os.path.isfile(f):
+        continue
+    with open(f, encoding="utf-8", errors="replace") as fh:
+        s = fh.read()
+    if NEW_ART_H2 in s and AD_LABEL not in s:
+        s = s.replace(NEW_ART_H2, NEW_ART_H2 + AD_LABEL, 1)
+        with open(f, "w", encoding="utf-8") as fh:
+            fh.write(s)
+        ad_labelled += 1
+print('Ad label added to "Новые материалы": %d pages' % ad_labelled)
 
 # --- posts without services links: add a CTA block -----------------------
 # Anchors each blog post to the matching services page, so readers can go
