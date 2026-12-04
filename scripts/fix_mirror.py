@@ -27,8 +27,12 @@ Fixes:
     /uslugi/<slug>/ links inside posts to the closest live services page,
     and appends a small CTA block to posts whose <main> has no live services
     link (matched by post slug, idempotent).
+11. Publishes images (covers) listed in scripts/covers.json: downloads each
+    one from its public Yandex Disk link and commits it into gh-pages, so
+    new artwork never has to be uploaded to GitHub manually.
 """
 import glob
+import json
 import os
 import re
 import shutil
@@ -169,7 +173,7 @@ print("Jetpack form tags removed: %d" % jp_tag_removed)
 # --- posts without services links: add a CTA block -----------------------
 # Anchors each blog post to the matching services page, so readers can go
 # straight from an article to ordering the related work. Skips posts that
-# already reference a LIVE /uslugi/ page inside <main> (idempotent).
+# already reference /uslugi/ inside <main> (idempotent).
 USLUG_SERVICES = [
     (r"vps|vpn", "servery-vps-vpn", "серверы, VPS и VPN"),
     (r"sozdanie-sajta|wordpress", "sozdanie-sajtov", "создание сайтов и WordPress"),
@@ -226,25 +230,24 @@ if os.path.exists("post-sitemap.xml"):
         m = RE_MAIN_BLOCK.search(s)
         ref_slugs = set(RE_USLUG_REF.findall(m.group(0))) if m else set()
         if not m or not (ref_slugs & USLUG_VALID):
-            uslug_slug, title = uslug_match(slug)
-            cta = (
-                '<section style="margin-top:2rem;padding:1rem 1.25rem;border:1px solid #cfd8dc;border-radius:12px;">'
-                '<p style="margin:0;"><strong>Нужна помощь по теме статьи?</strong> '
-                'Посмотрите услугу <a href="https://ipkorotkov.online/uslugi/%s/">%s</a> — '
-                'или <a href="https://t.me/+79641519362">напишите в Telegram</a>.</p>'
-                "</section>\n"
-            ) % (uslug_slug, title)
-            if m:
-                i = s.rfind("</main>")
-                s = s[:i] + cta + s[i:]
-                cta_added += 1
-            else:
-                cta_skipped += 1
-        else:
             cta_skipped += 1
-        if s != open(path, "rb").read().decode("utf-8", errors="replace"):
-            with open(path, "w", encoding="utf-8") as fh:
-                fh.write(s)
+            continue
+        uslug_slug, title = uslug_match(slug)
+        cta = (
+            '<section style="margin-top:2rem;padding:1rem 1.25rem;border:1px solid #cfd8dc;border-radius:12px;">'
+            '<p style="margin:0;"><strong>Нужна помощь по теме статьи?</strong> '
+            'Посмотрите услугу <a href="https://ipkorotkov.online/uslugi/%s/">%s</a> — '
+            'или <a href="https://t.me/+79641519362">напишите в Telegram</a>.</p>'
+            "</section>\n"
+        ) % (uslug_slug, title)
+        i = s.rfind("</main>")
+        if i == -1:
+            cta_skipped += 1
+            continue
+        s = s[:i] + cta + s[i:]
+        with open(path, "w", encoding="utf-8") as fh:
+            fh.write(s)
+        cta_added += 1
 print("Posts CTA services blocks added: %d (skipped: %d)" % (cta_added, cta_skipped))
 print("Broken /uslugi/ links redirected: %d" % broken_fixed)
 
@@ -469,6 +472,49 @@ for src_p, dst_p, fw, fh_ in FALLBACK_REBUILDS:
         print("FALLBACK REBUILD %s" % dst_p)
     else:
         print("FALLBACK FAIL %s" % dst_p)
+
+# --- publish covers and images from Yandex Disk ---------------------------
+# main-repo/scripts/covers.json lists entries:
+#   {"public_url": "https://yadi.sk/i/...", "target": "covers/cover.webp"}
+# Each file is downloaded from the public Yandex Disk link (public API, no
+# auth needed) and written into gh-pages; the commit step below picks it up.
+# Adding a new image = upload it to the Disk, append one line to covers.json,
+# run the "Fix static mirror (one-shot)" workflow. No manual GitHub UI work.
+MANIFEST = os.path.join("main-repo", "scripts", "covers.json")
+covers_done = covers_fail = 0
+if os.path.isfile(MANIFEST):
+    try:
+        entries = json.load(open(MANIFEST, encoding="utf-8")).get("covers", [])
+    except Exception as e:  # noqa: BLE001
+        entries = []
+        print("COVERS manifest parse fail: %s" % e)
+    for entry in entries:
+        url, rel = entry.get("public_url"), entry.get("target")
+        if not url or not rel:
+            print("COVERS bad entry: %r" % (entry,))
+            continue
+        try:
+            api = (
+                "https://cloud-api.yandex.net/v1/disk/public/resources/download"
+                "?public_key=" + urllib.parse.quote(url, safe="")
+            )
+            req = urllib.request.Request(api, headers={"User-Agent": "mirror-fix/1.0 (+https://ipkorotkov.online)"})
+            href = json.load(urllib.request.urlopen(req, timeout=60))["href"]
+            req2 = urllib.request.Request(href, headers={"User-Agent": "mirror-fix/1.0 (+https://ipkorotkov.online)"})
+            data = urllib.request.urlopen(req2, timeout=180).read()
+            if len(data) < 100:
+                raise ValueError("downloaded too small: %d bytes" % len(data))
+            os.makedirs(os.path.dirname(rel) or ".", exist_ok=True)
+            with open(rel, "wb") as fh:
+                fh.write(data)
+            covers_done += 1
+            print("COVER FETCHED %s (%d bytes)" % (rel, len(data)))
+        except Exception as e:  # noqa: BLE001
+            covers_fail += 1
+            print("COVER FETCH FAIL %s -> %s: %s" % (url, rel, e))
+else:
+    print("COVERS manifest not found: %s" % MANIFEST)
+print("Covers published from Yandex Disk: %d (failed: %d)" % (covers_done, covers_fail))
 
 # --- cleanup: keep main-repo checkout out of the pushed tree -------------
 subprocess.run(["rm", "-rf", "main-repo"], check=False)
