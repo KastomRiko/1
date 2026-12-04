@@ -541,6 +541,19 @@ else:
     print("COVERS manifest not found: %s" % MANIFEST)
 print("Covers published from Yandex Disk: %d (failed: %d)" % (covers_done, covers_fail))
 
+# --- run the contact-form installer ---------------------------------------
+# install_contact_form.py puts the static FormSubmit form on /contacts/
+# (replacing the dead-Jetpack contacts note), links the note on other pages
+# to the live form and publishes thanks.html. Kept in a separate file so
+# this fixer stays focused on the mirror itself. Runs BEFORE the cleanup
+# below removes the main-repo checkout it is read from.
+try:
+    _installer = os.path.join("main-repo", "scripts", "install_contact_form.py")
+    exec(compile(open(_installer, encoding="utf-8").read(), _installer, "exec"),
+         {"__name__": "__main__"})
+except Exception as e:  # noqa: BLE001
+    print("CONTACT FORM INSTALL FAIL: %s" % e)
+
 # --- cleanup: keep main-repo checkout out of the pushed tree -------------
 subprocess.run(["rm", "-rf", "main-repo"], check=False)
 subprocess.run(["git", "rm", "-r", "--cached", "main-repo"], check=False,
@@ -574,16 +587,3 @@ print("=== REMAINING MISSING LOCAL ASSETS (%d) ===" % len(missing))
 for p in sorted(missing):
     print("  %s" % p)
 print("done.")
-
-
-# --- run the contact-form installer ---------------------------------------
-# install_contact_form.py puts the static FormSubmit form on /contacts/
-# (replacing the dead-Jetpack contacts note), links the note on other pages
-# to the live form and publishes thanks.html. Kept in a separate file so
-# this fixer stays focused on the mirror itself.
-try:
-    _installer = os.path.join("main-repo", "scripts", "install_contact_form.py")
-    exec(compile(open(_installer, encoding="utf-8").read(), _installer, "exec"),
-         {"__name__": "__main__"})
-except Exception as e:  # noqa: BLE001
-    print("CONTACT FORM INSTALL FAIL: %s" % e)
