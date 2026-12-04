@@ -574,3 +574,16 @@ print("=== REMAINING MISSING LOCAL ASSETS (%d) ===" % len(missing))
 for p in sorted(missing):
     print("  %s" % p)
 print("done.")
+
+
+# --- run the contact-form installer ---------------------------------------
+# install_contact_form.py puts the static FormSubmit form on /contacts/
+# (replacing the dead-Jetpack contacts note), links the note on other pages
+# to the live form and publishes thanks.html. Kept in a separate file so
+# this fixer stays focused on the mirror itself.
+try:
+    _installer = os.path.join("main-repo", "scripts", "install_contact_form.py")
+    exec(compile(open(_installer, encoding="utf-8").read(), _installer, "exec"),
+         {"__name__": "__main__"})
+except Exception as e:  # noqa: BLE001
+    print("CONTACT FORM INSTALL FAIL: %s" % e)
