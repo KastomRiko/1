@@ -995,6 +995,29 @@ gtag("config", "G-XRRRHLZJXL", {"googlesitekit_post_type":"page"});
 <link rel="icon" href="https://ipkorotkov.online/wp-content/uploads/2026/11/browser_1217683-300x300.png" sizes="192x192" />
 <link rel="apple-touch-icon" href="https://ipkorotkov.online/wp-content/uploads/2026/11/browser_1217683-300x300.png" />
 <meta name="msapplication-TileImage" content="https://ipkorotkov.online/wp-content/uploads/2026/11/browser_1217683-300x300.png" />
+<style>
+.contact-form-modern{display:block!important;max-width:680px;margin:28px auto;padding:clamp(22px,4vw,36px);background:#fff;border:1px solid #e5eaf0;border-radius:20px;box-shadow:0 16px 45px rgba(20,45,75,.09);font:inherit;color:#202b38}
+.contact-form-modern *{box-sizing:border-box}
+.contact-form-modern .cf-heading{margin:0 0 8px;font-size:clamp(24px,3vw,32px);line-height:1.2;font-weight:700;color:#17283b}
+.contact-form-modern .cf-subtitle{margin:0 0 25px;color:#667487;font-size:15px;line-height:1.6}
+.contact-form-modern .cf-grid{display:grid;grid-template-columns:1fr 1fr;gap:17px}
+.contact-form-modern .cf-field{min-width:0}
+.contact-form-modern .cf-wide{grid-column:1/-1}
+.contact-form-modern label{display:block;margin:0 0 7px;font-size:14px;font-weight:600;color:#33465b}
+.contact-form-modern .cf-required{color:#d14b4b}
+.contact-form-modern input:not([type=file]),.contact-form-modern textarea{width:100%;min-height:48px;padding:12px 14px;border:1px solid #d7e0e9;border-radius:10px;background:#f9fbfd;color:#182a3d;font:inherit;font-size:15px;outline:none;transition:border-color .15s,box-shadow .15s,background .15s}
+.contact-form-modern textarea{min-height:132px;resize:vertical}
+.contact-form-modern input:focus,.contact-form-modern textarea:focus{border-color:#2878b8;background:#fff;box-shadow:0 0 0 3px rgba(40,120,184,.13)}
+.contact-form-modern .cf-upload{display:block;width:100%;padding:14px;border:1px dashed #b9c9d8;border-radius:10px;background:#f8fbfe;color:#53677b;font-size:14px}
+.contact-form-modern .cf-hint{margin:7px 0 0;color:#7a8795;font-size:12px;line-height:1.5}
+.contact-form-modern .cf-submit{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;margin:22px 0 0;padding:14px 22px;border:0;border-radius:11px;background:#1769aa;color:#fff;font:inherit;font-weight:700;letter-spacing:.2px;cursor:pointer;transition:background .15s,transform .15s}
+.contact-form-modern .cf-submit:hover{background:#105487;transform:translateY(-1px)}
+.contact-form-modern .cf-submit:focus-visible{outline:3px solid #8fc5f1;outline-offset:3px}
+.contact-form-modern .cf-privacy{display:flex;gap:9px;align-items:flex-start;margin:16px 0 0;color:#687789;font-size:13px;line-height:1.55}
+.contact-form-modern .cf-privacy input{margin:3px 0 0;flex:0 0 auto}
+.contact-form-modern .cf-trap{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
+@media(max-width:560px){.contact-form-modern{padding:21px;border-radius:15px}.contact-form-modern .cf-grid{grid-template-columns:1fr;gap:15px}.contact-form-modern .cf-wide{grid-column:auto}}
+</style>
 </head>
 
 <body class="wp-singular page-template-default page page-id-223 wp-custom-logo wp-embed-responsive wp-theme-twentytwentyfive">
@@ -1120,189 +1143,24 @@ gtag("config", "G-XRRRHLZJXL", {"googlesitekit_post_type":"page"});
 
 <template data-wp-each--submission="context.formattedSubmissionData">
 					<div class="jetpack_forms_contact-form-success-summary">
-						<div class="field-name-wrapper">
-							<div class="field-type-icon" data-wp-watch="callbacks.watchFieldTypeIcon"></div>
-							<div class="field-name" data-wp-text="context.submission.label" data-wp-bind--hidden="!context.submission.label"></div>
-						</div>
-						<div class="field-value" data-wp-text="context.submission.value" data-wp-bind--hidden="!context.submission.showPlainValue"></div>
-						<a class="field-url" data-wp-bind--href="context.submission.url" data-wp-text="context.submission.value" data-wp-bind--hidden="!context.submission.url" target="_blank" rel="noopener noreferrer"></a>
-						<div class="field-rating" data-wp-bind--hidden="!context.submission.rating" data-wp-watch="callbacks.watchRatingIcons"></div>
-						<div class="field-images" data-wp-bind--hidden="!context.submission.images">
-							<template data-wp-each--image="context.submission.images">
-								<div class="field-image-option" data-wp-class--is-empty="!context.image.src">
-									<figure class="field-image-option__image" data-wp-class--is-empty="!context.image.src">
-										<img alt="" data-wp-bind--src="context.image.src" data-wp-bind--hidden="!context.image.src" />
-										<img decoding="async" alt="" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" data-wp-bind--hidden="context.image.src" />
-									</figure>
-									<div class="field-image-option__label-wrapper">
-										<span class="field-image-option__label-code" data-wp-text="context.image.letterCode"></span>
-										<span class="field-image-option__label" data-wp-text="context.image.label" data-wp-bind--hidden="!context.image.label"></span>
-									</div>
-								</div>
-							</template>
-						</div>
-						<div class="field-files" data-wp-bind--hidden="!context.submission.files">
-							<template data-wp-each--file="context.submission.files">
-								<div class="field-file">
-									<div class="field-file__thumbnail" data-wp-style--background-image="context.file.previewUrl" data-wp-style--mask-image="context.file.iconUrl" data-wp-bind--hidden="!context.file.hasPreview"></div>
-									<svg class="field-file__icon" data-wp-bind--hidden="context.file.hasPreview" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-										<path d="M14 2H6C4.9 2 4 2.9 4 4V20C4 21.1 4.89 22 5.99 22H18C19.1 22 20 21.1 20 20V8L14 2ZM18 20H6V4H13V9H18V20Z" fill="currentColor"/>
-									</svg>
-									<span class="field-file__name" data-wp-text="context.file.name"></span>
-									<span class="field-file__size" data-wp-text="context.file.size"></span>
-								</div>
-							</template>
-						</div>
-					</div>
-				</template></div><form action='https://ipkorotkov.online/contacts/'
-				id='jp-form-169dbc3b541015f85c433f25ee3c5053f638a5c0'
-				method='post'
-				class='contact-form commentsblock jetpack-contact-form__form has-no-jetpack-form-layout' aria-label="Контакты"
-				data-wp-on--submit="actions.onFormSubmit"
-				data-wp-on--reset="actions.onFormReset"
-				data-wp-class--submission-success="context.submissionSuccess"
-				data-wp-class--is-first-step="state.isFirstStep"
-				data-wp-class--is-last-step="state.isLastStep"
-				data-wp-class--is-ajax-form="context.useAjax"
-				novalidate >
-<input type='hidden' name='jetpack_contact_form_jwt' value='eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJlbmNyeXB0ZWRfYXR0cmlidXRlcyI6InBvelhZZERwRHdZU1hiWGZURTNFS0x1T29vNHQvaTIreEkvVmFCdUZEb2VoMllIMDhvUVZubEtGRDZWVmxVSW81Q2wzaWFrZjNhMnFVMldpd09FaTkzZnZMZWFjZWJjTHhuUFVLMGluSER4RlFZTjFvUzhwSlhEcUpoU3VmL0dLWGNmVktXTjF5SHhGT0NBSW9Jb0lYcjRxcmxFY28rUHlOd0pxSDJneHZkUDc5cFJPRnRrTDFoK21GYWI5V0EwRTJZUGNhdzl5aUtXWUNKYVVIUlJxcy9aZTBGQXhLUHg0VmtXNmV2VDdXdHdHRUpIWkZDNHlqYmgyVHNEbTNZN21Pd1ZuMzhreXZCeW44Zyt3SnV5Ky90NE9BRTV0MkJvZ21UT1liRHZQSE5BcVZ5dzhMV2ppZzJqU1NkSEk3cnlGQjNXTi8wRnZNUmx3V3hOWE1rVFBzMllDMEpkaERrZ2dFNWEwbmp1amNGK2d6dEZCdVp5T0h1eHpjd1dkVjFQVHgxYjV1ejQycFE0VW9YY0VObUJQdllvVlVpaDIrK2lZZzZLK1NLTU5tSUpJSlhIRjRXSFRHVEdPZE42OTFSSGorQ040d0xKZVRCR3J2MjErRUF3QjZwUzJZUWlXaEY3R29leExzNzZMeFZLQW5KaEY1aXZDRzZ0UmJzb01zZ1QrMnpKMmQ1Qys2Q0owK0NwS2dsUWx5VVg3aE5IakovZDNFVkV3b25lNDNXS0F6aFJCempJdm5TVnppazJiZnZ2aTRxK3lldXg3K1NBdnY2dnpPS29aQWVPZTgxTlMzK3lRWVR3K3lhTUxIRGJTRDNLMjkyQmR4clFQdm5MbVZPNGF1dDVVdHBHcGdIWW50N3gvQkV0S3l0VmFGZ3VUdkswOUVpc3pFQXY1ZCtRcGFPNWZGb2dLdTUxMWQvMWNiZ2IvMXRFY0ZXU3pybGhvcW5ZVzlLaUV5ekJJcktuNWdjd0RLTjZOWU0xNTVnVFpJVklsaWYvNFlHVFQrWFNEeWpVSW15S3h6anZEVDVEMmFjR3RYT0dhUzQ1d2lXalZEV0dIcGVOaFRDdXRaMG5UMm55aUNiaVY2TVZjQXFtM1d1UEtUWXJXUWkrY1QvbzRJbWRRTWp1L21hR2FsRmo3Y3p6dllpWFVUR0hvZFVRSFFlZkh2QmdCWExxREZDcWVLbFVzL0psQXVCeFJUTVE2b3BxZzdxRXYvZStndE1Jekp6eVpKcHU1QVU5Ry9ZaTU3N01xd0txRGM2cmIwSGU0djNqanltL2tpR1dDVFF1NTZINm9SQ3dzNko5czJiVUYzNHY3SWF4YlZvMFQ3bWlLSDhNdWtYcHcyTVRpQjZQNml4OUlNbjlKOWhOSGloT1lNR2NLSERZQldoWi81SmZNVVg2NVl5MTFRL2l6TTNJMFpmTU5KRi9RT0FPVWx0WjUzL2NhY01GSkxQZFBablR5TU1abUVUUlp3cDF3bEdxZlZDSmMwdWNwazFMVldsL1BabHhwUnlyTyIsImNvbnRlbnQiOiJcbltjb250YWN0LWZpZWxkIGxhYmVsPVwiXHUwNDEyXHUwNDMwXHUwNDQ4XHUwNDM1IFx1MDQzOFx1MDQzY1x1MDQ0ZlwiIHJlcXVpcmVkPVwiMVwiIHR5cGU9XCJuYW1lXCIvXVxuW2NvbnRhY3QtZmllbGQgbGFiZWw9XCJFbWFpbFwiIHJlcXVpcmVkPVwiMVwiIHR5cGU9XCJlbWFpbFwiL11cbltjb250YWN0LWZpZWxkIGxhYmVsPVwiXHUwNDIyXHUwNDM1XHUwNDNiXHUwNDM1XHUwNDQ0XHUwNDNlXHUwNDNkIChcdTA0M2RcdTA0MzVcdTA0M2VcdTA0MzFcdTA0NGZcdTA0MzdcdTA0MzBcdTA0NDJcdTA0MzVcdTA0M2JcdTA0NGNcdTA0M2RcdTA0M2UpXCIgdHlwZT1cInRlbGVwaG9uZVwiL11cbltjb250YWN0LWZpZWxkIGxhYmVsPVwiXHUwNDFlXHUwNDNmXHUwNDM4XHUwNDQ4XHUwNDM4XHUwNDQyXHUwNDM1IFx1MDQzN1x1MDQzMFx1MDQzNFx1MDQzMFx1MDQ0N1x1MDQ0M1wiIHJlcXVpcmVkPVwiMVwiIHR5cGU9XCJ0ZXh0YXJlYVwiL11cbltjb250YWN0LWZpZWxkIGNvbnNlbnRUeXBlPVwiZXhwbGljaXRcIiBleHBsaWNpdENvbnNlbnRNZXNzYWdlPVwiXHUwNDFlXHUwNDQyXHUwNDNmXHUwNDQwXHUwNDMwXHUwNDMyXHUwNDNiXHUwNDRmXHUwNDRmIFx1MDQzN1x1MDQzMFx1MDQ0Zlx1MDQzMlx1MDQzYVx1MDQ0MyYjMDQ0OyBcdTA0NGYgXHUwNDM0XHUwNDMwXHUwNDRlIFx1MDQ0MVx1MDQzZVx1MDQzM1x1MDQzYlx1MDQzMFx1MDQ0MVx1MDQzOFx1MDQzNSBcdTA0M2RcdTA0MzAgXHUwNDNlXHUwNDMxXHUwNDQwXHUwNDMwXHUwNDMxXHUwNDNlXHUwNDQyXHUwNDNhXHUwNDQzIFx1MDQzZlx1MDQzNVx1MDQ0MFx1MDQ0MVx1MDQzZVx1MDQzZFx1MDQzMFx1MDQzYlx1MDQ0Y1x1MDQzZFx1MDQ0Ylx1MDQ0NSBcdTA0MzRcdTA0MzBcdTA0M2RcdTA0M2RcdTA0NGJcdTA0NDUgXHUwNDMyIFx1MDQ0MVx1MDQzZVx1MDQzZVx1MDQ0Mlx1MDQzMlx1MDQzNVx1MDQ0Mlx1MDQ0MVx1MDQ0Mlx1MDQzMlx1MDQzOFx1MDQzOCBcdTA0NDEgXHUwNDFmXHUwNDNlXHUwNDNiXHUwNDM4XHUwNDQyXHUwNDM4XHUwNDNhXHUwNDNlXHUwNDM5IFx1MDQzYVx1MDQzZVx1MDQzZFx1MDQ0NFx1MDQzOFx1MDQzNFx1MDQzNVx1MDQzZFx1MDQ0Nlx1MDQzOFx1MDQzMFx1MDQzYlx1MDQ0Y1x1MDQzZFx1MDQzZVx1MDQ0MVx1MDQ0Mlx1MDQzOFwiIHJlcXVpcmVkPVwiMVwiIHR5cGU9XCJjb25zZW50XCIgY2xhc3M9XCJpcy1zdHlsZS1saXN0XCIgaW1wbGljaXRDb25zZW50TWVzc2FnZT1cIlx1MDQxZlx1MDQ0MFx1MDQzNVx1MDQzNFx1MDQzZVx1MDQ0MVx1MDQ0Mlx1MDQzMFx1MDQzMlx1MDQzYlx1MDQ0Zlx1MDQ0ZiBcdTA0NDFcdTA0MzJcdTA0M2VcdTA0MzggXHUwNDM0XHUwNDMwXHUwNDNkXHUwNDNkXHUwNDRiXHUwNDM1JiMwNDQ7IFx1MDQzMlx1MDQ0YiBcdTA0NDFcdTA0M2VcdTA0MzNcdTA0M2JcdTA0MzBcdTA0NDhcdTA0MzBcdTA0MzVcdTA0NDJcdTA0MzVcdTA0NDFcdTA0NGMgXHUwNDNkXHUwNDMwIFx1MDQzZlx1MDQzZVx1MDQzYlx1MDQ0M1x1MDQ0N1x1MDQzNVx1MDQzZFx1MDQzOFx1MDQzNSBcdTA0NDFcdTA0M2VcdTA0M2VcdTA0MzFcdTA0NDlcdTA0MzVcdTA0M2RcdTA0MzhcdTA0MzkgXHUwNDNmXHUwNDNlIFx1MDQ0ZFx1MDQzYlx1MDQzNVx1MDQzYVx1MDQ0Mlx1MDQ0MFx1MDQzZVx1MDQzZFx1MDQzZFx1MDQzZVx1MDQzOSBcdTA0M2ZcdTA0M2VcdTA0NDdcdTA0NDJcdTA0MzUuIFx1MDQxMlx1MDQ0YiBcdTA0M2NcdTA0M2VcdTA0MzZcdTA0MzVcdTA0NDJcdTA0MzUgXHUwNDNlXHUwNDQyXHUwNDNhXHUwNDMwXHUwNDM3XHUwNDMwXHUwNDQyXHUwNDRjXHUwNDQxXHUwNDRmIFx1MDQzZVx1MDQ0MiBcdTA0M2ZcdTA0M2VcdTA0MzRcdTA0M2ZcdTA0MzhcdTA0NDFcdTA0M2FcdTA0MzggXHUwNDMyIFx1MDQzYlx1MDQ0ZVx1MDQzMVx1MDQzZVx1MDQzNSBcdTA0MzJcdTA0NDBcdTA0MzVcdTA0M2NcdTA0NGYuXCIgbGFiZWw9XCJcdTA0MjFcdTA0M2VcdTA0MzNcdTA0M2JcdTA0MzBcdTA0NDFcdTA0MzhcdTA0MzVcIi9dXG48ZGl2IGNsYXNzPVwid3AtYmxvY2stamV0cGFjay1idXR0b24gd3AtYmxvY2stYnV0dG9uXCIgc3R5bGU9XCJcIj48YnV0dG9uIGNsYXNzPVwid3AtYmxvY2stYnV0dG9uX19saW5rXCIgc3R5bGU9XCJcIiBkYXRhLWlkLWF0dHI9XCJwbGFjZWhvbGRlclwiIHR5cGU9XCJzdWJtaXRcIiBkYXRhLXdwLWNsYXNzLS1pcy1zdWJtaXR0aW5nPVwic3RhdGUuaXNTdWJtaXR0aW5nXCIgZGF0YS13cC1iaW5kLS1hcmlhLWRpc2FibGVkPVwic3RhdGUuaXNBcmlhRGlzYWJsZWRcIj5cdTA0MWVcdTA0NDJcdTA0M2ZcdTA0NDBcdTA0MzBcdTA0MzJcdTA0MzhcdTA0NDJcdTA0NGMgXHUwNDM3XHUwNDMwXHUwNDRmXHUwNDMyXHUwNDNhXHUwNDQzPHNwYW4gY2xhc3M9XCJzcGlubmVyXCIgYXJpYS1oaWRkZW49XCJ0cnVlXCI-PHN2ZyB3aWR0aD1cIjI0XCIgaGVpZ2h0PVwiMjRcIiB2aWV3Qm94PVwiMCAwIDI0IDI0XCIgeG1sbnM9XCJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2Z1wiPjxwYXRoIGQ9XCJNMTIsMUExMSwxMSwwLDEsMCwyMywxMiwxMSwxMSwwLDAsMCwxMiwxWm0wLDE5YTgsOCwwLDEsMSw4LThBOCw4LDAsMCwxLDEyLDIwWlwiIG9wYWNpdHk9XCIuMjVcIi8-PHBhdGggZD1cIk0xMC4xNCwxLjE2YTExLDExLDAsMCwwLTksOC45MkExLjU5LDEuNTksMCwwLDAsMi40NiwxMiwxLjUyLDEuNTIsMCwwLDAsNC4xMSwxMC43YTgsOCwwLDAsMSw2LjY2LTYuNjFBMS40MiwxLjQyLDAsMCwwLDEyLDIuNjloMEExLjU3LDEuNTcsMCwwLDAsMTAuMTQsMS4xNlpcIj48YW5pbWF0ZVRyYW5zZm9ybSBhdHRyaWJ1dGVOYW1lPVwidHJhbnNmb3JtXCIgdHlwZT1cInJvdGF0ZVwiIGR1cj1cIjAuNzVzXCIgdmFsdWVzPVwiMCAxMiAxMjszNjAgMTIgMTJcIiByZXBlYXRDb3VudD1cImluZGVmaW5pdGVcIi8-PC9wYXRoPjwvc3ZnPjxzcGFuIGNsYXNzPVwiaXMtdmlzdWFsbHktaGlkZGVuXCI-XHUwNDFlXHUwNDQyXHUwNDNmXHUwNDQwXHUwNDMwXHUwNDMyXHUwNDNhXHUwNDMwIFx1MDQ0NFx1MDQzZVx1MDQ0MFx1MDQzY1x1MDQ0Yjwvc3Bhbj48L3NwYW4-PC9idXR0b24-PC9kaXY-XG4iLCJoYXNoIjoiMTY5ZGJjM2I1NDEwMTVmODVjNDMzZjI1ZWUzYzUwNTNmNjM4YTVjMCIsInNvdXJjZSI6eyJlbnRyeV90aXRsZSI6Ilx1MDQxYVx1MDQzZVx1MDQzZFx1MDQ0Mlx1MDQzMFx1MDQzYVx1MDQ0Mlx1MDQ0YiIsImVudHJ5X3BhZ2UiOjEsInNvdXJjZV9pZCI6MjIzLCJzb3VyY2VfdHlwZSI6InNpbmdsZSIsInJlcXVlc3RfdXJsIjoiaHR0cHM6Ly9pcGtvcm90a292Lm9ubGluZS9jb250YWN0cyJ9LCJ2ZXJzaW9uIjoyLCJjaXBoZXIiOiJhZXMtMjU2LWdjbSJ9.t_8vbaPS6gnZSwa7USBVoNN28WzuM2OJrf5iTvW8E9I' />
-<input type='hidden' name='jetpack_form_fill_duration' value='' />
-
-
-<div style=""  data-wp-interactive="jetpack/form" data-wp-context='{"fieldId":"g223","fieldType":"name","fieldLabel":"\u0412\u0430\u0448\u0435 \u0438\u043c\u044f","fieldValue":"","fieldPlaceholder":"","fieldIsRequired":"1","fieldErrorMessage":"","fieldExtra":[],"formHash":"169dbc3b541015f85c433f25ee3c5053f638a5c0"}'  class='grunion-field-name-wrap grunion-field-wrap'  data-jp-field-id='g223' data-jp-visibility-root='g223' data-wp-class--jetpack-field--conditionally-hidden="state.isFieldHidden" data-wp-watch--conditional-focus="callbacks.manageConditionalFocus" data-wp-init='callbacks.initializeField' data-wp-on--jetpack-form-reset='callbacks.initializeField' >
-<label
-				for='g223' class="grunion-field-label name" >Ваше имя<span class="grunion-label-required" aria-hidden="true">(обязательно)</span></label>
-<input
-					type='text'
-					name='g223'
-					id='g223'
-					value=''
-
-					data-wp-bind--aria-invalid='state.fieldAriaInvalid'
-					data-wp-bind--value='state.getFieldValue'
-					aria-describedby='g223-text-error-message'
-					data-wp-on--input='actions.onFieldChange'
-					data-wp-on--blur='actions.onFieldBlur'
-					data-wp-class--has-value='state.hasFieldValue'
-
-					class='name  grunion-field' 
-					required='true' aria-required='true'  />
- 
-			<div id="g223-text-error" class="contact-form__input-error" data-wp-class--has-errors="state.fieldHasErrors">
-				<span class="contact-form__warning-icon" aria-hidden="true">
-					<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-						<path d="M8.50015 11.6402H7.50015V10.6402H8.50015V11.6402Z" />
-						<path d="M7.50015 9.64018H8.50015V6.30684H7.50015V9.64018Z" />
-						<path fill-rule="evenodd" clip-rule="evenodd" d="M6.98331 3.0947C7.42933 2.30177 8.57096 2.30177 9.01698 3.09469L13.8771 11.7349C14.3145 12.5126 13.7525 13.4735 12.8602 13.4735H3.14004C2.24774 13.4735 1.68575 12.5126 2.12321 11.7349L6.98331 3.0947ZM8.14541 3.58496C8.08169 3.47168 7.9186 3.47168 7.85488 3.58496L2.99478 12.2251C2.93229 12.3362 3.01257 12.4735 3.14004 12.4735H12.8602C12.9877 12.4735 13.068 12.3362 13.0055 12.2251L8.14541 3.58496Z" />
-					</svg>
-				</span>
-				<span data-wp-text="state.errorMessage" id="g223-text-error-message"></span>
-			</div> 
-	</div>
-
-
-<div style=""  data-wp-interactive="jetpack/form" data-wp-context='{"fieldId":"g223-email","fieldType":"email","fieldLabel":"Email","fieldValue":"","fieldPlaceholder":"","fieldIsRequired":"1","fieldErrorMessage":"","fieldExtra":[],"formHash":"169dbc3b541015f85c433f25ee3c5053f638a5c0"}'  class='grunion-field-email-wrap grunion-field-wrap'  data-jp-field-id='g223-email' data-jp-visibility-root='g223-email' data-wp-class--jetpack-field--conditionally-hidden="state.isFieldHidden" data-wp-watch--conditional-focus="callbacks.manageConditionalFocus" data-wp-init='callbacks.initializeField' data-wp-on--jetpack-form-reset='callbacks.initializeField' >
-<label
-				for='g223-email' class="grunion-field-label email" >Email<span class="grunion-label-required" aria-hidden="true">(обязательно)</span></label>
-<input
-					type='email'
-					name='g223-email'
-					id='g223-email'
-					value=''
-
-					data-wp-bind--aria-invalid='state.fieldAriaInvalid'
-					data-wp-bind--value='state.getFieldValue'
-					aria-describedby='g223-email-email-error-message'
-					data-wp-on--input='actions.onFieldChange'
-					data-wp-on--blur='actions.onFieldBlur'
-					data-wp-class--has-value='state.hasFieldValue'
-
-					class='email  grunion-field' 
-					required='true' aria-required='true'  />
- 
-			<div id="g223-email-email-error" class="contact-form__input-error" data-wp-class--has-errors="state.fieldHasErrors">
-				<span class="contact-form__warning-icon" aria-hidden="true">
-					<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-						<path d="M8.50015 11.6402H7.50015V10.6402H8.50015V11.6402Z" />
-						<path d="M7.50015 9.64018H8.50015V6.30684H7.50015V9.64018Z" />
-						<path fill-rule="evenodd" clip-rule="evenodd" d="M6.98331 3.0947C7.42933 2.30177 8.57096 2.30177 9.01698 3.09469L13.8771 11.7349C14.3145 12.5126 13.7525 13.4735 12.8602 13.4735H3.14004C2.24774 13.4735 1.68575 12.5126 2.12321 11.7349L6.98331 3.0947ZM8.14541 3.58496C8.08169 3.47168 7.9186 3.47168 7.85488 3.58496L2.99478 12.2251C2.93229 12.3362 3.01257 12.4735 3.14004 12.4735H12.8602C12.9877 12.4735 13.068 12.3362 13.0055 12.2251L8.14541 3.58496Z" />
-					</svg>
-				</span>
-				<span data-wp-text="state.errorMessage" id="g223-email-email-error-message"></span>
-			</div> 
-	</div>
-
-
-<div style=""  data-wp-interactive="jetpack/form" data-wp-context='{"fieldId":"g223-1","fieldType":"telephone","fieldLabel":"\u0422\u0435\u043b\u0435\u0444\u043e\u043d (\u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e)","fieldValue":"","fieldPlaceholder":"","fieldIsRequired":"","fieldErrorMessage":"","fieldExtra":[],"formHash":"169dbc3b541015f85c433f25ee3c5053f638a5c0"}'  class='grunion-field-telephone-wrap grunion-field-wrap'  data-jp-field-id='g223-1' data-jp-visibility-root='g223-1' data-wp-class--jetpack-field--conditionally-hidden="state.isFieldHidden" data-wp-watch--conditional-focus="callbacks.manageConditionalFocus" data-wp-init='callbacks.initializeField' data-wp-on--jetpack-form-reset='callbacks.initializeField' >
-<label
-				for='g223-1' class="grunion-field-label telephone" >Телефон (необязательно)</label>
-<input
-					type='tel'
-					name='g223-1'
-					id='g223-1'
-					value=''
-
-					data-wp-bind--aria-invalid='state.fieldAriaInvalid'
-					data-wp-bind--value='state.getFieldValue'
-					aria-describedby='g223-1-tel-error-message'
-					data-wp-on--input='actions.onFieldChange'
-					data-wp-on--blur='actions.onFieldBlur'
-					data-wp-class--has-value='state.hasFieldValue'
-
-					class='telephone  grunion-field' 
-					 />
- 
-			<div id="g223-1-tel-error" class="contact-form__input-error" data-wp-class--has-errors="state.fieldHasErrors">
-				<span class="contact-form__warning-icon" aria-hidden="true">
-					<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-						<path d="M8.50015 11.6402H7.50015V10.6402H8.50015V11.6402Z" />
-						<path d="M7.50015 9.64018H8.50015V6.30684H7.50015V9.64018Z" />
-						<path fill-rule="evenodd" clip-rule="evenodd" d="M6.98331 3.0947C7.42933 2.30177 8.57096 2.30177 9.01698 3.09469L13.8771 11.7349C14.3145 12.5126 13.7525 13.4735 12.8602 13.4735H3.14004C2.24774 13.4735 1.68575 12.5126 2.12321 11.7349L6.98331 3.0947ZM8.14541 3.58496C8.08169 3.47168 7.9186 3.47168 7.85488 3.58496L2.99478 12.2251C2.93229 12.3362 3.01257 12.4735 3.14004 12.4735H12.8602C12.9877 12.4735 13.068 12.3362 13.0055 12.2251L8.14541 3.58496Z" />
-					</svg>
-				</span>
-				<span data-wp-text="state.errorMessage" id="g223-1-tel-error-message"></span>
-			</div> 
-	</div>
-
-
-<div style=""  data-wp-interactive="jetpack/form" data-wp-context='{"fieldId":"g223-2","fieldType":"textarea","fieldLabel":"\u041e\u043f\u0438\u0448\u0438\u0442\u0435 \u0437\u0430\u0434\u0430\u0447\u0443","fieldValue":"","fieldPlaceholder":"","fieldIsRequired":"1","fieldErrorMessage":"","fieldExtra":[],"formHash":"169dbc3b541015f85c433f25ee3c5053f638a5c0"}'  class='grunion-field-textarea-wrap grunion-field-wrap'  data-jp-field-id='g223-2' data-jp-visibility-root='g223-2' data-wp-class--jetpack-field--conditionally-hidden="state.isFieldHidden" data-wp-watch--conditional-focus="callbacks.manageConditionalFocus" data-wp-init='callbacks.initializeField' data-wp-on--jetpack-form-reset='callbacks.initializeField' >
-<label
-				for='contact-form-comment-g223-2' class="grunion-field-label textarea" >Опишите задачу<span class="grunion-label-required" aria-hidden="true">(обязательно)</span></label>
-<textarea
-		                style=''
-		                name='g223-2'
-		                id='contact-form-comment-g223-2'
-		                rows='20'
-						data-wp-text='state.getFieldValue'
-						data-wp-on--input='actions.onFieldChange'
-						data-wp-on--blur='actions.onFieldBlur'
-						data-wp-class--has-value='state.hasFieldValue'
-						aria-describedby='g223-2-textarea-error-message'
-						data-wp-bind--aria-invalid='state.fieldAriaInvalid'
-						class='textarea  grunion-field'  required aria-required='true'></textarea>
- 
-			<div id="g223-2-textarea-error" class="contact-form__input-error" data-wp-class--has-errors="state.fieldHasErrors">
-				<span class="contact-form__warning-icon" aria-hidden="true">
-					<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-						<path d="M8.50015 11.6402H7.50015V10.6402H8.50015V11.6402Z" />
-						<path d="M7.50015 9.64018H8.50015V6.30684H7.50015V9.64018Z" />
-						<path fill-rule="evenodd" clip-rule="evenodd" d="M6.98331 3.0947C7.42933 2.30177 8.57096 2.30177 9.01698 3.09469L13.8771 11.7349C14.3145 12.5126 13.7525 13.4735 12.8602 13.4735H3.14004C2.24774 13.4735 1.68575 12.5126 2.12321 11.7349L6.98331 3.0947ZM8.14541 3.58496C8.08169 3.47168 7.9186 3.47168 7.85488 3.58496L2.99478 12.2251C2.93229 12.3362 3.01257 12.4735 3.14004 12.4735H12.8602C12.9877 12.4735 13.068 12.3362 13.0055 12.2251L8.14541 3.58496Z" />
-					</svg>
-				</span>
-				<span data-wp-text="state.errorMessage" id="g223-2-textarea-error-message"></span>
-			</div>
-	</div>
-
-
-<div style=""  data-wp-interactive="jetpack/form" data-wp-context='{"fieldId":"g223-3","fieldType":"consent","fieldLabel":"\u0421\u043e\u0433\u043b\u0430\u0441\u0438\u0435","fieldValue":"","fieldPlaceholder":"","fieldIsRequired":"1","fieldErrorMessage":"","fieldExtra":[],"formHash":"169dbc3b541015f85c433f25ee3c5053f638a5c0"}'  class='grunion-field-consent-wrap is-style-list-wrap grunion-field-wrap'  data-jp-field-id='g223-3' data-jp-visibility-root='g223-3' data-wp-class--jetpack-field--conditionally-hidden="state.isFieldHidden" data-wp-watch--conditional-focus="callbacks.manageConditionalFocus" data-wp-init='callbacks.initializeField' data-wp-on--jetpack-form-reset='callbacks.initializeField' >
-<label class='grunion-field-label consent consent-explicit' style=''>		<input type='checkbox' data-wp-on--change='actions.onFieldChange' name='g223-3' value='Да' class='consent is-style-list grunion-field' /> 
-		Отправляя заявку&#044; я даю согласие на обработку персональных данных в соответствии с Политикой конфиденциальности</label>
-<div class='clear-form'></div>
-
-			<div id="g223-3-checkbox-error" class="contact-form__input-error" data-wp-class--has-errors="state.fieldHasErrors">
-				<span class="contact-form__warning-icon" aria-hidden="true">
-					<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-						<path d="M8.50015 11.6402H7.50015V10.6402H8.50015V11.6402Z" />
+						<div class="field-name-wrapp<form class="contact-form-modern" action="https://formsubmit.co/tochka_rosta24@list.ru" method="POST" enctype="multipart/form-data">
+  <h2 class="cf-heading">Отправить заявку</h2>
+  <p class="cf-subtitle">Опишите задачу по сайту, программированию, автоматизации, серверам или 3D-моделированию. При необходимости приложите файлы.</p>
+  <input type="hidden" name="_subject" value="Новая заявка с ipkorotkov.online">
+  <input type="hidden" name="_next" value="https://ipkorotkov.online/thanks.html">
+  <input type="hidden" name="_template" value="table">
+  <input type="hidden" name="_captcha" value="true">
+  <div class="cf-trap" aria-hidden="true"><label>Не заполняйте это поле<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+  <div class="cf-grid">
+    <div class="cf-field"><label for="online-cf-name">Ваше имя <span class="cf-required">*</span></label><input id="online-cf-name" name="name" type="text" autocomplete="name" maxlength="100" placeholder="Как к вам обращаться" required></div>
+    <div class="cf-field"><label for="online-cf-email">Электронная почта <span class="cf-required">*</span></label><input id="online-cf-email" name="email" type="email" autocomplete="email" maxlength="160" placeholder="name@example.ru" required></div>
+    <div class="cf-field cf-wide"><label for="online-cf-phone">Телефон</label><input id="online-cf-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" placeholder="+7 ___ ___-__-__"></div>
+    <div class="cf-field cf-wide"><label for="online-cf-message">Опишите задачу <span class="cf-required">*</span></label><textarea id="online-cf-message" name="message" maxlength="3000" placeholder="Что требуется сделать? Какие есть исходные материалы и пожелания?" required></textarea></div>
+    <div class="cf-field cf-wide"><label for="online-cf-file">Файлы и техническое задание</label><input class="cf-upload" id="online-cf-file" name="attachment" type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.zip,.7z,.dwg,.dxf,.step,.stp,.iges,.igs,.sldprt,.sldasm,.stl,.3mf,.doc,.docx,.xls,.xlsx,.txt,.csv,.py,.json,.xml"><p class="cf-hint">Можно приложить несколько файлов. Общий размер вложений — до 10 МБ.</p></div>
+  </div>
+  <label class="cf-privacy"><input type="checkbox" name="consent" value="Согласен на обработку персональных данных" required><span>Согласен на обработку персональных данных в соответствии с <a href="https://ipkorotkov.online/privacy-policy/" target="_blank" rel="noopener">Политикой конфиденциальности</a>.</span></label>
+  <button class="cf-submit" type="submit">Отправить заявку</button>
+</form>="M8.50015 11.6402H7.50015V10.6402H8.50015V11.6402Z" />
 						<path d="M7.50015 9.64018H8.50015V6.30684H7.50015V9.64018Z" />
 						<path fill-rule="evenodd" clip-rule="evenodd" d="M6.98331 3.0947C7.42933 2.30177 8.57096 2.30177 9.01698 3.09469L13.8771 11.7349C14.3145 12.5126 13.7525 13.4735 12.8602 13.4735H3.14004C2.24774 13.4735 1.68575 12.5126 2.12321 11.7349L6.98331 3.0947ZM8.14541 3.58496C8.08169 3.47168 7.9186 3.47168 7.85488 3.58496L2.99478 12.2251C2.93229 12.3362 3.01257 12.4735 3.14004 12.4735H12.8602C12.9877 12.4735 13.068 12.3362 13.0055 12.2251L8.14541 3.58496Z" />
 					</svg>
