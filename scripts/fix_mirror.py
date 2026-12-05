@@ -32,6 +32,11 @@ Fixes:
     new artwork never has to be uploaded to GitHub manually.
 12. Adds an "Реклама" label to the blog "Новые материалы" teasers block
     (idempotent: pages that already carry the label are skipped).
+13. Runs scripts/reopen_services.py from main-repo first: restores the
+    closed service sections (1C, app publishing, 3D by photo, 3D fixes),
+    rebuilds the /uslugi/ catalog cards 05-08 and restores the 4 missing
+    page-sitemap URLs. Aborts before committing if that script reports
+    failures, so a broken mirror is never pushed.
 """
 import glob
 import json
@@ -74,17 +79,6 @@ RE_CSS_URL = re.compile(
 # install_contact_form.py and must NOT be replaced. Jetpack form markup is no
 # longer replaced with the contacts note (the dead Jetpack forms were removed
 # from the mirror earlier; new Jetpack forms do not exist on gh-pages).
-CONTACT_NOTE = (
-    '<section class="kc-card"><h2>Заявка</h2>'
-    '<p class="kc-note">Форма отправки временно недоступна — напишите напрямую, отвечу быстро:</p>'
-    '<div class="kc-item"><span class="kc-label">Telegram</span>'
-    '<a href="https://t.me/+79641519362" target="_blank" rel="noopener noreferrer">Написать в Telegram</a></div>'
-    '<div class="kc-item"><span class="kc-label">Электронная почта</span>'
-    '<a href="mailto:tochka_rosta24@list.ru">tochka_rosta24@list.ru</a></div>'
-    '<div class="kc-item"><span class="kc-label">MAX</span>'
-    '<a href="https://max.ru/u/f9LHodD0cOLDCVk4BwdKehW1RsW5hzz6v6N22YWoCYZJZyfWY8FRM7XEB7U" target="_blank" rel="noopener noreferrer">Написать в MAX</a></div>'
-    '</section>'
-)
 RE_JP_TAG = re.compile(
     r"<(?:script|link)\b[^>]*(?:jetpack-forms|grunion|jetpack-stats)[^>]*>\s*", re.I
 )
@@ -125,6 +119,23 @@ SUB_SITEMAPS = [
     "author-sitemap.xml",
     "post_tag-sitemap.xml",
 ]
+
+# --- reopen closed service sections (one-shot) ---------------------------
+# scripts/reopen_services.py (in main) restores the closed service pages
+# (1C, app publishing, 3D by photo, 3D fixes), rebuilds the /uslugi/
+# catalog cards 05-08 and restores the missing page-sitemap URLs.
+# Aborts before committing if the script reports failures, so a broken
+# mirror is never pushed.
+_r = subprocess.run(
+    [sys.executable, os.path.join("main-repo", "scripts", "reopen_services.py"), "."],
+    capture_output=True, text=True,
+)
+print(_r.stdout)
+if _r.stderr:
+    print(_r.stderr)
+if _r.returncode != 0:
+    print("REOPEN FAILED - aborting so the mirror is not committed broken")
+    sys.exit(1)
 
 html_files = sorted(
     f for f in set(glob.glob("**/*.html", recursive=True))
