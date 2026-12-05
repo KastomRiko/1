@@ -338,7 +338,7 @@ def patch_cat_sozdanie(path, s):
         ("Диагностика и исправление ошибок WordPress", "dorabotki-i-lechenie-wordpress"),
         ("Точечная доработка темы и шаблонов", "dorabotka-temy-wordpress-dizajn"),
         ("Исправление мобильного отображения", "adaptaciya-wordpress-dlya-mobilnyh"),
-        ("Диагностика и базовая оптимизация загрузка", "uskorenie-wordpress"),
+        ("Диагностика и базовая оптимизация загрузки", "uskorenie-wordpress"),
         ("Проверка подключения WordPress к MySQL/MariaDB", "nastrojka-bazy-dannyh-wordpress"),
         ("Базовая техническая SEO-подготовка", "tehnicheskaya-seo-nastrojka"),
     ]:
