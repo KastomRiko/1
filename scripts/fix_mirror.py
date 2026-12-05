@@ -38,7 +38,7 @@ Fixes:
     page-sitemap URLs. Aborts before committing if that script reports
     failures, so a broken mirror is never pushed.
 14. Publishes a "source code on GitHub" section on /portfolio/ linking
-    to the open repositories (idempotent).
+    to the open repositories (idempotent; older version replaced).
 """
 import glob
 import json
@@ -206,8 +206,10 @@ print('Ad label added to "Новые материалы": %d pages' % ad_labelle
 
 # --- portfolio: source code on GitHub block --------------------------------
 # Adds a small section to /portfolio/ linking to the open GitHub
-# repositories (site pipeline, Wordstat parser, boiler manual generator).
-# Idempotent: skips if the marker comment is already present.
+# repositories: the site pipeline, the Python MP3 player, the Unreal game
+# sources, the Wordstat parser and the boiler manual generator.
+# Idempotent: if an older version of the block is already present it is
+# replaced with the current one.
 PORTFOLIO_MARK = "<!-- github-source-code-block -->"
 PORTFOLIO_CODE = (
     PORTFOLIO_MARK + "\n"
@@ -219,6 +221,12 @@ PORTFOLIO_CODE = (
     'ipkorotkov.online и скрипты конвейера на Python (GitHub Actions): '
     'автоматическая публикация страниц и статей, восстановление услуг, '
     'обложки и форма заявки.</li>\n'
+    '<li><a href="https://github.com/Korotkow/1/blob/main/mp3_player.py">'
+    'MP3-плеер на Python</a> — десктопный плеер: библиотека треков, '
+    'воспроизведение, сканирование папок.</li>\n'
+    '<li><a href="https://github.com/Korotkow/1/tree/main/Source">'
+    'NetShooter — игра на Unreal Engine</a> — исходники игрового проекта '
+    'в открытом доступе.</li>\n'
     '<li><a href="https://github.com/Korotkow/Parser">Korotkow/Parser</a> — '
     'парсер частотности поисковых запросов через Yandex Cloud API: '
     'лимиты запросов, повторные попытки, выгрузка в CSV и JSON.</li>\n'
@@ -229,16 +237,22 @@ PORTFOLIO_CODE = (
     '<a href="https://github.com/Korotkow">github.com/Korotkow</a>.</li>\n'
     '</ul>\n'
 )
+PORTFOLIO_BLOCK_RE = re.compile(re.escape(PORTFOLIO_MARK) + r".*?</ul>", re.S)
 _p_done = 0
 if os.path.isfile("portfolio/index.html"):
     with open("portfolio/index.html", encoding="utf-8", errors="replace") as _fh:
         _ps = _fh.read()
-    if PORTFOLIO_MARK not in _ps and "</main>" in _ps:
+    if PORTFOLIO_MARK in _ps:
+        _ps = PORTFOLIO_BLOCK_RE.sub(lambda _m: PORTFOLIO_CODE, _ps, count=1)
+        with open("portfolio/index.html", "w", encoding="utf-8") as _fh:
+            _fh.write(_ps)
+        _p_done = 1
+    elif "</main>" in _ps:
         _ps = _ps.replace("\n</main>", "\n\n" + PORTFOLIO_CODE + "\n</main>", 1)
         with open("portfolio/index.html", "w", encoding="utf-8") as _fh:
             _fh.write(_ps)
         _p_done = 1
-print('Portfolio "source code on GitHub" block: %d added' % _p_done)
+print('Portfolio "source code on GitHub" block updated/added: %d' % _p_done)
 
 # --- posts without services links: add a CTA block -----------------------
 # Anchors each blog post to the matching services page, so readers can go
