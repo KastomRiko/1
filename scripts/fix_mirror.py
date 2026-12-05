@@ -627,4 +627,4 @@ for f in html_files:
 print("=== REMAINING MISSING LOCAL ASSETS (%d) ===" % len(missing))
 for p in sorted(missing):
     print("  %s" % p)
-print("done.")
+print("done.")\n
