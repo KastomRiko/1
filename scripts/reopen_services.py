@@ -12,6 +12,10 @@ individual service pages, adds catalog cards 05-08 to /uslugi/ with the
 full list of services inside each card, and restores the 4 missing URLs
 in page-sitemap.xml.
 
+Additionally adds cover images (og:image/twitter:image + in-body <img>)
+and a contact block (phone, MAX, link to the contact form) to the four
+reopened service pages.
+
 Contact forms are NOT touched (per Konstantin, 2026-12-05).
 
 Idempotent: every edit is applied only when the old text is still present,
@@ -455,6 +459,70 @@ def patch_dorab3d(path, s):
 
 
 # ---------------------------------------------------------------------------
+# Cover images + contact block on the reopened pages (added 2026-12-05)
+# ---------------------------------------------------------------------------
+
+COVER_JOBS = [
+    ("uslugi/1s-avtomatizaciya-ucheta/index.html",
+     "/wp-content/uploads/2026/12/cover-1c-uchet.webp",
+     "Автоматизация учёта в 1С"),
+    ("uslugi/publikaciya-prilozhenij/index.html",
+     "/wp-content/uploads/2026/12/cover-publikaciya-apps.webp",
+     "Публикация приложений Google Play и RuStore"),
+    ("uslugi/3d-modelirovanie/3d-model-po-foto/index.html",
+     "/wp-content/uploads/2026/12/cover-3d-model-po-foto.webp",
+     "3D-модель детали по фотографии"),
+    ("uslugi/3d-modelirovanie/dorabotka-ispravlenie-3d-modeli/index.html",
+     "/wp-content/uploads/2026/12/cover-dorabotka-3d-modeli.webp",
+     "Доработка и исправление 3D-модели"),
+]
+
+CONTACT_BLOCK = (
+    '<div class="kc-contact" style="border:1px solid var(--wp--preset--color--accent-6,#d0d4dc);'
+    'border-radius:18px;padding:24px 28px;margin:2rem 0">'
+    '<h2 class="wp-block-heading">Связаться</h2>'
+    '<ul class="wp-block-list">'
+    '<li>Телефон: <a href="tel:+79641519362">+7 964 151-93-62</a></li>'
+    '<li>Мессенджер MAX: <a href="https://max.ru/u/f9LHodD0cOLDCVk4BwdKehW1RsW5hzz6v6N22YWoCYZJZyfWY8FRM7XEB7U" target="_blank" rel="noopener noreferrer">написать в MAX</a></li>'
+    '<li>Отправить заявку: <a href="/contacts/">форма на странице контактов</a></li>'
+    '</ul></div>'
+)
+
+
+def patch_cover_contacts(path, s, img_url, alt):
+    """Cover image after H1 (+ SEO meta) and a contact block before </main>."""
+    if img_url not in s:
+        m = re.search(r"<h1\b[^>]*>.*?</h1>", s, re.S)
+        if not m:
+            FAIL.append("%s | h1 not found (cover)" % path)
+        else:
+            img = ('<img src="%s" alt="%s" width="1200" height="720" '
+                   'style="width:100%%;height:auto;border-radius:16px;margin:0 0 1.5rem" '
+                   'loading="lazy">' % (img_url, alt))
+            s = s[: m.end()] + img + s[m.end():]
+            STATS["inserted"] += 1
+    else:
+        STATS["skipped"] += 1
+    for prop in ("og:image", "og:image:url", "og:image:secure_url", "twitter:image"):
+        pat = re.compile(r'(<meta[^>]*(?:property|name)="%s"[^>]*content=")[^"]*("' % prop)
+        if pat.search(s):
+            s = pat.sub(lambda mm: mm.group(1) + img_url + mm.group(2), s)
+            STATS["replaced"] += 1
+        else:
+            STATS["skipped"] += 1
+    if CONTACT_BLOCK not in s:
+        i = s.rfind("</main>")
+        if i == -1:
+            FAIL.append("%s | </main> not found (contact)" % path)
+            return s
+        s = s[:i] + CONTACT_BLOCK + s[i:]
+        STATS["inserted"] += 1
+    else:
+        STATS["skipped"] += 1
+    return s
+
+
+# ---------------------------------------------------------------------------
 # Main
 # ---------------------------------------------------------------------------
 
@@ -481,6 +549,19 @@ def main():
         s = rd(path)
         orig = s
         s = fn(path, s)
+        if s != orig:
+            wr(path, s)
+            print("patched: %s" % rel)
+        else:
+            print("no change: %s" % rel)
+    for rel, img, alt in COVER_JOBS:
+        path = os.path.join(root, rel)
+        if not os.path.isfile(path):
+            FAIL.append("missing file: %s" % path)
+            continue
+        s = rd(path)
+        orig = s
+        s = patch_cover_contacts(path, s, img, alt)
         if s != orig:
             wr(path, s)
             print("patched: %s" % rel)
