@@ -70,7 +70,10 @@ RE_CSS_URL = re.compile(
 )
 
 # Jetpack contact form is backend-only: on the static mirror POST returns 405.
-# Replace the form with a direct-contacts note (same data as the contacts card).
+# The live static FormSubmit form on /contacts/ is installed separately by
+# install_contact_form.py and must NOT be replaced. Jetpack form markup is no
+# longer replaced with the contacts note (the dead Jetpack forms were removed
+# from the mirror earlier; new Jetpack forms do not exist on gh-pages).
 CONTACT_NOTE = (
     '<section class="kc-card"><h2>Заявка</h2>'
     '<p class="kc-note">Форма отправки временно недоступна — напишите напрямую, отвечу быстро:</p>'
@@ -81,9 +84,6 @@ CONTACT_NOTE = (
     '<div class="kc-item"><span class="kc-label">MAX</span>'
     '<a href="https://max.ru/u/f9LHodD0cOLDCVk4BwdKehW1RsW5hzz6v6N22YWoCYZJZyfWY8FRM7XEB7U" target="_blank" rel="noopener noreferrer">Написать в MAX</a></div>'
     '</section>'
-)
-RE_JP_FORM = re.compile(
-    r"<form\b[^>]*jetpack-contact-form__form[^>]*>.*?</form>\s*", re.I | re.S
 )
 RE_JP_TAG = re.compile(
     r"<(?:script|link)\b[^>]*(?:jetpack-forms|grunion|jetpack-stats)[^>]*>\s*", re.I
@@ -134,7 +134,6 @@ html_files = sorted(
 nav_stats = {}
 link_removed = 0
 script_removed = 0
-form_replaced = 0
 jp_tag_removed = 0
 for f in html_files:
     with open(f, encoding="utf-8", errors="replace") as fh:
@@ -151,11 +150,9 @@ for f in html_files:
     s, n4 = RE_LINK_PLUGIN.subn("", s)
     link_removed += n1 + n4
     script_removed += n2 + n3
-    s, n5 = RE_JP_FORM.subn(CONTACT_NOTE, s)
     s, n6 = RE_JP_TAG.subn("", s)
     s, n7 = RE_JP_SCRIPT.subn("", s)
     s, n8 = RE_JP_STATS_BARE.subn("", s)
-    form_replaced += n5
     jp_tag_removed += n6 + n7 + n8
     if s != orig:
         with open(f, "w", encoding="utf-8") as fh:
@@ -169,7 +166,6 @@ for f in no_nav[:20]:
     print("  untouched: %s" % f)
 print("Dead <link> tags removed: %d" % link_removed)
 print("Plugin script/style tags removed: %d" % script_removed)
-print("Jetpack forms replaced with contacts note: %d" % form_replaced)
 print("Jetpack form tags removed: %d" % jp_tag_removed)
 
 # --- ad label on the "Новые материалы" block ------------------------------
@@ -216,10 +212,6 @@ USLUG_VALID = {
 # Old service slugs referenced by scraped posts no longer exist on the live
 # site; redirect them to the closest current services page.
 BROKEN_USLUG_MAP = {
-    "avtomatizaciya-na-python": "programmirovanie-avtomatizaciya",
-    "parser-cen": "parsing-obrabotka-dannyh",
-    "dorabotki-i-lechenie-wordpress": "sozdanie-sajtov",
-    "sozdanie-sajtov-pod-klyuch": "sozdanie-sajtov",
     "udalyonnoe-upravlenie-bpla": "programmirovanie-avtomatizaciya",
 }
 RE_MAIN_BLOCK = re.compile(r"<main\b.*?</main>", re.S)
