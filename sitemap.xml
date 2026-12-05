@@ -326,6 +326,11 @@
 		<changefreq>weekly</changefreq>
 	</url>
 	<url>
+		<loc>https://ipkorotkov.online/uslugi/1s-avtomatizaciya-ucheta/</loc>
+		<lastmod>2026-12-05</lastmod>
+		<changefreq>weekly</changefreq>
+	</url>
+	<url>
 		<loc>https://ipkorotkov.online/uslugi/3d-modelirovanie/</loc>
 		<lastmod>2026-11-27T13:38:26+00:00</lastmod>
 		<changefreq>weekly</changefreq>
@@ -338,6 +343,16 @@
 	<url>
 		<loc>https://ipkorotkov.online/uslugi/3d-modelirovanie/3d-model-po-eskizu/</loc>
 		<lastmod>2026-11-26T13:36:06+00:00</lastmod>
+		<changefreq>weekly</changefreq>
+	</url>
+	<url>
+		<loc>https://ipkorotkov.online/uslugi/3d-modelirovanie/3d-model-po-foto/</loc>
+		<lastmod>2026-12-05</lastmod>
+		<changefreq>weekly</changefreq>
+	</url>
+	<url>
+		<loc>https://ipkorotkov.online/uslugi/3d-modelirovanie/dorabotka-ispravlenie-3d-modeli/</loc>
+		<lastmod>2026-12-05</lastmod>
 		<changefreq>weekly</changefreq>
 	</url>
 	<url>
@@ -398,6 +413,11 @@
 	<url>
 		<loc>https://ipkorotkov.online/uslugi/programmirovanie-avtomatizaciya/razrabotka-nastolnoj-programmy-python/</loc>
 		<lastmod>2026-11-28T12:17:42+00:00</lastmod>
+		<changefreq>weekly</changefreq>
+	</url>
+	<url>
+		<loc>https://ipkorotkov.online/uslugi/publikaciya-prilozhenij/</loc>
+		<lastmod>2026-12-05</lastmod>
 		<changefreq>weekly</changefreq>
 	</url>
 	<url>
