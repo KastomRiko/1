@@ -24,8 +24,8 @@ UA = {"User-Agent": "mirror-fix/1.0 (+https://ipkorotkov.online)"}
 
 CONTACT_FORM_SRC = os.path.join("main-repo", "site-files", "contacts", "index.html")
 THANKS_SRC = os.path.join("main-repo", "site-files", "thanks.html")
-REMOTE_CONTACT_SRC = "https://raw.githubusercontent.com/KastomRiko/1/main/site-files/contacts/index.html"
-REMOTE_THANKS_SRC = "https://raw.githubusercontent.com/KastomRiko/1/main/site-files/thanks.html"
+REMOTE_CONTACT_SRC = "https://raw.githubusercontent.com/Korotkow/1/main/site-files/contacts/index.html"
+REMOTE_THANKS_SRC = "https://raw.githubusercontent.com/Korotkow/1/main/site-files/thanks.html"
 
 # Must match CONTACT_NOTE in fix_mirror.py: the note that replaced the
 # (dead) Jetpack form.
