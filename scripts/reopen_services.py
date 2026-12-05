@@ -338,7 +338,7 @@ def patch_cat_sozdanie(path, s):
         ("Диагностика и исправление ошибок WordPress", "dorabotki-i-lechenie-wordpress"),
         ("Точечная доработка темы и шаблонов", "dorabotka-temy-wordpress-dizajn"),
         ("Исправление мобильного отображения", "adaptaciya-wordpress-dlya-mobilnyh"),
-        ("Диагностика и базовая оптимизация загрузки", "uskorenie-wordpress"),
+        ("Диагностика и базовая оптимизация загрузка", "uskorenie-wordpress"),
         ("Проверка подключения WordPress к MySQL/MariaDB", "nastrojka-bazy-dannyh-wordpress"),
         ("Базовая техническая SEO-подготовка", "tehnicheskaya-seo-nastrojka"),
     ]:
@@ -489,6 +489,24 @@ CONTACT_BLOCK = (
 )
 
 
+def _meta_set(s, attr_name, value):
+    """Replace the content of a single <meta> tag (property or name)."""
+    for attr in ("property", "name"):
+        marker = '%s="%s"' % (attr, attr_name)
+        idx = s.find(marker)
+        if idx == -1:
+            continue
+        ci = s.find('content="', idx + len(marker))
+        if ci == -1:
+            continue
+        start = ci + len('content="')
+        end = s.find('"', start)
+        if end == -1:
+            continue
+        return s[:start] + value + s[end:]
+    return None
+
+
 def patch_cover_contacts(path, s, img_url, alt):
     """Cover image after H1 (+ SEO meta) and a contact block before </main>."""
     if img_url not in s:
@@ -503,10 +521,10 @@ def patch_cover_contacts(path, s, img_url, alt):
             STATS["inserted"] += 1
     else:
         STATS["skipped"] += 1
-    for prop in ("og:image", "og:image:url", "og:image:secure_url", "twitter:image"):
-        pat = re.compile(r'(<meta[^>]*(?:property|name)="%s"[^>]*content=")[^"]*("' % prop)
-        if pat.search(s):
-            s = pat.sub(lambda mm: mm.group(1) + img_url + mm.group(2), s)
+    for attr_name in ("og:image", "og:image:url", "og:image:secure_url", "twitter:image"):
+        new = _meta_set(s, attr_name, img_url)
+        if new is not None:
+            s = new
             STATS["replaced"] += 1
         else:
             STATS["skipped"] += 1
